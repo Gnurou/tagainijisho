@@ -162,8 +162,7 @@ template <class TreeBase> class OrderedRBTree {
     static int size(const Node *node);
     void calculateLeftSize(Node *node);
     void detach(Node *node);
-    void rotateLeft(Node *pivot);
-    void rotateRight(Node *pivot);
+    void rotate(Node *pivot, Side direction);
 
     void insertCase1(Node *inserted);
     void insertCase2(Node *inserted);
@@ -325,41 +324,18 @@ template <class TreeBase> void OrderedRBTree<TreeBase>::detach(Node *node) {
     }
 }
 
-template <class TreeBase> void OrderedRBTree<TreeBase>::rotateLeft(Node *pivot) {
+template <class TreeBase> void OrderedRBTree<TreeBase>::rotate(Node *pivot, Side direction) {
+    // direction is the side pivot will move to (Left = left rotation, Right = right rotation)
     enum {
         ROOT,
         LEFT,
         RIGHT
     } parentSide = pivot->parent() ? pivot == pivot->parent()->left() ? LEFT : RIGHT : ROOT;
-    Node *newParent = pivot->right();
-    // Move right child to node's place
-    switch (parentSide) {
-    case ROOT:
-        setRoot(newParent);
-        break;
-    case LEFT:
-        pivot->parent()->setLeft(newParent);
-        break;
-    case RIGHT:
-        pivot->parent()->setRight(newParent);
-        break;
-    }
-    // Move node as the left child of its right child
-    pivot->setRight(newParent->left());
-    // Move node to new parent's left
-    newParent->setLeft(pivot);
-    // Update left weight of rotated node
-    calculateLeftSize(newParent);
-}
 
-template <class TreeBase> void OrderedRBTree<TreeBase>::rotateRight(Node *pivot) {
-    enum {
-        ROOT,
-        LEFT,
-        RIGHT
-    } parentSide = pivot->parent() ? pivot == pivot->parent()->left() ? LEFT : RIGHT : ROOT;
-    Node *newParent = pivot->left();
-    // Move left child to node's place
+    // New parent is on the opposite side of the rotation direction
+    Node *newParent = (direction == Side::Left) ? pivot->right() : pivot->left();
+
+    // Move new parent to pivot's place
     switch (parentSide) {
     case ROOT:
         setRoot(newParent);
@@ -371,12 +347,17 @@ template <class TreeBase> void OrderedRBTree<TreeBase>::rotateRight(Node *pivot)
         pivot->parent()->setRight(newParent);
         break;
     }
-    // Move node as the right child of its left child
-    pivot->setLeft(newParent->right());
-    // Move node to new parent's right
-    newParent->setRight(pivot);
-    // Update left weight of rotated node
-    calculateLeftSize(pivot);
+
+    // Reconnect subtrees and update leftSize
+    if (direction == Side::Left) {
+        pivot->setRight(newParent->left());
+        newParent->setLeft(pivot);
+        calculateLeftSize(newParent);
+    } else {
+        pivot->setLeft(newParent->right());
+        newParent->setRight(pivot);
+        calculateLeftSize(pivot);
+    }
 }
 
 template <class TreeBase> void OrderedRBTree<TreeBase>::insertCase1(Node *inserted) {
@@ -413,11 +394,11 @@ template <class TreeBase> void OrderedRBTree<TreeBase>::insertCase4(Node *insert
     // Parent red, uncle black, inserted node and parent on
     // opposite sides from their parent
     if (inserted == inserted->parent()->right() && inserted->parent() == _grandParent->left()) {
-        rotateLeft(inserted->parent());
+        rotate(inserted->parent(), Side::Left);
         inserted = inserted->left();
     } else if (inserted == inserted->parent()->left() &&
                inserted->parent() == _grandParent->right()) {
-        rotateRight(inserted->parent());
+        rotate(inserted->parent(), Side::Right);
         inserted = inserted->right();
     }
     insertCase5(inserted);
@@ -430,9 +411,9 @@ template <class TreeBase> void OrderedRBTree<TreeBase>::insertCase5(Node *insert
     inserted->parent()->setColor(Color::Black);
     _grandParent->setColor(Color::Red);
     if (inserted == inserted->parent()->left() && inserted->parent() == _grandParent->left()) {
-        rotateRight(_grandParent);
+        rotate(_grandParent, Side::Right);
     } else {
-        rotateLeft(_grandParent);
+        rotate(_grandParent, Side::Left);
     }
 }
 
@@ -543,9 +524,9 @@ template <class TreeBase> void OrderedRBTree<TreeBase>::removeCase2(Node *parent
         parent->setColor(Color::Red);
         sibling->setColor(Color::Black);
         if (sibling == parent->left())
-            rotateRight(parent);
+            rotate(parent, Side::Right);
         else
-            rotateLeft(parent);
+            rotate(parent, Side::Left);
     }
     removeCase3(parent, side);
 }
@@ -586,13 +567,13 @@ template <class TreeBase> void OrderedRBTree<TreeBase>::removeCase5(Node *parent
             (sibling->left() && sibling->left()->color() == Color::Red)) {
             sibling->setColor(Color::Red);
             sibling->left()->setColor(Color::Black);
-            rotateRight(sibling);
+            rotate(sibling, Side::Right);
         } else if (sibling == parent->left() &&
                    (!sibling->left() || sibling->left()->color() == Color::Black) &&
                    (sibling->right() && sibling->right()->color() == Color::Red)) {
             sibling->setColor(Color::Red);
             sibling->right()->setColor(Color::Black);
-            rotateLeft(sibling);
+            rotate(sibling, Side::Left);
         }
     }
     removeCase6(parent, side);
@@ -606,11 +587,11 @@ template <class TreeBase> void OrderedRBTree<TreeBase>::removeCase6(Node *parent
     if (sibling == parent->right()) {
         if (sibling->right())
             sibling->right()->setColor(Color::Black);
-        rotateLeft(parent);
+        rotate(parent, Side::Left);
     } else {
         if (sibling->left())
             sibling->left()->setColor(Color::Black);
-        rotateRight(parent);
+        rotate(parent, Side::Right);
     }
 }
 
