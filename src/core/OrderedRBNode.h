@@ -151,6 +151,13 @@ template <class TreeBase> class OrderedRBTree {
     using Color = typename Node::Color;
     enum class Side { Left, Right };
 
+    static constexpr Side opposite(Side s) { return s == Side::Left ? Side::Right : Side::Left; }
+
+    // Get the sibling of the child on the given side
+    static Node *sibling(Node *parent, Side side) {
+        return side == Side::Left ? parent->right() : parent->left();
+    }
+
     OrderedRBTree(const OrderedRBTree &) = delete;
     OrderedRBTree &operator=(const OrderedRBTree &) = delete;
 
@@ -519,14 +526,11 @@ template <class TreeBase> void OrderedRBTree<TreeBase>::removeCase1(Node *parent
 // to be red, let the sibling become black, and rotate before continuing
 // balancing
 template <class TreeBase> void OrderedRBTree<TreeBase>::removeCase2(Node *parent, Side side) {
-    Node *sibling = side == Side::Left ? parent->right() : parent->left();
-    if (sibling->color() == Color::Red) {
+    Node *sib = sibling(parent, side);
+    if (sib->color() == Color::Red) {
         parent->setColor(Color::Red);
-        sibling->setColor(Color::Black);
-        if (sibling == parent->left())
-            rotate(parent, Side::Right);
-        else
-            rotate(parent, Side::Left);
+        sib->setColor(Color::Black);
+        rotate(parent, side);
     }
     removeCase3(parent, side);
 }
@@ -534,14 +538,13 @@ template <class TreeBase> void OrderedRBTree<TreeBase>::removeCase2(Node *parent
 // Parent is black, as well as sibling and its children - just repaint sibling
 // red.
 template <class TreeBase> void OrderedRBTree<TreeBase>::removeCase3(Node *parent, Side side) {
-    Node *sibling = side == Side::Left ? parent->right() : parent->left();
-    if (parent->color() == Color::Black && sibling->color() == Color::Black &&
-        (!sibling->left() || sibling->left()->color() == Color::Black) &&
-        (!sibling->right() || sibling->right()->color() == Color::Black)) {
-        sibling->setColor(Color::Red);
-        removeCase1(parent->parent(), parent->parent() && parent == parent->parent()->left()
-                                          ? Side::Left
-                                          : Side::Right);
+    Node *sib = sibling(parent, side);
+    if (parent->color() == Color::Black && sib->color() == Color::Black && isBlack(sib->left()) &&
+        isBlack(sib->right())) {
+        sib->setColor(Color::Red);
+        Node *gp = parent->parent();
+        if (gp)
+            removeCase1(gp, parent == gp->left() ? Side::Left : Side::Right);
     } else
         removeCase4(parent, side);
 }
@@ -549,50 +552,40 @@ template <class TreeBase> void OrderedRBTree<TreeBase>::removeCase3(Node *parent
 // Parent is red and sibling and its childs are black. Exchange the color of
 // parent and sibling.
 template <class TreeBase> void OrderedRBTree<TreeBase>::removeCase4(Node *parent, Side side) {
-    Node *sibling = side == Side::Left ? parent->right() : parent->left();
-    if (parent->color() == Color::Red && sibling->color() == Color::Black &&
-        (!sibling->left() || sibling->left()->color() == Color::Black) &&
-        (!sibling->right() || sibling->right()->color() == Color::Black)) {
-        sibling->setColor(Color::Red);
+    Node *sib = sibling(parent, side);
+    if (parent->color() == Color::Red && sib->color() == Color::Black && isBlack(sib->left()) &&
+        isBlack(sib->right())) {
+        sib->setColor(Color::Red);
         parent->setColor(Color::Black);
     } else
         removeCase5(parent, side);
 }
 
 template <class TreeBase> void OrderedRBTree<TreeBase>::removeCase5(Node *parent, Side side) {
-    Node *sibling = side == Side::Left ? parent->right() : parent->left();
-    if (sibling->color() == Color::Black) {
-        if (sibling == parent->right() &&
-            (!sibling->right() || sibling->right()->color() == Color::Black) &&
-            (sibling->left() && sibling->left()->color() == Color::Red)) {
-            sibling->setColor(Color::Red);
-            sibling->left()->setColor(Color::Black);
-            rotate(sibling, Side::Right);
-        } else if (sibling == parent->left() &&
-                   (!sibling->left() || sibling->left()->color() == Color::Black) &&
-                   (sibling->right() && sibling->right()->color() == Color::Red)) {
-            sibling->setColor(Color::Red);
-            sibling->right()->setColor(Color::Black);
-            rotate(sibling, Side::Left);
+    Node *sib = sibling(parent, side);
+    if (sib->color() == Color::Black) {
+        // Get the children on the same side and opposite side as the deleted node
+        Node *sameSideChild = side == Side::Left ? sib->left() : sib->right();
+        Node *oppSideChild = side == Side::Left ? sib->right() : sib->left();
+        if (isBlack(oppSideChild) && !isBlack(sameSideChild)) {
+            sib->setColor(Color::Red);
+            sameSideChild->setColor(Color::Black);
+            rotate(sib, opposite(side));
         }
     }
     removeCase6(parent, side);
 }
 
 template <class TreeBase> void OrderedRBTree<TreeBase>::removeCase6(Node *parent, Side side) {
-    Node *sibling = side == Side::Left ? parent->right() : parent->left();
-    sibling->setColor(parent->color());
+    Node *sib = sibling(parent, side);
+    sib->setColor(parent->color());
     parent->setColor(Color::Black);
 
-    if (sibling == parent->right()) {
-        if (sibling->right())
-            sibling->right()->setColor(Color::Black);
-        rotate(parent, Side::Left);
-    } else {
-        if (sibling->left())
-            sibling->left()->setColor(Color::Black);
-        rotate(parent, Side::Right);
-    }
+    // Color the sibling's child on the opposite side black
+    Node *oppSideChild = side == Side::Left ? sib->right() : sib->left();
+    if (oppSideChild)
+        oppSideChild->setColor(Color::Black);
+    rotate(parent, side);
 }
 
 template <class TreeBase>
