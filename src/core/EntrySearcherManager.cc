@@ -19,7 +19,6 @@
 #include "core/Preferences.h"
 #include <qregularexpression.h>
 
-EntrySearcherManager *EntrySearcherManager::_instance = nullptr;
 PreferenceItem<bool> EntrySearcherManager::studiedEntriesFirst("mainWindow/resultsView",
                                                                "studiedEntriesFirst", true);
 
@@ -57,9 +56,8 @@ QStringList EntrySearcherManager::splitSearchString(const QString &searchString)
 }
 
 EntrySearcherManager &EntrySearcherManager::instance() {
-    if (!_instance)
-        _instance = new EntrySearcherManager();
-    return *_instance;
+    static EntrySearcherManager instance;
+    return instance;
 }
 
 void EntrySearcherManager::addInstance(EntrySearcher *searcher) {

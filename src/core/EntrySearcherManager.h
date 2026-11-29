@@ -25,7 +25,6 @@
 
 class EntrySearcherManager {
   private:
-    static EntrySearcherManager *_instance;
     QList<EntrySearcher *> _instances;
 
     QRegularExpression quotedWordsMatch;
