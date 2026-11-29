@@ -59,7 +59,8 @@
  * Message handler
  */
 void messageHandler(QtMsgType type, const QMessageLogContext &context, const QString &msg) {
-    const char *str = msg.toUtf8().constData();
+    const QByteArray utf8 = msg.toUtf8();
+    const char *str = utf8.constData();
     switch (type) {
     case QtDebugMsg:
         fprintf(stderr, "Debug: %s\n", str);
