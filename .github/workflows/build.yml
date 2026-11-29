@@ -43,7 +43,7 @@ jobs:
           - os: windows-2022
             shell: "msys2 {0}"
             install_prefix: "c:/Program Files/Tagaini Jisho"
-          - os: macos-15
+          - os: macos-15-intel
             shell: bash
             install_prefix: "/Applications"
             arch: x86_64
