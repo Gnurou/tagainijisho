@@ -136,7 +136,17 @@ jobs:
       - name: Create DragNDrop installer (Mac OS)
         if: runner.os == 'macos'
         run: |
-          cpack -G DragNDrop
+          for attempt in 1 2 3 4 5; do
+            sync
+            if cpack -G DragNDrop --verbose; then
+              break
+            fi
+            if [ "$attempt" -eq 5 ]; then
+              exit 1
+            fi
+            echo "cpack DragNDrop failed (attempt $attempt/5), retrying..."
+            sleep 5
+          done
           for f in tagainijisho-*.dmg; do mv "$f" "${f%.dmg}-${{matrix.sys.arch}}.dmg"; done
         working-directory: ${{github.workspace}}/build
 
