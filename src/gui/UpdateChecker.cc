@@ -54,9 +54,13 @@ void UpdateChecker::checkForUpdates(bool beta) {
 }
 
 void UpdateChecker::finished(QNetworkReply *reply) {
+    reply->deleteLater();
+    if (reply->error() != QNetworkReply::NoError)
+        return;
+
     QString buffer(QString(reply->readAll()).trimmed());
     // If the first character is not a digit, this means we got another page
-    if (!buffer[0].isDigit())
+    if (buffer.isEmpty() || !buffer[0].isDigit())
         return;
     QString latestVersion(buffer.contains('\n') ? buffer.left(buffer.indexOf('\n')) : buffer);
     if (QString(VERSION).compare(latestVersion) < 0)
