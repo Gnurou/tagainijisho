@@ -24,6 +24,7 @@
 #include <QNetworkReply>
 #include <QNetworkRequest>
 #include <QUrl>
+#include <QVersionNumber>
 
 #if defined(Q_OS_LINUX)
 #define PLATFORM "Linux"
@@ -63,6 +64,6 @@ void UpdateChecker::finished(QNetworkReply *reply) {
     if (buffer.isEmpty() || !buffer[0].isDigit())
         return;
     QString latestVersion(buffer.contains('\n') ? buffer.left(buffer.indexOf('\n')) : buffer);
-    if (QString(VERSION).compare(latestVersion) < 0)
+    if (QVersionNumber::fromString(VERSION) < QVersionNumber::fromString(latestVersion))
         emit updateAvailable(latestVersion);
 }
