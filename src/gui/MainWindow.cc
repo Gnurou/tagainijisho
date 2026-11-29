@@ -121,14 +121,9 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), _clipboardEnabled
     // Updates checker
     _updateChecker = new UpdateChecker("/updates/latestversion.php", this);
     _betaUpdateChecker = new UpdateChecker("/updates/latestbetaversion.php", this);
-    // Message has to be queued here because of a bug in Qt 4.4 that will
-    // make the QHttp::requestFinished signal being emitted twice if the
-    // slot does not return after a couple of seconds. This problem should be
-    // fixed in Qt 4.5.
-    connect(_updateChecker, &UpdateChecker::updateAvailable, this, &MainWindow::updateAvailable,
-            Qt::QueuedConnection);
+    connect(_updateChecker, &UpdateChecker::updateAvailable, this, &MainWindow::updateAvailable);
     connect(_betaUpdateChecker, &UpdateChecker::updateAvailable, this,
-            &MainWindow::betaUpdateAvailable, Qt::QueuedConnection);
+            &MainWindow::betaUpdateAvailable);
     connect(&_updateTimer, &QTimer::timeout, this, &MainWindow::updateCheck);
     // Check every 10 minutes if the update check delay expired
     _updateTimer.setInterval(600000);
