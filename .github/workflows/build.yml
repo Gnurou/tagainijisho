@@ -15,7 +15,7 @@ jobs:
     name: Create source package
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Update packages database
         run: sudo apt-get update
       - name: Install Qt6
@@ -23,7 +23,7 @@ jobs:
       - name: Create source package
         run: ./pack/source/buildsourcerelease.sh
       - name: Upload source package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Source package
           path: ${{github.workspace}}/tagainijisho-*.tar.gz
@@ -57,7 +57,7 @@ jobs:
         shell: ${{ matrix.sys.shell }}
 
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: Source package
 
@@ -138,7 +138,7 @@ jobs:
 
       - name: Upload DEB package (Ubuntu)
         if: runner.os == 'Linux'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: DEB package
           path: ${{github.workspace}}/build/tagainijisho-*.deb
@@ -146,7 +146,7 @@ jobs:
 
       - name: Upload RPM package (Ubuntu)
         if: runner.os == 'Linux'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: RPM package
           path: ${{github.workspace}}/build/tagainijisho-*.rpm
@@ -154,7 +154,7 @@ jobs:
 
       - name: Upload NSIS installer (Windows)
         if: runner.os == 'Windows'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Windows installer
           path: ${{github.workspace}}/build/tagainijisho-*.exe
@@ -162,7 +162,7 @@ jobs:
 
       - name: Upload DragNDrop installer (Mac OS)
         if: runner.os == 'macos'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Mac OS installer (${{matrix.sys.arch}})
           path: ${{github.workspace}}/build/tagainijisho-*.dmg
@@ -176,26 +176,26 @@ jobs:
     runs-on: ubuntu-22.04
 
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: Source package
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: DEB package
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: RPM package
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: Windows installer
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: Mac OS installer (x86_64)
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: Mac OS installer (arm64)
       - name: Upload assets
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: |
             tagainijisho-*.tar.gz
