@@ -3,7 +3,7 @@ set(CPACK_PACKAGE_NAME "Tagaini Jisho")
 set(CPACK_PACKAGE_DESCRIPTION_SUMMARY
     "A Free Japanese dictionary and study assistant")
 set(CPACK_PACKAGE_VENDOR "tagaini.net")
-set(CPACK_PACKAGE_CONTACT http://www.tagaini.net)
+set(CPACK_PACKAGE_CONTACT https://www.tagaini.net)
 set(CPACK_PACKAGE_DESCRIPTION_FILE "${CMAKE_SOURCE_DIR}/README.md")
 set(CPACK_PACKAGE_VERSION ${VERSION})
 set(CPACK_PACKAGE_FILE_NAME "${CMAKE_PROJECT_NAME}-${VERSION}")
@@ -20,25 +20,8 @@ set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_SOURCE_DIR}/COPYING.txt")
 set(CPACK_RESOURCE_FILE_README "${CMAKE_SOURCE_DIR}/README.md")
 set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS "ON")
 
-# Disable all build type for safer operation. Per doc one should not set
-# CPACK_GENERATOR directly
-set(CPACK_BINARY_BUNDLE "OFF")
-set(CPACK_BINARY_CYGWIN "OFF")
-set(CPACK_BINARY_DEB "OFF")
-set(CPACK_BINARY_DRAGNDROP "OFF")
-set(CPACK_BINARY_NSIS "OFF")
-set(CPACK_BINARY_OSXX11 "OFF")
-set(CPACK_BINARY_PACKAGEMAKER "OFF")
-set(CPACK_BINARY_RPM "OFF")
-set(CPACK_BINARY_STGZ "OFF")
-set(CPACK_BINARY_TBZ2 "OFF")
-set(CPACK_BINARY_TGZ "OFF")
-set(CPACK_BINARY_TZ "OFF")
-set(CPACK_BINARY_ZIP "OFF")
-
 # OSX?
 if(UNIX AND APPLE)
-  set(CPACK_BINARY_DRAGNDROP ON)
   set(CPACK_DMG_VOLUME_NAME "Tagaini Jisho")
   set(CPACK_DMG_DS_STORE "${CMAKE_CURRENT_SOURCE_DIR}/MacOS/DS_Store")
   set(CPACK_DMG_BACKGROUND_IMAGE
@@ -53,7 +36,7 @@ if(UNIX AND APPLE)
                MACOSX_BUNDLE_LONG_VERSION_STRING ${VERSION}
                MACOSX_BUNDLE_GUI_IDENTIFIER "net.tagaini.TagainiJisho"
                MACOSX_BUNDLE_ICON_FILE appicon.icns
-               MACOSX_BUNDLE_COPYRIGHT "© 2008 - 2022, Alexandre Courbot.")
+               MACOSX_BUNDLE_COPYRIGHT "© 2008 - 2026, Alexandre Courbot.")
 
   set(ROOT_DIR "${tagaini_binary}.app/Contents")
   set(EXE_DIR "${ROOT_DIR}/MacOS")
@@ -78,42 +61,14 @@ elseif(UNIX)
     DESTINATION share/applications
     PERMISSIONS OWNER_READ GROUP_READ WORLD_READ
     COMPONENT Runtime)
-  install(
-    FILES ${CMAKE_SOURCE_DIR}/images/tagainijisho-16x16.png
-    DESTINATION share/icons/hicolor/16x16/apps
-    RENAME tagainijisho.png
-    PERMISSIONS OWNER_READ GROUP_READ WORLD_READ
-    COMPONENT Icons)
-  install(
-    FILES ${CMAKE_SOURCE_DIR}/images/tagainijisho-22x22.png
-    DESTINATION share/icons/hicolor/22x22/apps
-    RENAME tagainijisho.png
-    PERMISSIONS OWNER_READ GROUP_READ WORLD_READ
-    COMPONENT Icons)
-  install(
-    FILES ${CMAKE_SOURCE_DIR}/images/tagainijisho-32x32.png
-    DESTINATION share/icons/hicolor/32x32/apps
-    RENAME tagainijisho.png
-    PERMISSIONS OWNER_READ GROUP_READ WORLD_READ
-    COMPONENT Icons)
-  install(
-    FILES ${CMAKE_SOURCE_DIR}/images/tagainijisho-48x48.png
-    DESTINATION share/icons/hicolor/48x48/apps
-    RENAME tagainijisho.png
-    PERMISSIONS OWNER_READ GROUP_READ WORLD_READ
-    COMPONENT Icons)
-  install(
-    FILES ${CMAKE_SOURCE_DIR}/images/tagainijisho-64x64.png
-    DESTINATION share/icons/hicolor/64x64/apps
-    RENAME tagainijisho.png
-    PERMISSIONS OWNER_READ GROUP_READ WORLD_READ
-    COMPONENT Icons)
-  install(
-    FILES ${CMAKE_SOURCE_DIR}/images/tagainijisho-128x128.png
-    DESTINATION share/icons/hicolor/128x128/apps
-    RENAME tagainijisho.png
-    PERMISSIONS OWNER_READ GROUP_READ WORLD_READ
-    COMPONENT Icons)
+  foreach(SIZE 16 22 32 48 64 128)
+    install(
+      FILES ${CMAKE_SOURCE_DIR}/images/tagainijisho-${SIZE}x${SIZE}.png
+      DESTINATION share/icons/hicolor/${SIZE}x${SIZE}/apps
+      RENAME tagainijisho.png
+      PERMISSIONS OWNER_READ GROUP_READ WORLD_READ
+      COMPONENT Icons)
+  endforeach()
   # Windows? (32 or 64-bit)
 elseif(WIN32)
   set(CPACK_MONOLITHIC_INSTALL 1)
@@ -141,27 +96,18 @@ endif(UNIX AND APPLE)
 
 # Databases
 install(
-  FILES ${CMAKE_BINARY_DIR}/jmdict.db
-  DESTINATION ${DB_DIR}
-  PERMISSIONS OWNER_READ GROUP_READ WORLD_READ
-  COMPONENT Databases)
-install(
-  FILES ${CMAKE_BINARY_DIR}/kanjidic2.db
+  FILES ${CMAKE_BINARY_DIR}/jmdict.db ${CMAKE_BINARY_DIR}/kanjidic2.db
   DESTINATION ${DB_DIR}
   PERMISSIONS OWNER_READ GROUP_READ WORLD_READ
   COMPONENT Databases)
 foreach(LANG en;${DICT_LANG})
   install(
     FILES ${CMAKE_BINARY_DIR}/jmdict-${LANG}.db
+          ${CMAKE_BINARY_DIR}/kanjidic2-${LANG}.db
     DESTINATION ${DB_DIR}
     PERMISSIONS OWNER_READ GROUP_READ WORLD_READ
     COMPONENT Databases)
-  install(
-    FILES ${CMAKE_BINARY_DIR}/kanjidic2-${LANG}.db
-    DESTINATION ${DB_DIR}
-    PERMISSIONS OWNER_READ GROUP_READ WORLD_READ
-    COMPONENT Databases)
-endforeach(LANG en;${DICT_LANG})
+endforeach()
 
 # i18n files
 foreach(LANG ${UI_LANG})
@@ -170,22 +116,6 @@ foreach(LANG ${UI_LANG})
     DESTINATION ${I18N_DIR}
     PERMISSIONS OWNER_READ GROUP_READ WORLD_READ
     COMPONENT I18n)
-endforeach(LANG ${UI_LANG})
-
-# Custom install targets
-add_custom_target(install_runtime ${CMAKE_COMMAND} -D "COMPONENT=Runtime" -P
-                                  "${CMAKE_BINARY_DIR}/cmake_install.cmake")
-add_dependencies(install_runtime tagainijisho)
-add_custom_target(
-  install_databases ${CMAKE_COMMAND} -D "COMPONENT=Databases" -P
-                    "${CMAKE_BINARY_DIR}/cmake_install.cmake")
-add_dependencies(install_databases databases)
-add_custom_target(install_i18n ${CMAKE_COMMAND} -D "COMPONENT=I18n" -P
-                               "${CMAKE_BINARY_DIR}/cmake_install.cmake")
-add_dependencies(install_i18n i18n)
-add_custom_target(install_icons ${CMAKE_COMMAND} -D "COMPONENT=Icons" -P
-                                "${CMAKE_BINARY_DIR}/cmake_install.cmake")
-add_custom_target(install_nonarch)
-add_dependencies(install_nonarch install_databases install_i18n install_icons)
+endforeach()
 
 include(CPack)
