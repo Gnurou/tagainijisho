@@ -132,14 +132,14 @@ Or generate a drag'n drop installer:
 
 Make sure the following MSYS2 packages are installed:
 
-    gzip mingw-w64-x86_64-toolchain mingw-w64-x86_64-zlib mingw-w64-x86_64-pcre2 mingw-w64-x86_64-libpng mingw-w64-x86_64-harfbuzz mingw-w64-x86_64-libwebp mingw-w64-x86_64-qt6-static mingw-w64-x86_64-cmake mingw-w64-x86_64-ninja mingw-w64-x86_64-nsis
+    gzip mingw-w64-ucrt-x86_64-toolchain mingw-w64-ucrt-x86_64-zlib mingw-w64-ucrt-x86_64-pcre2 mingw-w64-ucrt-x86_64-libpng mingw-w64-ucrt-x86_64-harfbuzz mingw-w64-ucrt-x86_64-libwebp mingw-w64-ucrt-x86_64-qt6-static mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja mingw-w64-ucrt-x86_64-nsis
 
 We use a static Qt6 package to facilitate packaging, but feel free to use the non-static Qt6 package
 if you don't plan to create an installer.
 
-`/mingw64/bin` will also need to be in your `PATH`, so add it if it is not already there:
+`/ucrt64/bin` will also need to be in your `PATH`, so add it if it is not already there:
 
-    export PATH="/mingw64/bin:$PATH"
+    export PATH="/ucrt64/bin:$PATH"
 
 Invoke CMake:
 

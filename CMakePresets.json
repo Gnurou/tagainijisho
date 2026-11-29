@@ -58,7 +58,7 @@
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release",
         "CMAKE_INSTALL_PREFIX": "c:/Program Files/Tagaini Jisho",
-        "MINGW_DIR": "/mingw64"
+        "MINGW_DIR": "/ucrt64"
       },
       "condition": {
         "type": "equals",
