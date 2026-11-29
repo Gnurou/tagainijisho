@@ -59,7 +59,6 @@ if(UNIX AND APPLE)
   set(EXE_DIR "${ROOT_DIR}/MacOS")
   set(DB_DIR ${EXE_DIR})
   set(I18N_DIR "${EXE_DIR}/i18n")
-  set(SYS_QT_I18N_DIR "/Developer/Applications/Qt/translations")
 
   # Other UNIX?
 elseif(UNIX)
@@ -67,7 +66,6 @@ elseif(UNIX)
   set(ROOT_DIR share/tagainijisho)
   set(DB_DIR ${ROOT_DIR})
   set(I18N_DIR ${ROOT_DIR}/i18n)
-  set(RESOURCES_DIR ${ROOT_DIR})
 
   # Desktop and icon files
   install(
@@ -130,8 +128,6 @@ elseif(WIN32)
 
   set(DB_DIR ".")
   set(I18N_DIR "./i18n")
-  # TODO this is probably incorrect...
-  set(SYS_QT_I18N_DIR "${CMAKE_INSTALL_PREFIX}/share/qt/translations")
 
   # Runtime libraries
   set(MINGW_DIR "c:/msys64/ucrt64" CACHE PATH "Path to MinGW installation")
@@ -141,10 +137,6 @@ elseif(WIN32)
           ${MINGW_DIR}/bin/libgcc_s_seh-1.dll
     COMPONENT Runtime
     DESTINATION ".")
-  # Qt config file
-  install(
-    CODE "file(WRITE \"\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/${RESOURCES_DIR}/qt.conf\" \"[Paths]\n\rPlugins = plugins\n\rTranslations = i18n\n\r\")"
-    COMPONENT Runtime)
 endif(UNIX AND APPLE)
 
 # Databases
@@ -179,19 +171,6 @@ foreach(LANG ${UI_LANG})
     PERMISSIONS OWNER_READ GROUP_READ WORLD_READ
     COMPONENT I18n)
 endforeach(LANG ${UI_LANG})
-
-# Extra Qt translations
-if(EXISTS ${SYS_QT_I18N_DIR})
-  foreach(LANG ${UI_LANG})
-    set(QMFILE "${SYS_QT_I18N_DIR}/qt_${LANG}.qm")
-    if(EXISTS ${QMFILE})
-      install(
-        FILES ${QMFILE}
-        DESTINATION "${I18N_DIR}"
-        COMPONENT Runtime)
-    endif(EXISTS ${QMFILE})
-  endforeach(LANG ${UI_LANG})
-endif(EXISTS ${SYS_QT_I18N_DIR})
 
 # Custom install targets
 add_custom_target(install_runtime ${CMAKE_COMMAND} -D "COMPONENT=Runtime" -P
