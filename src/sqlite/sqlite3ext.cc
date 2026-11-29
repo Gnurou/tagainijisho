@@ -82,14 +82,14 @@ static void uniquecount_aggr_finalize(sqlite3_context *context) {
 static void fts_compress(sqlite3_context *context, int argc, sqlite3_value **argv) {
     QByteArray text(reinterpret_cast<const char *>(sqlite3_value_text(argv[0])));
     QByteArray compressed(qCompress(text, 9));
-    sqlite3_result_blob(context, compressed.data(), compressed.length(), 0);
+    sqlite3_result_blob(context, compressed.data(), compressed.length(), SQLITE_TRANSIENT);
 }
 
 static void fts_uncompress(sqlite3_context *context, int argc, sqlite3_value **argv) {
     QByteArray data(static_cast<const char *>(sqlite3_value_blob(argv[0])),
                     sqlite3_value_bytes(argv[0]));
     QByteArray text(qUncompress(data));
-    sqlite3_result_text(context, text.data(), text.size(), 0);
+    sqlite3_result_text(context, text.data(), text.size(), SQLITE_TRANSIENT);
 }
 
 int isToIgnore(const char *token) {
