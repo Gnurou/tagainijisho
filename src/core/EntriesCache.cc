@@ -99,7 +99,7 @@ EntryPointer EntriesCache::_get(EntryType type, EntryId id) {
     // Keep a reference to the entry now - this is needed
     // for the case the cache size is zero
     EntryPointer ret(entry, &_removeAndDelete);
-    _cacheMutex.lock();
+    QMutexLocker cacheLocker(&_cacheMutex);
     _cache << ret;
     while (_cache.size() > cacheSize.value())
         _cache.removeFirst();
@@ -109,8 +109,6 @@ EntryPointer EntriesCache::_get(EntryType type, EntryId id) {
 #ifdef DEBUG_ENTRIES_CACHE
     qDebug("Entry <%d,%d> loaded, %d in cache", entry->type(), entry->id(), _loadedEntries.size());
 #endif
-    _cacheMutex.unlock();
-    loadedLocker.unlock();
 
     return ret;
 }

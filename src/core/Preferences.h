@@ -21,6 +21,7 @@
 #include <QtDebug>
 
 #include <QMutex>
+#include <QMutexLocker>
 #include <QObject>
 #include <QSettings>
 
@@ -75,13 +76,14 @@ template <class T> class PreferenceItem : public PreferenceRoot {
     PreferenceItem(const QString &group, const QString &name, const T &defaultValue,
                    bool persistent = false)
         : PreferenceRoot(group, name), _defaultValue(defaultValue) {
-        _settingsMutex().lock();
-        _prefsSettings().beginGroup(_group);
-        QVariant v = _prefsSettings().value(_name, _defaultValue);
-        _value = v.value<T>();
-        _isDefault = !_prefsSettings().contains(name);
-        _prefsSettings().endGroup();
-        _settingsMutex().unlock();
+        {
+            QMutexLocker locker(&_settingsMutex());
+            _prefsSettings().beginGroup(_group);
+            QVariant v = _prefsSettings().value(_name, _defaultValue);
+            _value = v.value<T>();
+            _isDefault = !_prefsSettings().contains(name);
+            _prefsSettings().endGroup();
+        }
         if (_isDefault && persistent)
             set(value());
     }
@@ -93,13 +95,14 @@ template <class T> class PreferenceItem : public PreferenceRoot {
      */
     void set(const T &newVal) {
         bool toEmit(value() != newVal);
-        _settingsMutex().lock();
-        _prefsSettings().beginGroup(_group);
-        _prefsSettings().setValue(_name, newVal);
-        _prefsSettings().endGroup();
-        _value = newVal;
-        _isDefault = false;
-        _settingsMutex().unlock();
+        {
+            QMutexLocker locker(&_settingsMutex());
+            _prefsSettings().beginGroup(_group);
+            _prefsSettings().setValue(_name, newVal);
+            _prefsSettings().endGroup();
+            _value = newVal;
+            _isDefault = false;
+        }
         if (toEmit)
             emit valueChanged(value());
     }
@@ -108,13 +111,14 @@ template <class T> class PreferenceItem : public PreferenceRoot {
      */
     void reset() {
         bool toEmit(value() != defaultValue());
-        _settingsMutex().lock();
-        _prefsSettings().beginGroup(_group);
-        _prefsSettings().remove(_name);
-        _prefsSettings().endGroup();
-        _value = _defaultValue;
-        _isDefault = true;
-        _settingsMutex().unlock();
+        {
+            QMutexLocker locker(&_settingsMutex());
+            _prefsSettings().beginGroup(_group);
+            _prefsSettings().remove(_name);
+            _prefsSettings().endGroup();
+            _value = _defaultValue;
+            _isDefault = true;
+        }
         if (toEmit)
             emit valueChanged(value());
     }

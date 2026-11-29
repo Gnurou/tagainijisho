@@ -45,9 +45,10 @@ bool ASyncQuery::exec(const QString &qString) {
     if (!_active) {
         _currentQuery = qString;
         _active = true;
-        _dbConn->_waitingQueueMutex.lock();
-        _dbConn->_waitingQueue << this;
-        _dbConn->_waitingQueueMutex.unlock();
+        {
+            QMutexLocker locker(&_dbConn->_waitingQueueMutex);
+            _dbConn->_waitingQueue << this;
+        }
         // Inform the thread that it has stuff to process!
         emit queryReady();
         return true;
@@ -138,9 +139,10 @@ bool ASyncQuery::abort() {
     if (!active())
         return false;
     // Remove our instance from the waiting queue, if any
-    _dbConn->_waitingQueueMutex.lock();
-    _dbConn->_waitingQueue.removeAll(this);
-    _dbConn->_waitingQueueMutex.unlock();
+    {
+        QMutexLocker locker(&_dbConn->_waitingQueueMutex);
+        _dbConn->_waitingQueue.removeAll(this);
+    }
     // Stop our execution if we are running;
     _dbConn->_abortRunningQuery(this);
     // Here we are sure we are not running
