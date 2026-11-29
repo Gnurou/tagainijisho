@@ -23,10 +23,6 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(Qt6 6.4 REQUIRED COMPONENTS Core Widgets PrintSupport Network LinguistTools)
 
-# FIXME only required when CMake downloads dictionary files. Not necessary for
-# building from source package.
-find_program(GZIP NAMES gzip REQUIRED)
-
 # Global compiler options - applied to all targets via add_compile_options
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
   add_compile_options(-Wall -Wextra -Wnon-virtual-dtor -Wno-unused-parameter)

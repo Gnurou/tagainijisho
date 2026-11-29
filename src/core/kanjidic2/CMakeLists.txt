@@ -21,6 +21,7 @@ else()
   set(KANJIDIC2_FILE "${CMAKE_SOURCE_DIR}/3rdparty/kanjidic2.xml")
 
   if(NOT EXISTS ${KANJIDIC2_FILE})
+    find_program(GZIP NAMES gzip REQUIRED)
     message(STATUS "Downloading Kanjidic2 from ${KANJIDIC2_SOURCE}")
     file(DOWNLOAD ${KANJIDIC2_SOURCE}
          ${CMAKE_SOURCE_DIR}/3rdparty/kanjidic2.xml.gz SHOW_PROGRESS)
@@ -47,6 +48,7 @@ else()
   set(KANJIVG_FILE "${CMAKE_SOURCE_DIR}/3rdparty/kanjivg.xml")
 
   if(NOT EXISTS ${KANJIVG_FILE})
+    find_program(GZIP NAMES gzip REQUIRED)
     message(STATUS "Downloading KanjiVG from ${KANJIVG_SOURCE}")
     file(DOWNLOAD ${KANJIVG_SOURCE}
          ${CMAKE_SOURCE_DIR}/3rdparty/kanjivg-latest.xml.gz SHOW_PROGRESS)

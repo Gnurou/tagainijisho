@@ -13,6 +13,7 @@ else()
   set(JMDICT_FILE "${CMAKE_SOURCE_DIR}/3rdparty/JMdict")
 
   if(NOT EXISTS ${JMDICT_FILE})
+    find_program(GZIP NAMES gzip REQUIRED)
     foreach(JMDICT_SOURCE ${JMDICT_MIRRORS})
       message(STATUS "Downloading JMdict from ${JMDICT_SOURCE}")
       file(
