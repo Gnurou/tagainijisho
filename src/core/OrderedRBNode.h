@@ -90,6 +90,7 @@ template <class T> class OrderedRBMemTree;
  * A node type that implements hierarchy through simple pointers.
  */
 template <class T> class OrderedRBNode : public OrderedRBNodeBase<T> {
+    template <typename Node> friend void deleteAllTreeNodes(Node *&);
     friend class OrderedRBTreeTests;
 
   private:
