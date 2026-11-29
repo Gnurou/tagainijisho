@@ -45,7 +45,7 @@ Kanjidic2FilterWidget::Kanjidic2FilterWidget(QWidget *parent)
                  << "components" << "unicode" << "skip" << "fourCorner" << "grades";
 
     QGroupBox *_strokeCountGroupBox = new QGroupBox(tr("Stroke count"), this);
-    connect(_strokeCountGroupBox, SIGNAL(toggled(bool)), this, SLOT(commandUpdate()));
+    connect(_strokeCountGroupBox, &QGroupBox::toggled, this, &Kanjidic2FilterWidget::commandUpdate);
     {
         QVBoxLayout *vLayout = new QVBoxLayout(_strokeCountGroupBox);
         QHBoxLayout *hLayout = new QHBoxLayout();
@@ -54,19 +54,21 @@ Kanjidic2FilterWidget::Kanjidic2FilterWidget(QWidget *parent)
         _strokeCountSpinBox->setSpecialValueText("");
         _strokeCountSpinBox->setRange(0, 34);
         hLayout->addWidget(_strokeCountSpinBox);
-        connect(_strokeCountSpinBox, SIGNAL(valueChanged(int)), this, SLOT(onStrokeRangeChanged()));
+        connect(_strokeCountSpinBox, &QSpinBox::valueChanged, this,
+                &Kanjidic2FilterWidget::onStrokeRangeChanged);
         _maxStrokeCountSpinBox = new TJSpinBox(this);
         _maxStrokeCountSpinBox->setSpecialValueText("");
         _maxStrokeCountSpinBox->setRange(0, 34);
         _maxStrokeCountSpinBox->setVisible(false);
         _maxStrokeCountSpinBox->setEnabled(false);
         hLayout->addWidget(_maxStrokeCountSpinBox);
-        connect(_maxStrokeCountSpinBox, SIGNAL(valueChanged(int)), this,
-                SLOT(onStrokeRangeChanged()));
+        connect(_maxStrokeCountSpinBox, &QSpinBox::valueChanged, this,
+                &Kanjidic2FilterWidget::onStrokeRangeChanged);
         _rangeCheckBox = new QCheckBox(tr("Range"), _strokeCountGroupBox);
         vLayout->addLayout(hLayout);
         vLayout->addWidget(_rangeCheckBox);
-        connect(_rangeCheckBox, SIGNAL(toggled(bool)), this, SLOT(onStrokeRangeToggled(bool)));
+        connect(_rangeCheckBox, &QAbstractButton::toggled, this,
+                &Kanjidic2FilterWidget::onStrokeRangeToggled);
     }
     QGroupBox *componentsGroupBox = new QGroupBox(this);
     {
@@ -76,7 +78,7 @@ Kanjidic2FilterWidget::Kanjidic2FilterWidget(QWidget *parent)
         label->setAlignment(Qt::AlignHCenter);
         vLayout->addWidget(label);
         _radicals = new TJLineEdit(componentsGroupBox);
-        connect(_radicals, SIGNAL(textChanged(const QString &)), this, SLOT(commandUpdate()));
+        connect(_radicals, &QLineEdit::textChanged, this, &Kanjidic2FilterWidget::commandUpdate);
         // _radKSelector will be allocated the first time it is used
         _radKSelector = 0;
         _radicals->installEventFilter(this);
@@ -87,7 +89,7 @@ Kanjidic2FilterWidget::Kanjidic2FilterWidget(QWidget *parent)
         _components = new TJLineEdit(componentsGroupBox);
         KanjiValidator *kanjiValidator = new KanjiValidator(_components);
         _components->setValidator(kanjiValidator);
-        connect(_components, SIGNAL(textChanged(const QString &)), this, SLOT(commandUpdate()));
+        connect(_components, &QLineEdit::textChanged, this, &Kanjidic2FilterWidget::commandUpdate);
         // _compKSelector will be allocated the first time it is used
         _compKSelector = 0;
         _components->installEventFilter(this);
@@ -105,7 +107,8 @@ Kanjidic2FilterWidget::Kanjidic2FilterWidget(QWidget *parent)
         QFont font = _unicode->font();
         font.setCapitalization(QFont::AllUppercase);
         _unicode->setFont(font);
-        connect(_unicode, SIGNAL(valueChanged(int)), this, SLOT(delayedCommandUpdate()));
+        connect(_unicode, &QSpinBox::valueChanged, this,
+                &Kanjidic2FilterWidget::delayedCommandUpdate);
         hLayout->addWidget(_unicode);
     }
     QGroupBox *skipGroupBox = new QGroupBox(tr("SKIP code"), this);
@@ -115,17 +118,20 @@ Kanjidic2FilterWidget::Kanjidic2FilterWidget(QWidget *parent)
         _skip1->setRange(0, 4);
         _skip1->setCorrectionMode(QAbstractSpinBox::CorrectToNearestValue);
         hLayout->addWidget(_skip1);
-        connect(_skip1, SIGNAL(valueChanged(int)), this, SLOT(delayedCommandUpdate()));
+        connect(_skip1, &QSpinBox::valueChanged, this,
+                &Kanjidic2FilterWidget::delayedCommandUpdate);
         _skip2 = new TJSpinBox(unicodeGroupBox);
         _skip2->setRange(0, 30);
         _skip2->setCorrectionMode(QAbstractSpinBox::CorrectToNearestValue);
         hLayout->addWidget(_skip2);
-        connect(_skip2, SIGNAL(valueChanged(int)), this, SLOT(delayedCommandUpdate()));
+        connect(_skip2, &QSpinBox::valueChanged, this,
+                &Kanjidic2FilterWidget::delayedCommandUpdate);
         _skip3 = new TJSpinBox(unicodeGroupBox);
         _skip3->setRange(0, 30);
         _skip3->setCorrectionMode(QAbstractSpinBox::CorrectToNearestValue);
         hLayout->addWidget(_skip3);
-        connect(_skip3, SIGNAL(valueChanged(int)), this, SLOT(delayedCommandUpdate()));
+        connect(_skip3, &QSpinBox::valueChanged, this,
+                &Kanjidic2FilterWidget::delayedCommandUpdate);
     }
     QGroupBox *fourCornerGroupBox = new QGroupBox(tr("Four corner"), this);
     {
@@ -134,23 +140,28 @@ Kanjidic2FilterWidget::Kanjidic2FilterWidget(QWidget *parent)
         hLayout->addLayout(gLayout);
         _fcTopLeft = new QComboBox(fourCornerGroupBox);
         prepareFourCornerComboBox(_fcTopLeft);
-        connect(_fcTopLeft, SIGNAL(currentIndexChanged(int)), this, SLOT(delayedCommandUpdate()));
+        connect(_fcTopLeft, &QComboBox::currentIndexChanged, this,
+                &Kanjidic2FilterWidget::delayedCommandUpdate);
         gLayout->addWidget(_fcTopLeft, 0, 0);
         _fcTopRight = new QComboBox(fourCornerGroupBox);
         prepareFourCornerComboBox(_fcTopRight);
-        connect(_fcTopRight, SIGNAL(currentIndexChanged(int)), this, SLOT(delayedCommandUpdate()));
+        connect(_fcTopRight, &QComboBox::currentIndexChanged, this,
+                &Kanjidic2FilterWidget::delayedCommandUpdate);
         gLayout->addWidget(_fcTopRight, 0, 1);
         _fcBotLeft = new QComboBox(fourCornerGroupBox);
         prepareFourCornerComboBox(_fcBotLeft);
-        connect(_fcBotLeft, SIGNAL(currentIndexChanged(int)), this, SLOT(delayedCommandUpdate()));
+        connect(_fcBotLeft, &QComboBox::currentIndexChanged, this,
+                &Kanjidic2FilterWidget::delayedCommandUpdate);
         gLayout->addWidget(_fcBotLeft, 1, 0);
         _fcBotRight = new QComboBox(fourCornerGroupBox);
         prepareFourCornerComboBox(_fcBotRight);
-        connect(_fcBotRight, SIGNAL(currentIndexChanged(int)), this, SLOT(delayedCommandUpdate()));
+        connect(_fcBotRight, &QComboBox::currentIndexChanged, this,
+                &Kanjidic2FilterWidget::delayedCommandUpdate);
         gLayout->addWidget(_fcBotRight, 1, 1);
         _fcExtra = new QComboBox(fourCornerGroupBox);
         prepareFourCornerComboBox(_fcExtra);
-        connect(_fcExtra, SIGNAL(currentIndexChanged(int)), this, SLOT(delayedCommandUpdate()));
+        connect(_fcExtra, &QComboBox::currentIndexChanged, this,
+                &Kanjidic2FilterWidget::delayedCommandUpdate);
         hLayout->addWidget(_fcExtra);
     }
     QGroupBox *gradeGroupBox = new QGroupBox(tr("School grade"), this);
@@ -169,15 +180,16 @@ Kanjidic2FilterWidget::Kanjidic2FilterWidget(QWidget *parent)
             action->setProperty("Agrade", i);
             action->setCheckable(true);
         }
-        connect(actionGroup, SIGNAL(triggered(QAction *)), this, SLOT(onGradeTriggered(QAction *)));
+        connect(actionGroup, &QActionGroup::triggered, this,
+                &Kanjidic2FilterWidget::onGradeTriggered);
         menu->addActions(actionGroup->actions());
         menu->addSeparator();
         allKyouku = menu->addAction(tr("All &Kyouiku kanji"));
         allKyouku->setCheckable(true);
-        connect(allKyouku, SIGNAL(toggled(bool)), this, SLOT(allKyoukuKanjis(bool)));
+        connect(allKyouku, &QAction::toggled, this, &Kanjidic2FilterWidget::allKyoukuKanjis);
         allJouyou = menu->addAction(tr("All &Jouyou kanji"));
         allJouyou->setCheckable(true);
-        connect(allJouyou, SIGNAL(toggled(bool)), this, SLOT(allJouyouKanjis(bool)));
+        connect(allJouyou, &QAction::toggled, this, &Kanjidic2FilterWidget::allJouyouKanjis);
 
         _gradeButton->setMenu(menu);
         hLayout->addWidget(_gradeButton);

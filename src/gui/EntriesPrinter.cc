@@ -165,8 +165,8 @@ void EntriesPrinter::printPreview(const QModelIndexList &entries, QPrinter *prin
     _entries = entries;
     QPrintPreviewDialog dialog(printer, qobject_cast<QWidget *>(parent()));
     dialog.setWindowTitle(tr("Print preview"));
-    connect(&dialog, SIGNAL(paintRequested(QPrinter *)), this,
-            SLOT(prepareAndPrintJob(QPrinter *)));
+    connect(&dialog, &QPrintPreviewDialog::paintRequested, this,
+            &EntriesPrinter::prepareAndPrintJob);
     dialog.exec();
 }
 
@@ -179,7 +179,7 @@ void EntriesPrinter::printBookletPreview(const QModelIndexList &entries, QPrinte
     _entries = entries;
     QPrintPreviewDialog dialog(printer, qobject_cast<QWidget *>(parent()));
     dialog.setWindowTitle(tr("Booklet print preview"));
-    connect(&dialog, SIGNAL(paintRequested(QPrinter *)), this,
-            SLOT(prepareAndPrintBookletJob(QPrinter *)));
+    connect(&dialog, &QPrintPreviewDialog::paintRequested, this,
+            &EntriesPrinter::prepareAndPrintBookletJob);
     dialog.exec();
 }

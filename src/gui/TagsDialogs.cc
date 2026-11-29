@@ -39,10 +39,10 @@ TagsLineInput::TagsLineInput(QWidget *parent) : TJLineEdit(parent) {
     tagsCompleter->setCaseSensitivity(Qt::CaseInsensitive);
     //	tagsCompleter->setModelSorting(QCompleter::CaseInsensitivelySortedModel);
     tagsCompleter->setWidget(this);
-    connect(this, SIGNAL(cursorPositionChanged(int, int)), this, SLOT(checkCompletion()));
-    connect(this, SIGNAL(textChanged(const QString &)), this, SLOT(onTextChanged(const QString &)));
-    connect(tagsCompleter, SIGNAL(activated(const QString &)), this,
-            SLOT(completeText(const QString &)));
+    connect(this, &QLineEdit::cursorPositionChanged, this, &TagsLineInput::checkCompletion);
+    connect(this, &QLineEdit::textChanged, this, &TagsLineInput::onTextChanged);
+    connect(tagsCompleter, qOverload<const QString &>(&QCompleter::activated), this,
+            &TagsLineInput::completeText);
 }
 
 void TagsLineInput::onTextChanged(const QString &newText) {
@@ -110,8 +110,8 @@ TagsInputDialog::TagsInputDialog(const QString &title, const QString &message,
 
     QDialogButtonBox *buttons =
         new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, Qt::Horizontal, this);
-    connect(buttons, SIGNAL(accepted()), this, SLOT(accept()));
-    connect(buttons, SIGNAL(rejected()), this, SLOT(reject()));
+    connect(buttons, &QDialogButtonBox::accepted, this, &QDialog::accept);
+    connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
 
     QVBoxLayout *layout = new QVBoxLayout(this);
     layout->addWidget(label);

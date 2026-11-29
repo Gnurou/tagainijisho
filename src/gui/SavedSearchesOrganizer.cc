@@ -158,7 +158,8 @@ bool SavedSearchesTreeWidget::dropMimeData(QTreeWidgetItem *parent, int index,
 
 void SavedSearchesTreeWidget::contextMenuEvent(QContextMenuEvent *event) {
     QMenu menu(this);
-    menu.addAction(QIcon(":/images/icons/delete.png"), tr("Delete"), this, SLOT(deleteSelection()));
+    menu.addAction(QIcon(":/images/icons/delete.png"), tr("Delete"), this,
+                   &SavedSearchesTreeWidget::deleteSelection);
     menu.exec(event->globalPos());
 }
 

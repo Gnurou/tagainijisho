@@ -42,7 +42,7 @@ UpdateChecker::UpdateChecker(const QString &versionURL, QObject *parent)
     : QObject(parent), _versionURL(versionURL) {
     _http = new QNetworkAccessManager(this);
 
-    connect(_http, SIGNAL(finished(QNetworkReply *)), this, SLOT(finished(QNetworkReply *)));
+    connect(_http, &QNetworkAccessManager::finished, this, &UpdateChecker::finished);
 }
 
 UpdateChecker::~UpdateChecker() {}

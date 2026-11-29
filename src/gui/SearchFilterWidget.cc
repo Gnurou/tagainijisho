@@ -23,7 +23,7 @@ SearchFilterWidget::SearchFilterWidget(QWidget *parent, const QString &feature)
     : QWidget(parent), _feature(feature), _autoUpdateQuery(true), _propsToSave() {
     _timer.setSingleShot(true);
     _timer.setInterval(500);
-    connect(&_timer, SIGNAL(timeout()), this, SIGNAL(commandUpdated()));
+    connect(&_timer, &QTimer::timeout, this, &SearchFilterWidget::commandUpdated);
 }
 
 void SearchFilterWidget::updateVisualState() {

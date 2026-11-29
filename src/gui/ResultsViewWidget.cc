@@ -23,17 +23,17 @@ ResultsViewWidget::ResultsViewWidget(QWidget *parent) : QWidget(parent), _result
 
 void ResultsViewWidget::setModel(ResultsList *rList) {
     if (_results) {
-        disconnect(_results, SIGNAL(rowsRemoved(QModelIndex, int, int)), this,
-                   SLOT(updateResultsCount()));
-        disconnect(_results, SIGNAL(queryEnded()), this, SLOT(onSearchFinished()));
-        disconnect(_results, SIGNAL(queryStarted()), this, SLOT(onSearchStarted()));
+        disconnect(_results, &QAbstractItemModel::rowsRemoved, this,
+                   &ResultsViewWidget::updateResultsCount);
+        disconnect(_results, &ResultsList::queryEnded, this, &ResultsViewWidget::onSearchFinished);
+        disconnect(_results, &ResultsList::queryStarted, this, &ResultsViewWidget::onSearchStarted);
     }
     _results = rList;
     if (_results) {
-        connect(_results, SIGNAL(queryStarted()), this, SLOT(onSearchStarted()));
-        connect(_results, SIGNAL(queryEnded()), this, SLOT(onSearchFinished()));
-        connect(_results, SIGNAL(rowsRemoved(QModelIndex, int, int)), this,
-                SLOT(updateResultsCount()));
+        connect(_results, &ResultsList::queryStarted, this, &ResultsViewWidget::onSearchStarted);
+        connect(_results, &ResultsList::queryEnded, this, &ResultsViewWidget::onSearchFinished);
+        connect(_results, &QAbstractItemModel::rowsRemoved, this,
+                &ResultsViewWidget::updateResultsCount);
     }
     _resultsView->setModel(rList);
 }

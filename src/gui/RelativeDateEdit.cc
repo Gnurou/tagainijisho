@@ -62,9 +62,10 @@ RelativeDatePopup::RelativeDatePopup(RelativeDate &date, QWidget *parent)
     vLayout->addWidget(new QLabel(tr("Absolute date:"), this));
     vLayout->addWidget(_calendar);
 
-    connect(relativeOkButton, SIGNAL(clicked()), this, SLOT(onRelativeDateSelected()));
-    connect(_notSetButton, SIGNAL(clicked()), this, SLOT(onNotSetSelected()));
-    connect(_calendar, SIGNAL(clicked(QDate)), this, SLOT(onAbsoluteDateSelected(QDate)));
+    connect(relativeOkButton, &QAbstractButton::clicked, this,
+            &RelativeDatePopup::onRelativeDateSelected);
+    connect(_notSetButton, &QAbstractButton::clicked, this, &RelativeDatePopup::onNotSetSelected);
+    connect(_calendar, &QCalendarWidget::clicked, this, &RelativeDatePopup::onAbsoluteDateSelected);
     //	connect(this, SIGNAL(dateSelected()), this, SLOT(sync()));
     sync();
 }
@@ -121,8 +122,8 @@ RelativeDateEdit::RelativeDateEdit(QWidget *parent)
     _popup.installEventFilter(this);
     setCheckable(true);
     setMaxTextWidth(100);
-    connect(this, SIGNAL(toggled(bool)), this, SLOT(togglePopup(bool)));
-    connect(&_popup, SIGNAL(dateSelected()), this, SLOT(onDateSelected()));
+    connect(this, &QAbstractButton::toggled, this, &RelativeDateEdit::togglePopup);
+    connect(&_popup, &RelativeDatePopup::dateSelected, this, &RelativeDateEdit::onDateSelected);
     updateButtonTitle();
 }
 

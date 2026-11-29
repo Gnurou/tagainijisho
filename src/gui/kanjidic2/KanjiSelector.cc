@@ -38,8 +38,7 @@ ComplementsList::ComplementsList(QWidget *parent)
     setFont(baseFont);
     setupGridSize();
     setMouseTracking(true);
-    connect(this, SIGNAL(itemEntered(QListWidgetItem *)), this,
-            SLOT(onItemEntered(QListWidgetItem *)));
+    connect(this, &QListWidget::itemEntered, this, &ComplementsList::onItemEntered);
 }
 
 void ComplementsList::setupGridSize() {
@@ -92,7 +91,8 @@ KanjiSelector::KanjiSelector(QWidget *parent)
     : QFrame(parent), _associate(0), _outOfSyncWithAssociate(false),
       _ignoreAssociateSignals(false) {
     setupUi(this);
-    connect(_complementsList, SIGNAL(itemSelectionChanged()), this, SLOT(onSelectionChanged()));
+    connect(_complementsList, &QListWidget::itemSelectionChanged, this,
+            &KanjiSelector::onSelectionChanged);
     resize(complementsList()->gridSize().width() * 10 +
                complementsList()->verticalScrollBar()->width(),
            complementsList()->gridSize().height() * 7);
@@ -107,16 +107,16 @@ void KanjiSelector::showEvent(QShowEvent *event) {
 
 void KanjiSelector::associateTo(QLineEdit *associate) {
     if (_associate) {
-        disconnect(_associate, SIGNAL(textChanged(QString)), this, SLOT(onAssociateChanged()));
-        disconnect(this, SIGNAL(selectionChanged(QSet<uint>)), this,
-                   SLOT(updateAssociateFromSelection(QSet<uint>)));
+        disconnect(_associate, &QLineEdit::textChanged, this, &KanjiSelector::onAssociateChanged);
+        disconnect(this, &KanjiSelector::selectionChanged, this,
+                   &KanjiSelector::updateAssociateFromSelection);
     }
     _associate = associate;
     if (!_associate)
         return;
-    connect(_associate, SIGNAL(textChanged(QString)), this, SLOT(onAssociateChanged()));
-    connect(this, SIGNAL(selectionChanged(QSet<uint>)), this,
-            SLOT(updateAssociateFromSelection(QSet<uint>)));
+    connect(_associate, &QLineEdit::textChanged, this, &KanjiSelector::onAssociateChanged);
+    connect(this, &KanjiSelector::selectionChanged, this,
+            &KanjiSelector::updateAssociateFromSelection);
 }
 
 void KanjiSelector::updateAssociateFromSelection(QSet<uint> selection) {
@@ -424,10 +424,10 @@ KanjiInputter::KanjiInputter(KanjiSelector *selector, bool useLineEdit, QWidget 
     _selector->setParent(this);
     _selector->layout()->setContentsMargins(0, 0, 0, 0);
     layout->addWidget(_selector);
-    connect(selector, SIGNAL(startQuery()), _results, SLOT(startReceive()));
-    connect(selector, SIGNAL(endQuery()), _results, SLOT(endReceive()));
-    connect(selector, SIGNAL(foundResult(QString)), _results, SLOT(addItem(QString)));
-    connect(_results, SIGNAL(kanjiSelected(QString)), this, SIGNAL(kanjiSelected(QString)));
+    connect(selector, &KanjiSelector::startQuery, _results, &KanjiResultsView::startReceive);
+    connect(selector, &KanjiSelector::endQuery, _results, &KanjiResultsView::endReceive);
+    connect(selector, &KanjiSelector::foundResult, _results, &KanjiResultsView::addItem);
+    connect(_results, &KanjiResultsView::kanjiSelected, this, &KanjiInputter::kanjiSelected);
     resize(_selector->complementsList()->gridSize().width() * 10 +
                _selector->complementsList()->verticalScrollBar()->width(),
            _selector->complementsList()->gridSize().height() * 7 + _results->sizeHint().height());
@@ -444,15 +444,14 @@ KanjiInputPopupAction::KanjiInputPopupAction(KanjiInputter *popup, const QString
     setIcon(QIcon(":/images/icons/component-selector.png"));
     setToolTip(tr("Triggers the kanji input panel"));
     setCheckable(true);
-    connect(this, SIGNAL(toggled(bool)), this, SLOT(togglePopup(bool)));
-    connect(QApplication::instance(), SIGNAL(focusChanged(QWidget *, QWidget *)), this,
-            SLOT(onFocusChanged(QWidget *, QWidget *)));
+    connect(this, &QAction::toggled, this, &KanjiInputPopupAction::togglePopup);
+    connect(qApp, &QApplication::focusChanged, this, &KanjiInputPopupAction::onFocusChanged);
     _popup->hide();
     _popup->installEventFilter(this);
     _popup->setFrameStyle(QFrame::StyledPanel | QFrame::Raised);
     _popup->setWindowFlags(Qt::Popup);
-    connect(_popup, SIGNAL(kanjiSelected(QString)), this,
-            SLOT(onComponentSearchKanjiSelected(QString)));
+    connect(_popup, &KanjiInputter::kanjiSelected, this,
+            &KanjiInputPopupAction::onComponentSearchKanjiSelected);
 }
 
 void KanjiInputPopupAction::togglePopup(bool status) {

@@ -24,15 +24,15 @@
 
 ResultsList::ResultsList(QObject *parent)
     : QAbstractListModel(parent), entries(), displayedUntil(0), dbThread(), query(&dbThread) {
-    connect(&timer, SIGNAL(timeout()), this, SLOT(updateViews()));
+    connect(&timer, &QTimer::timeout, this, &ResultsList::updateViews);
     timer.setInterval(100);
 
     // Results emitted by a query are added to us
-    connect(&query, SIGNAL(result(EntryRef)), this, SLOT(addResult(EntryRef)));
-    connect(&query, SIGNAL(firstResult()), this, SLOT(startReceive()));
-    connect(&query, SIGNAL(completed()), this, SLOT(endReceive()));
-    connect(&query, SIGNAL(aborted()), this, SLOT(endReceive()));
-    connect(&query, SIGNAL(error(QString)), this, SLOT(endReceive()));
+    connect(&query, &ASyncEntryFinder::result, this, &ResultsList::addResult);
+    connect(&query, &ASyncQuery::firstResult, this, &ResultsList::startReceive);
+    connect(&query, &ASyncQuery::completed, this, &ResultsList::endReceive);
+    connect(&query, &ASyncQuery::aborted, this, &ResultsList::endReceive);
+    connect(&query, &ASyncQuery::error, this, &ResultsList::endReceive);
 }
 
 ResultsList::~ResultsList() {

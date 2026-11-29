@@ -26,16 +26,16 @@ TagsFilterWidget::TagsFilterWidget(QWidget *parent) : SearchFilterWidget(parent)
     _propsToSave << "tags" << "untagged";
 
     lineInput = new TagsLineInput(this);
-    connect(lineInput, SIGNAL(allValidTags()), this, SLOT(commandUpdate()));
+    connect(lineInput, &TagsLineInput::allValidTags, this, &TagsFilterWidget::commandUpdate);
 
     tagsButton = new QPushButton(tr("..."), this);
     QMenu *menu = new QMenu(tagsButton);
-    connect(menu, SIGNAL(aboutToShow()), this, SLOT(populateTagsMenu()));
+    connect(menu, &QMenu::aboutToShow, this, &TagsFilterWidget::populateTagsMenu);
     tagsButton->setMenu(menu);
-    connect(menu, SIGNAL(triggered(QAction *)), this, SLOT(tagMenuClicked(QAction *)));
+    connect(menu, &QMenu::triggered, this, &TagsFilterWidget::tagMenuClicked);
 
     untaggedBox = new QCheckBox(tr("Untagged"), this);
-    connect(untaggedBox, SIGNAL(toggled(bool)), this, SLOT(untaggedBoxToggled(bool)));
+    connect(untaggedBox, &QAbstractButton::toggled, this, &TagsFilterWidget::untaggedBoxToggled);
 
     QHBoxLayout *hLayout = new QHBoxLayout(this);
     hLayout->setContentsMargins(0, 0, 0, 0);

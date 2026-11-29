@@ -27,7 +27,7 @@ EntryDragButton::EntryDragButton(const SingleEntryView *view, QWidget *parent)
     setAutoRaise(true);
     setIcon(QPixmap(":/images/icons/move.png"));
     setToolTip(tr("Drag the currently displayed entry"));
-    connect(_view, SIGNAL(entrySet(Entry *)), this, SLOT(onViewEntryChanged(Entry *)));
+    connect(_view, &SingleEntryView::entrySet, this, &EntryDragButton::onViewEntryChanged);
     onViewEntryChanged(_view->entry().data());
 }
 

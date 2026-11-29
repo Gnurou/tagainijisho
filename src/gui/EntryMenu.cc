@@ -38,7 +38,7 @@ EntryMenu::EntryMenu(QObject *parent)
       lastTagsMenu(tr("Recently added tags..."), 0) {
     lastTagsMenu.setIcon(QIcon(":/images/icons/tags-add.png"));
     setEnabledAll(false);
-    connect(&lastTagsMenu, SIGNAL(aboutToShow()), this, SLOT(makeLastTagsMenu()));
+    connect(&lastTagsMenu, &QMenu::aboutToShow, this, &EntryMenu::makeLastTagsMenu);
 }
 
 void EntryMenu::populateMenu(QMenu *menu) {
@@ -155,7 +155,7 @@ void EntryMenu::makeLastTagsMenu() {
         QAction *action = lastTagsMenu.addAction(
             tr("Add \"%1\"").arg(TagsDialogs::lastAddedTags[i - 1].join(", ")));
         action->setProperty("TJtagsListIndex", i - 1);
-        connect(action, SIGNAL(triggered()), this, SLOT(onLastTagsActionTriggered()));
+        connect(action, &QAction::triggered, this, &EntryMenu::onLastTagsActionTriggered);
     }
 }
 

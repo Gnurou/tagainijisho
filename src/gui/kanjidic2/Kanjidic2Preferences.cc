@@ -28,25 +28,37 @@ Kanjidic2Preferences::Kanjidic2Preferences(QWidget *parent)
     : PreferencesWindowCategory(tr("Character entries"), parent) {
     setupUi(this);
 
-    connect(kanjiPrintSize, SIGNAL(valueChanged(int)), this, SLOT(updatePrintPreview()));
-    connect(printMeanings, SIGNAL(toggled(bool)), this, SLOT(updatePrintPreview()));
-    connect(printOnyomi, SIGNAL(toggled(bool)), this, SLOT(updatePrintPreview()));
-    connect(printKunyomi, SIGNAL(toggled(bool)), this, SLOT(updatePrintPreview()));
-    connect(printComponents, SIGNAL(toggled(bool)), this, SLOT(updatePrintPreview()));
-    connect(printOnlyStudiedComponents, SIGNAL(toggled(bool)), this, SLOT(updatePrintPreview()));
-    connect(maxWordsPrint, SIGNAL(valueChanged(int)), this, SLOT(updatePrintPreview()));
-    connect(fontButton, SIGNAL(toggled(bool)), this, SLOT(updatePrintPreview()));
-    connect(printOnlyStudiedVocab, SIGNAL(toggled(bool)), this, SLOT(updatePrintPreview()));
-    connect(printStrokesNumbersButton, SIGNAL(toggled(bool)), this, SLOT(updatePrintPreview()));
-    connect(printStrokesNumbersSize, SIGNAL(valueChanged(int)), SLOT(updatePrintPreview()));
-    connect(printGrid, SIGNAL(toggled(bool)), SLOT(updatePrintPreview()));
+    connect(kanjiPrintSize, &QSpinBox::valueChanged, this,
+            &Kanjidic2Preferences::updatePrintPreview);
+    connect(printMeanings, &QAbstractButton::toggled, this,
+            &Kanjidic2Preferences::updatePrintPreview);
+    connect(printOnyomi, &QAbstractButton::toggled, this,
+            &Kanjidic2Preferences::updatePrintPreview);
+    connect(printKunyomi, &QAbstractButton::toggled, this,
+            &Kanjidic2Preferences::updatePrintPreview);
+    connect(printComponents, &QAbstractButton::toggled, this,
+            &Kanjidic2Preferences::updatePrintPreview);
+    connect(printOnlyStudiedComponents, &QAbstractButton::toggled, this,
+            &Kanjidic2Preferences::updatePrintPreview);
+    connect(maxWordsPrint, &QSpinBox::valueChanged, this,
+            &Kanjidic2Preferences::updatePrintPreview);
+    connect(fontButton, &QAbstractButton::toggled, this, &Kanjidic2Preferences::updatePrintPreview);
+    connect(printOnlyStudiedVocab, &QAbstractButton::toggled, this,
+            &Kanjidic2Preferences::updatePrintPreview);
+    connect(printStrokesNumbersButton, &QAbstractButton::toggled, this,
+            &Kanjidic2Preferences::updatePrintPreview);
+    connect(printStrokesNumbersSize, &QSpinBox::valueChanged, this,
+            &Kanjidic2Preferences::updatePrintPreview);
+    connect(printGrid, &QAbstractButton::toggled, this, &Kanjidic2Preferences::updatePrintPreview);
     previewLabel->installEventFilter(this);
 
-    connect(printComponents, SIGNAL(toggled(bool)), printOnlyStudiedComponents,
-            SLOT(setEnabled(bool)));
+    connect(printComponents, &QAbstractButton::toggled, printOnlyStudiedComponents,
+            &QWidget::setEnabled);
 
-    connect(animSpeedDefault, SIGNAL(toggled(bool)), this, SLOT(onAnimSpeedDefaultChecked(bool)));
-    connect(animDelayDefault, SIGNAL(toggled(bool)), this, SLOT(onAnimDelayDefaultChecked(bool)));
+    connect(animSpeedDefault, &QAbstractButton::toggled, this,
+            &Kanjidic2Preferences::onAnimSpeedDefaultChecked);
+    connect(animDelayDefault, &QAbstractButton::toggled, this,
+            &Kanjidic2Preferences::onAnimDelayDefaultChecked);
 
     previewLabel->setPicture(previewPic);
 
@@ -54,19 +66,21 @@ Kanjidic2Preferences::Kanjidic2Preferences(QWidget *parent)
     _player->setPictureSize(KanjiPopup::animationSize.value());
     previewEntry = KanjiEntryRef(0x9593).get();
     _player->setKanji(previewEntry);
-    connect(showGrid, SIGNAL(toggled(bool)), _player, SLOT(setShowGrid(bool)));
-    connect(animSpeedSlider, SIGNAL(valueChanged(int)), _player, SLOT(setAnimationSpeed(int)));
-    connect(animDelaySlider, SIGNAL(valueChanged(int)), _player, SLOT(setDelayBetweenStrokes(int)));
-    connect(animationLoopDelay, SIGNAL(valueChanged(int)), _player,
-            SLOT(setAnimationLoopDelay(int)));
-    connect(showStrokesNumbersButton, SIGNAL(toggled(bool)), _player,
-            SLOT(setShowStrokesNumbers(bool)));
-    connect(showStrokesNumbersSize, SIGNAL(valueChanged(int)), _player,
-            SLOT(setStrokesNumbersSize(int)));
+    connect(showGrid, &QAbstractButton::toggled, _player, &KanjiPlayer::setShowGrid);
+    connect(animSpeedSlider, &QAbstractSlider::valueChanged, _player,
+            &KanjiPlayer::setAnimationSpeed);
+    connect(animDelaySlider, &QAbstractSlider::valueChanged, _player,
+            &KanjiPlayer::setDelayBetweenStrokes);
+    connect(animationLoopDelay, &QSpinBox::valueChanged, _player,
+            &KanjiPlayer::setAnimationLoopDelay);
+    connect(showStrokesNumbersButton, &QAbstractButton::toggled, _player,
+            &KanjiPlayer::setShowStrokesNumbers);
+    connect(showStrokesNumbersSize, &QSpinBox::valueChanged, _player,
+            &KanjiPlayer::setStrokesNumbersSize);
     animationLayout->addWidget(_player, 0, Qt::AlignVCenter);
     _player->installEventFilter(this);
 
-    connect(animSize, SIGNAL(valueChanged(int)), this, SLOT(onSizeChanged(int)));
+    connect(animSize, &QSpinBox::valueChanged, this, &Kanjidic2Preferences::onSizeChanged);
 
     QBoxLayout *bLayout = static_cast<QBoxLayout *>(kanaAppearanceBox->layout());
     QFont f;
@@ -81,8 +95,8 @@ Kanjidic2Preferences::Kanjidic2Preferences(QWidget *parent)
     QLayout *layout = kanaPreviewBox->layout();
     layout->addWidget(_kanaSelectorPreview);
 
-    connect(_kanaSelectorFont, SIGNAL(fontChanged(QFont)), _kanaSelectorPreview,
-            SLOT(setCharacterFont(QFont)));
+    connect(_kanaSelectorFont, &PreferencesFontChooser::fontChanged, _kanaSelectorPreview,
+            &KanaView::setCharacterFont);
 }
 
 void Kanjidic2Preferences::refresh() {

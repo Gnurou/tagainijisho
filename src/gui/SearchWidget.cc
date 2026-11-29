@@ -50,7 +50,7 @@ SearchWidget::SearchWidget(QWidget *parent) : QWidget(parent), _history(historyS
     _resultsView->setModel(_results);
 
     // Search builder
-    connect(&_searchBuilder, SIGNAL(queryRequested(QString)), this, SLOT(search(QString)));
+    connect(&_searchBuilder, &SearchBuilder::queryRequested, this, &SearchWidget::search);
 
     _filtersToolBar = resultsView()->helper()->defaultToolBar(this);
     _filtersToolBar->addAction(actionResetSearch);
@@ -59,8 +59,8 @@ SearchWidget::SearchWidget(QWidget *parent) : QWidget(parent), _history(historyS
     EntryTypeFilterWidget *typeFilter = new EntryTypeFilterWidget(this);
     _searchFilterWidgets[typeFilter->name()] = typeFilter;
     _filtersToolBar->addWidget(typeFilter);
-    connect(typeFilter, SIGNAL(updateTitle(const QString &)), _searchFilters,
-            SLOT(onTitleChanged(const QString &)));
+    connect(typeFilter, &SearchFilterWidget::updateTitle, _searchFilters,
+            &MultiStackedWidget::onTitleChanged);
     _searchBuilder.addSearchFilter(typeFilter);
     TextFilterWidget *textFilter = new TextFilterWidget(this);
     addSearchFilter(textFilter);
@@ -130,8 +130,8 @@ void SearchWidget::addSearchFilter(SearchFilterWidget *sWidget) {
     _searchFilterWidgets[sWidget->name()] = sWidget;
     _filtersToolBar->addAction(new ToolBarWidget(
         _searchFilters->addWidget(sWidget->currentTitle(), sWidget), _filtersToolBar));
-    connect(sWidget, SIGNAL(updateTitle(const QString &)), _searchFilters,
-            SLOT(onTitleChanged(const QString &)));
+    connect(sWidget, &SearchFilterWidget::updateTitle, _searchFilters,
+            &MultiStackedWidget::onTitleChanged);
     _searchBuilder.addSearchFilter(sWidget);
 }
 

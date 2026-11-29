@@ -28,20 +28,24 @@ JMdictPreferences::JMdictPreferences(QWidget *parent)
     foreach (const QString &idx, JMdictEntryFormatter::getExampleSentencesServices().keys())
         exampleSentencesServiceBox->addItem(idx);
 
-    connect(printKanjis, SIGNAL(toggled(bool)), printOnlyStudiedKanjis, SLOT(setEnabled(bool)));
-    connect(headerPrintSize, SIGNAL(valueChanged(int)), this, SLOT(updatePrintPreview()));
-    connect(printKanjis, SIGNAL(toggled(bool)), this, SLOT(updatePrintPreview()));
-    connect(printOnlyStudiedKanjis, SIGNAL(toggled(bool)), this, SLOT(updatePrintPreview()));
-    connect(maxDefinitionsToPrint, SIGNAL(valueChanged(int)), this, SLOT(updatePrintPreview()));
+    connect(printKanjis, &QAbstractButton::toggled, printOnlyStudiedKanjis, &QWidget::setEnabled);
+    connect(headerPrintSize, &QSpinBox::valueChanged, this, &JMdictPreferences::updatePrintPreview);
+    connect(printKanjis, &QAbstractButton::toggled, this, &JMdictPreferences::updatePrintPreview);
+    connect(printOnlyStudiedKanjis, &QAbstractButton::toggled, this,
+            &JMdictPreferences::updatePrintPreview);
+    connect(maxDefinitionsToPrint, &QSpinBox::valueChanged, this,
+            &JMdictPreferences::updatePrintPreview);
 
-    connect(filterButton, SIGNAL(clicked()), this, SLOT(onFilterButtonClicked()));
-    connect(unFilterButton, SIGNAL(clicked()), this, SLOT(onUnFilterButtonClicked()));
+    connect(filterButton, &QAbstractButton::clicked, this,
+            &JMdictPreferences::onFilterButtonClicked);
+    connect(unFilterButton, &QAbstractButton::clicked, this,
+            &JMdictPreferences::onUnFilterButtonClicked);
 
     previewEntry = JMdictEntryRef(1415000).get().staticCast<const JMdictEntry>();
 
     previewLabel->installEventFilter(this);
 
-    connect(printKanjis, SIGNAL(toggled(bool)), printOnlyStudiedKanjis, SLOT(setEnabled(bool)));
+    connect(printKanjis, &QAbstractButton::toggled, printOnlyStudiedKanjis, &QWidget::setEnabled);
 
     previewLabel->setPicture(previewPic);
 }

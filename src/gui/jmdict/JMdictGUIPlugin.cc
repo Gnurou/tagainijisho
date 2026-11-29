@@ -61,13 +61,13 @@ bool JMdictGUIPlugin::onRegister() {
     QMenu *menu2 = menu->addMenu(tr("Vocabulary flashcards"));
     _flashJL = menu2->addAction(tr("From &japanese, whole study list"));
     _flashJS = menu2->addAction(tr("From &japanese, current set"));
-    connect(_flashJL, SIGNAL(triggered()), this, SLOT(trainingJapaneseList()));
-    connect(_flashJS, SIGNAL(triggered()), this, SLOT(trainingJapaneseSet()));
+    connect(_flashJL, &QAction::triggered, this, &JMdictGUIPlugin::trainingJapaneseList);
+    connect(_flashJS, &QAction::triggered, this, &JMdictGUIPlugin::trainingJapaneseSet);
     menu2->addSeparator();
     _flashTL = menu2->addAction(tr("From &translation, whole study list"));
     _flashTS = menu2->addAction(tr("From &translation, current set"));
-    connect(_flashTL, SIGNAL(triggered()), this, SLOT(trainingTranslationList()));
-    connect(_flashTS, SIGNAL(triggered()), this, SLOT(trainingTranslationSet()));
+    connect(_flashTL, &QAction::triggered, this, &JMdictGUIPlugin::trainingTranslationList);
+    connect(_flashTS, &QAction::triggered, this, &JMdictGUIPlugin::trainingTranslationSet);
 
     // Add the search extender
     _filter = new JMdictFilterWidget(0);
@@ -151,7 +151,7 @@ void JMdictGUIPlugin::training(YesNoTrainer::TrainingMode mode, const QString &q
         _trainer = new JMdictYesNoTrainer(MainWindow::instance());
         _trainer->setAttribute(Qt::WA_DeleteOnClose);
         _trainer->setWindowFlags(Qt::Window);
-        connect(_trainer, SIGNAL(destroyed()), this, SLOT(trainerDeleted()));
+        connect(_trainer, &QObject::destroyed, this, &JMdictGUIPlugin::trainerDeleted);
         _trainer->setTrainingMode(mode);
         _trainer->setQuery(queryString);
     }

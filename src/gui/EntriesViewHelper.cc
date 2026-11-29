@@ -55,27 +55,29 @@ EntriesViewHelper::EntriesViewHelper(QAbstractItemView *client, EntryDelegateLay
     // If no delegate layout has been specified, let's use our private one...
     if (!delegateLayout)
         delegateLayout = new EntryDelegateLayout(this);
-    connect(delegateLayout, SIGNAL(layoutHasChanged()), this, SLOT(updateLayout()));
+    connect(delegateLayout, &EntryDelegateLayout::layoutHasChanged, this,
+            &EntriesViewHelper::updateLayout);
     _delegateLayout = delegateLayout;
 
-    connect(&copyWritingAction, SIGNAL(triggered()), this, SLOT(copyWriting()));
-    connect(&copyReadingAction, SIGNAL(triggered()), this, SLOT(copyReading()));
-    connect(&addToStudyAction, SIGNAL(triggered()), this, SLOT(studySelected()));
-    connect(&removeFromStudyAction, SIGNAL(triggered()), this, SLOT(unstudySelected()));
-    connect(&alreadyKnownAction, SIGNAL(triggered()), this, SLOT(markAsKnown()));
-    connect(&resetTrainingAction, SIGNAL(triggered()), this, SLOT(resetTraining()));
-    connect(&setTagsAction, SIGNAL(triggered()), this, SLOT(setTags()));
-    connect(&addTagsAction, SIGNAL(triggered()), this, SLOT(addTags()));
-    connect(&setNotesAction, SIGNAL(triggered()), this, SLOT(addNote()));
-    connect(this, SIGNAL(tagsHistorySelected(const QStringList &)), this,
-            SLOT(addTags(const QStringList &)));
+    connect(&copyWritingAction, &QAction::triggered, this, &EntriesViewHelper::copyWriting);
+    connect(&copyReadingAction, &QAction::triggered, this, &EntriesViewHelper::copyReading);
+    connect(&addToStudyAction, &QAction::triggered, this, &EntriesViewHelper::studySelected);
+    connect(&removeFromStudyAction, &QAction::triggered, this, &EntriesViewHelper::unstudySelected);
+    connect(&alreadyKnownAction, &QAction::triggered, this, &EntriesViewHelper::markAsKnown);
+    connect(&resetTrainingAction, &QAction::triggered, this, &EntriesViewHelper::resetTraining);
+    connect(&setTagsAction, &QAction::triggered, this, &EntriesViewHelper::setTags);
+    connect(&addTagsAction, &QAction::triggered, this, qOverload<>(&EntriesViewHelper::addTags));
+    connect(&setNotesAction, &QAction::triggered, this, &EntriesViewHelper::addNote);
+    connect(this, &EntriesViewHelper::tagsHistorySelected, this,
+            qOverload<const QStringList &>(&EntriesViewHelper::addTags));
 
-    connect(&_actionPrint, SIGNAL(triggered()), this, SLOT(print()));
-    connect(&_actionPrintBooklet, SIGNAL(triggered()), this, SLOT(printBooklet()));
-    connect(&_actionPrintPreview, SIGNAL(triggered()), this, SLOT(printPreview()));
-    connect(&_actionPrintBookletPreview, SIGNAL(triggered()), this, SLOT(printBookletPreview()));
-    connect(&_actionExportTab, SIGNAL(triggered()), this, SLOT(tabExport()));
-    connect(&_actionExportJs, SIGNAL(triggered()), this, SLOT(jsExport()));
+    connect(&_actionPrint, &QAction::triggered, this, &EntriesViewHelper::print);
+    connect(&_actionPrintBooklet, &QAction::triggered, this, &EntriesViewHelper::printBooklet);
+    connect(&_actionPrintPreview, &QAction::triggered, this, &EntriesViewHelper::printPreview);
+    connect(&_actionPrintBookletPreview, &QAction::triggered, this,
+            &EntriesViewHelper::printBookletPreview);
+    connect(&_actionExportTab, &QAction::triggered, this, &EntriesViewHelper::tabExport);
+    connect(&_actionExportJs, &QAction::triggered, this, &EntriesViewHelper::jsExport);
 
     _entriesMenu.addAction(&_actionPrint);
     _entriesMenu.addAction(&_actionPrintPreview);
@@ -95,13 +97,13 @@ EntriesViewHelper::EntriesViewHelper(QAbstractItemView *client, EntryDelegateLay
 
 void EntriesViewHelper::setPreferenceHandler(Preference pref, PreferenceRoot *ref) {
     if (prefRefs[pref])
-        disconnect(prefRefs[pref], SIGNAL(valueChanged(QVariant)), _delegateLayout,
-                   SLOT(updateConfig(QVariant)));
+        disconnect(prefRefs[pref], &PreferenceRoot::valueChanged, _delegateLayout,
+                   &EntryDelegateLayout::updateConfig);
     prefRefs[pref] = ref;
     if (ref) {
         _delegateLayout->setProperty(ref->name().toLatin1().constData(), ref->variantValue());
-        connect(prefRefs[pref], SIGNAL(valueChanged(QVariant)), _delegateLayout,
-                SLOT(updateConfig(QVariant)));
+        connect(prefRefs[pref], &PreferenceRoot::valueChanged, _delegateLayout,
+                &EntryDelegateLayout::updateConfig);
     }
 }
 

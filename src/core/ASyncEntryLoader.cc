@@ -19,7 +19,7 @@
 #include "core/EntriesCache.h"
 
 ASyncEntryLoader::ASyncEntryLoader(DatabaseThread *dbConn) : ASyncEntryFinder(dbConn) {
-    connect(this, SIGNAL(result(EntryRef)), this, SLOT(_loadEntry(EntryRef)));
+    connect(this, &ASyncEntryFinder::result, this, &ASyncEntryLoader::_loadEntry);
 }
 
 void ASyncEntryLoader::_loadEntry(const EntryRef &ref) { emit result(ref.get()); }

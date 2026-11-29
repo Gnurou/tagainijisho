@@ -87,7 +87,7 @@ DockTitleBar::DockTitleBar(QWidget *widget, QDockWidget *parent) : QWidget(paren
     ttButton->setIcon(icon);
     ttButton->setAutoRaise(true);
     ttButton->setMaximumSize(icon.actualSize(QSize(16, 16)) + QSize(1, 1));
-    connect(ttButton, SIGNAL(clicked()), parent, SLOT(close()));
+    connect(ttButton, &QAbstractButton::clicked, parent, &QWidget::close);
     hLayout->addWidget(ttButton);
     setAttribute(Qt::WA_MacMiniSize);
 
@@ -108,7 +108,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), _clipboardEnabled
     setCorner(Qt::BottomRightCorner, Qt::RightDockWidgetArea);
 
     // Strangely this is not done properly by Qt designer...
-    connect(_setsMenu, SIGNAL(aboutToShow()), this, SLOT(populateSavedSearchesMenu()));
+    connect(_setsMenu, &QMenu::aboutToShow, this, &MainWindow::populateSavedSearchesMenu);
 
     // Reset search action
     _searchWidget->resetSearchAction()->setShortcut(QKeySequence("Ctrl+R"));
@@ -125,11 +125,11 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), _clipboardEnabled
     // make the QHttp::requestFinished signal being emitted twice if the
     // slot does not return after a couple of seconds. This problem should be
     // fixed in Qt 4.5.
-    connect(_updateChecker, SIGNAL(updateAvailable(const QString &)), this,
-            SLOT(updateAvailable(const QString &)), Qt::QueuedConnection);
-    connect(_betaUpdateChecker, SIGNAL(updateAvailable(const QString &)), this,
-            SLOT(betaUpdateAvailable(const QString &)), Qt::QueuedConnection);
-    connect(&_updateTimer, SIGNAL(timeout()), this, SLOT(updateCheck()));
+    connect(_updateChecker, &UpdateChecker::updateAvailable, this, &MainWindow::updateAvailable,
+            Qt::QueuedConnection);
+    connect(_betaUpdateChecker, &UpdateChecker::updateAvailable, this,
+            &MainWindow::betaUpdateAvailable, Qt::QueuedConnection);
+    connect(&_updateTimer, &QTimer::timeout, this, &MainWindow::updateCheck);
     // Check every 10 minutes if the update check delay expired
     _updateTimer.setInterval(600000);
     _updateTimer.setSingleShot(false);
@@ -155,8 +155,8 @@ void MainWindow::setupSearchWidget() {
     dBar->setAttribute(Qt::WA_MacMiniSize);
     _searchDockWidget->setTitleBarWidget(dBar);
 
-    connect(searchWidget()->resultsView(), SIGNAL(entrySelected(EntryPointer)), detailedView(),
-            SLOT(display(EntryPointer)));
+    connect(searchWidget()->resultsView(), &ResultsView::entrySelected, detailedView(),
+            &DetailedView::display);
 
     // Focus on the text input on startup
     actionFocus_text_search->trigger();
@@ -179,8 +179,8 @@ void MainWindow::setupListWidget() {
     // Not visible on first start
     _listDockWidget->setVisible(false);
 
-    connect(_entryListWidget->entryListView(), SIGNAL(entrySelected(EntryPointer)), detailedView(),
-            SLOT(display(EntryPointer)));
+    connect(_entryListWidget->entryListView(), &EntryListView::entrySelected, detailedView(),
+            &DetailedView::display);
 
     // Toggle action
     QAction *action = _listDockWidget->toggleViewAction();
@@ -194,8 +194,8 @@ void MainWindow::setupClipboardSearchShortcut() {
     QAction *_enableClipboardInputAction = new QAction(
         QIcon(":/images/icons/clipboard-search.png"), tr("Auto-search on clipboard content"), this);
     _enableClipboardInputAction->setCheckable(true);
-    connect(_enableClipboardInputAction, SIGNAL(toggled(bool)), this,
-            SLOT(enableClipboardInput(bool)));
+    connect(_enableClipboardInputAction, &QAction::toggled, this,
+            &MainWindow::enableClipboardInput);
     _searchMenu->addAction(_enableClipboardInputAction);
 }
 
@@ -337,7 +337,7 @@ void MainWindow::about() {
     aboutDialogUI.credits->viewport()->setAutoFillBackground(false);
     ScrollBarSmoothScroller scroller;
     scroller.setScrollBar(aboutDialogUI.credits->verticalScrollBar());
-    connect(aboutDialogUI.credits, SIGNAL(anchorClicked(QUrl)), this, SLOT(openUrl(QUrl)));
+    connect(aboutDialogUI.credits, &QTextBrowser::anchorClicked, this, &MainWindow::openUrl);
 
     QString authors = "<h2>Authors</h2>"
                       "<p><b>Alexandre Courbot</b> project lead, programming.</p>"
@@ -357,7 +357,7 @@ void MainWindow::about() {
     aboutDialogUI.authors->viewport()->setAutoFillBackground(false);
     ScrollBarSmoothScroller scroller2;
     scroller2.setScrollBar(aboutDialogUI.authors->verticalScrollBar());
-    connect(aboutDialogUI.authors, SIGNAL(anchorClicked(QUrl)), this, SLOT(openUrl(QUrl)));
+    connect(aboutDialogUI.authors, &QTextBrowser::anchorClicked, this, &MainWindow::openUrl);
     aboutDialog.exec();
 }
 
@@ -430,7 +430,7 @@ void MainWindow::populateMenu(QMenu *menu, int parentId) {
         if (query.valueIsNull(1)) {
             QMenu *subMenu =
                 menu->addMenu(QIcon(":/images/icons/folder.png"), query.valueString(0));
-            connect(subMenu, SIGNAL(aboutToShow()), this, SLOT(populateSubMenu()));
+            connect(subMenu, &QMenu::aboutToShow, this, &MainWindow::populateSubMenu);
             subMenu->setProperty("T_rowid", query.valueInt(2));
             if (!parentId)
                 _rootMenus << subMenu;
@@ -438,7 +438,7 @@ void MainWindow::populateMenu(QMenu *menu, int parentId) {
         // A set
         else {
             QAction *action =
-                menu->addAction(query.valueString(0), this, SLOT(onSavedSearchSelected()));
+                menu->addAction(query.valueString(0), this, &MainWindow::onSavedSearchSelected);
             action->setProperty("T_state", query.valueBlob(1));
             if (!parentId)
                 _rootActions << action;
@@ -469,9 +469,10 @@ void MainWindow::populateSubMenu() {
     populateMenu(menu, rowId);
     menu->addSeparator();
     QAction *action =
-        menu->addAction(tr("Save current search here..."), this, SLOT(newSavedSearch()));
+        menu->addAction(tr("Save current search here..."), this, &MainWindow::newSavedSearch);
     action->setProperty("T_rowid", rowId);
-    action = menu->addAction(tr("Create new folder here..."), this, SLOT(newSavedSearchesFolder()));
+    action =
+        menu->addAction(tr("Create new folder here..."), this, &MainWindow::newSavedSearchesFolder);
     action->setProperty("T_rowid", rowId);
 }
 
@@ -592,11 +593,9 @@ void MainWindow::enableClipboardInput(bool enable) {
     QClipboard *clipboard = QApplication::clipboard();
     if (enable && !_clipboardEnabled) {
         _clipboardEnabled = true;
-        connect(clipboard, SIGNAL(changed(QClipboard::Mode)), this,
-                SLOT(onClipboardChanged(QClipboard::Mode)));
+        connect(clipboard, &QClipboard::changed, this, &MainWindow::onClipboardChanged);
     } else if (!enable && _clipboardEnabled) {
-        disconnect(clipboard, SIGNAL(changed(QClipboard::Mode)), this,
-                   SLOT(onClipboardChanged(QClipboard::Mode)));
+        disconnect(clipboard, &QClipboard::changed, this, &MainWindow::onClipboardChanged);
         _clipboardEnabled = false;
     }
 }

@@ -23,25 +23,23 @@
 #include "gui/TagsDialogs.h"
 
 SingleEntryView::SingleEntryView(QObject *parent) : EntryMenu(parent), _entry(0) {
-    connect(&copyWritingAction, SIGNAL(triggered()), this, SLOT(copyWriting()));
-    connect(&copyReadingAction, SIGNAL(triggered()), this, SLOT(copyReading()));
-    connect(&addToStudyAction, SIGNAL(triggered()), this, SLOT(addToStudy()));
-    connect(&removeFromStudyAction, SIGNAL(triggered()), this, SLOT(removeFromStudy()));
-    connect(&alreadyKnownAction, SIGNAL(triggered()), this, SLOT(alreadyKnown()));
-    connect(&resetTrainingAction, SIGNAL(triggered()), this, SLOT(resetTraining()));
-    connect(&setTagsAction, SIGNAL(triggered()), this, SLOT(setTags()));
-    connect(&addTagsAction, SIGNAL(triggered()), this, SLOT(addTags()));
-    connect(&setNotesAction, SIGNAL(triggered()), this, SLOT(setNotes()));
-    connect(this, SIGNAL(tagsHistorySelected(const QStringList &)), this,
-            SLOT(setTagsFromHistory(const QStringList &)));
+    connect(&copyWritingAction, &QAction::triggered, this, &SingleEntryView::copyWriting);
+    connect(&copyReadingAction, &QAction::triggered, this, &SingleEntryView::copyReading);
+    connect(&addToStudyAction, &QAction::triggered, this, &SingleEntryView::addToStudy);
+    connect(&removeFromStudyAction, &QAction::triggered, this, &SingleEntryView::removeFromStudy);
+    connect(&alreadyKnownAction, &QAction::triggered, this, &SingleEntryView::alreadyKnown);
+    connect(&resetTrainingAction, &QAction::triggered, this, &SingleEntryView::resetTraining);
+    connect(&setTagsAction, &QAction::triggered, this, &SingleEntryView::setTags);
+    connect(&addTagsAction, &QAction::triggered, this, &SingleEntryView::addTags);
+    connect(&setNotesAction, &QAction::triggered, this, &SingleEntryView::setNotes);
+    connect(this, &EntryMenu::tagsHistorySelected, this, &SingleEntryView::setTagsFromHistory);
 }
 
 void SingleEntryView::setEntry(const EntryPointer &entry) {
     if (_entry)
-        disconnect(_entry.data(), SIGNAL(entryChanged(Entry *)), this,
-                   SIGNAL(entryChanged(Entry *)));
+        disconnect(_entry.data(), &Entry::entryChanged, this, &SingleEntryView::entryChanged);
     if (entry)
-        connect(entry.data(), SIGNAL(entryChanged(Entry *)), this, SIGNAL(entryChanged(Entry *)));
+        connect(entry.data(), &Entry::entryChanged, this, &SingleEntryView::entryChanged);
     _entry = entry;
     updateStatus(_entry);
     emit entrySet(entry.data());

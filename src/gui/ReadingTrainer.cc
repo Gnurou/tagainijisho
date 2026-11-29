@@ -40,12 +40,12 @@ ReadingTrainer::ReadingTrainer(QWidget *parent)
     ui.setupUi(this);
     setWindowTitle(tr("Reading practice"));
     setAttribute(Qt::WA_DeleteOnClose);
-    connect(ui.okButton, SIGNAL(clicked()), this, SLOT(checkAnswer()));
-    connect(ui.nextButton, SIGNAL(clicked()), this, SLOT(train()));
+    connect(ui.okButton, &QAbstractButton::clicked, this, &ReadingTrainer::checkAnswer);
+    connect(ui.nextButton, &QAbstractButton::clicked, this, &ReadingTrainer::train);
 
     _showMeaning = new QCheckBox(tr("Show &meaning"), this);
     _showMeaning->setChecked(ReadingTrainer::showMeaning.value());
-    connect(_showMeaning, SIGNAL(toggled(bool)), this, SLOT(onShowMeaningChecked(bool)));
+    connect(_showMeaning, &QAbstractButton::toggled, this, &ReadingTrainer::onShowMeaningChecked);
     _showMeaningAction = ui.detailedView->toolBar()->addWidget(_showMeaning);
 
     restoreGeometry(windowGeometry.value());

@@ -19,8 +19,7 @@
 #include "core/EntriesCache.h"
 
 ASyncEntryFinder::ASyncEntryFinder(DatabaseThread *dbConn) : ASyncQuery(dbConn) {
-    connect(this, SIGNAL(result(const QList<QVariant> &)), this,
-            SLOT(_loadEntry(const QList<QVariant> &)));
+    connect(this, &ASyncQuery::result, this, &ASyncEntryFinder::_loadEntry);
 }
 
 ASyncEntryFinder::~ASyncEntryFinder() {}

@@ -30,7 +30,8 @@ ASyncQuery::ASyncQuery(DatabaseThread *dbThread)
     moveToThread(dbThread);
 
     // Set up connection for executing queries in the started thread
-    QObject::connect(this, SIGNAL(queryReady()), _dbConn, SLOT(processQueries()));
+    QObject::connect(this, &ASyncQuery::queryReady, _dbConn,
+                     &ThreadedDatabaseConnection::processQueries);
 }
 
 ASyncQuery::~ASyncQuery() {

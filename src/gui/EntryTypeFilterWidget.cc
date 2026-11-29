@@ -32,7 +32,8 @@ EntryTypeFilterWidget::EntryTypeFilterWidget(QWidget *parent) : SearchFilterWidg
     _comboBox->addItem(tr("All"), 0);
     _comboBox->addItem(tr("Vocabulary"), 1);
     _comboBox->addItem(tr("Characters"), 2);
-    connect(_comboBox, SIGNAL(currentIndexChanged(int)), this, SLOT(onComboBoxChanged(int)));
+    connect(_comboBox, &QComboBox::currentIndexChanged, this,
+            &EntryTypeFilterWidget::onComboBoxChanged);
     _comboBox->setAttribute(Qt::WA_MacMiniSize);
 
     QHBoxLayout *hLayout = new QHBoxLayout(this);

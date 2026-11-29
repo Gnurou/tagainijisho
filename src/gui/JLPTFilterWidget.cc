@@ -25,15 +25,15 @@ JLPTFilterWidget::JLPTFilterWidget(QWidget *parent) : SearchFilterWidget(parent)
     _propsToSave << "levels";
 
     JLPTN5CheckBox = new QCheckBox(tr("N5"), this);
-    connect(JLPTN5CheckBox, SIGNAL(toggled(bool)), this, SLOT(commandUpdate()));
+    connect(JLPTN5CheckBox, &QAbstractButton::toggled, this, &JLPTFilterWidget::commandUpdate);
     JLPTN4CheckBox = new QCheckBox(tr("N4"), this);
-    connect(JLPTN4CheckBox, SIGNAL(toggled(bool)), this, SLOT(commandUpdate()));
+    connect(JLPTN4CheckBox, &QAbstractButton::toggled, this, &JLPTFilterWidget::commandUpdate);
     JLPTN3CheckBox = new QCheckBox(tr("N3"), this);
-    connect(JLPTN3CheckBox, SIGNAL(toggled(bool)), this, SLOT(commandUpdate()));
+    connect(JLPTN3CheckBox, &QAbstractButton::toggled, this, &JLPTFilterWidget::commandUpdate);
     JLPTN2CheckBox = new QCheckBox(tr("N2"), this);
-    connect(JLPTN2CheckBox, SIGNAL(toggled(bool)), this, SLOT(commandUpdate()));
+    connect(JLPTN2CheckBox, &QAbstractButton::toggled, this, &JLPTFilterWidget::commandUpdate);
     JLPTN1CheckBox = new QCheckBox(tr("N1"), this);
-    connect(JLPTN1CheckBox, SIGNAL(toggled(bool)), this, SLOT(commandUpdate()));
+    connect(JLPTN1CheckBox, &QAbstractButton::toggled, this, &JLPTFilterWidget::commandUpdate);
 
     QHBoxLayout *hLayout = new QHBoxLayout(this);
     hLayout->addWidget(JLPTN5CheckBox);

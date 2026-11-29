@@ -60,18 +60,19 @@ void SmoothScroller::activateOn(QAbstractScrollArea *scrollArea) {
     _user = scrollArea;
     _user->viewport()->installEventFilter(this);
     _dest = _user->verticalScrollBar()->value();
-    connect(_user->verticalScrollBar(), SIGNAL(sliderReleased()), this, SLOT(scrollBarReleased()));
-    connect(_user->verticalScrollBar(), SIGNAL(valueChanged(int)), this,
-            SLOT(scrollBarValueChanged(int)));
+    connect(_user->verticalScrollBar(), &QAbstractSlider::sliderReleased, this,
+            &SmoothScroller::scrollBarReleased);
+    connect(_user->verticalScrollBar(), &QAbstractSlider::valueChanged, this,
+            &SmoothScroller::scrollBarValueChanged);
 }
 
 void SmoothScroller::deactivate() {
     if (!_user)
         return;
-    disconnect(_user->verticalScrollBar(), SIGNAL(sliderReleased()), this,
-               SLOT(scrollBarReleased()));
-    disconnect(_user->verticalScrollBar(), SIGNAL(valueChanged(int)), this,
-               SLOT(scrollBarValueChanged(int)));
+    disconnect(_user->verticalScrollBar(), &QAbstractSlider::sliderReleased, this,
+               &SmoothScroller::scrollBarReleased);
+    disconnect(_user->verticalScrollBar(), &QAbstractSlider::valueChanged, this,
+               &SmoothScroller::scrollBarValueChanged);
     _user->viewport()->removeEventFilter(this);
     _user = 0;
     _dest = 0;

@@ -26,8 +26,8 @@ QSet<QString> JMdictEntrySearcher::_miscFilterMask;
 QSet<QString> JMdictEntrySearcher::_explicitlyRequestedMiscs;
 
 JMdictEntrySearcher::JMdictEntrySearcher() : EntrySearcher(JMDICTENTRY_GLOBALID) {
-    connect(&JMdictEntrySearcher::miscPropertiesFilter, SIGNAL(valueChanged(QVariant)), this,
-            SLOT(updateMiscFilterMask()));
+    connect(&JMdictEntrySearcher::miscPropertiesFilter, &PreferenceRoot::valueChanged, this,
+            &JMdictEntrySearcher::updateMiscFilterMask);
 
     QueryBuilder::Join::addTablePriority("jmdict.entries", 50);
     QueryBuilder::Join::addTablePriority("jmdict.kanjiChar", 45);

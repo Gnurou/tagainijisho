@@ -49,12 +49,14 @@ JMdictFilterWidget::JMdictFilterWidget(QWidget *parent) : SearchFilterWidget(par
         gLayout->addWidget(_kanaOnlyCheckBox, 1, 2);
 
         mainLayout->addLayout(gLayout);
-        connect(_containedKanjis, SIGNAL(textChanged(const QString &)), this,
-                SLOT(commandUpdate()));
-        connect(_containedComponents, SIGNAL(textChanged(const QString &)), this,
-                SLOT(commandUpdate()));
-        connect(_studiedKanjisCheckBox, SIGNAL(toggled(bool)), this, SLOT(commandUpdate()));
-        connect(_kanaOnlyCheckBox, SIGNAL(toggled(bool)), this, SLOT(commandUpdate()));
+        connect(_containedKanjis, &QLineEdit::textChanged, this,
+                &JMdictFilterWidget::commandUpdate);
+        connect(_containedComponents, &QLineEdit::textChanged, this,
+                &JMdictFilterWidget::commandUpdate);
+        connect(_studiedKanjisCheckBox, &QAbstractButton::toggled, this,
+                &JMdictFilterWidget::commandUpdate);
+        connect(_kanaOnlyCheckBox, &QAbstractButton::toggled, this,
+                &JMdictFilterWidget::commandUpdate);
     }
     {
         QHBoxLayout *hLayout = new QHBoxLayout();
@@ -64,28 +66,28 @@ JMdictFilterWidget::JMdictFilterWidget(QWidget *parent) : SearchFilterWidget(par
         QActionGroup *actionGroup = addCheckableProperties(JMdictPlugin::posMap(), menu);
         _posButton->setMenu(menu);
         hLayout->addWidget(_posButton);
-        connect(actionGroup, SIGNAL(triggered(QAction *)), this, SLOT(onPosTriggered(QAction *)));
+        connect(actionGroup, &QActionGroup::triggered, this, &JMdictFilterWidget::onPosTriggered);
         _dialButton = new QPushButton(tr("Dialect"), this);
         menu = new QMenu(this);
         actionGroup = addCheckableProperties(JMdictPlugin::dialMap(), menu);
         _dialButton->setMenu(menu);
         hLayout->addWidget(_dialButton);
-        connect(actionGroup, SIGNAL(triggered(QAction *)), this, SLOT(onDialTriggered(QAction *)));
+        connect(actionGroup, &QActionGroup::triggered, this, &JMdictFilterWidget::onDialTriggered);
         _fieldButton = new QPushButton(tr("Field"), this);
         menu = new QMenu(this);
         actionGroup = addCheckableProperties(JMdictPlugin::fieldMap(), menu);
         _fieldButton->setMenu(menu);
         hLayout->addWidget(_fieldButton);
-        connect(actionGroup, SIGNAL(triggered(QAction *)), this, SLOT(onFieldTriggered(QAction *)));
+        connect(actionGroup, &QActionGroup::triggered, this, &JMdictFilterWidget::onFieldTriggered);
         _miscButton = new QPushButton(tr("Misc"), this);
         menu = new QMenu(this);
         actionGroup = addCheckableProperties(JMdictPlugin::miscMap(), menu);
         _miscButton->setMenu(menu);
         hLayout->addWidget(_miscButton);
-        connect(actionGroup, SIGNAL(triggered(QAction *)), this, SLOT(onMiscTriggered(QAction *)));
+        connect(actionGroup, &QActionGroup::triggered, this, &JMdictFilterWidget::onMiscTriggered);
         updateMiscFilteredProperties();
-        connect(&JMdictEntrySearcher::miscPropertiesFilter, SIGNAL(valueChanged(QVariant)), this,
-                SLOT(updateMiscFilteredProperties()));
+        connect(&JMdictEntrySearcher::miscPropertiesFilter, &PreferenceRoot::valueChanged, this,
+                &JMdictFilterWidget::updateMiscFilteredProperties);
 
         mainLayout->addLayout(hLayout);
     }

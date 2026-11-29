@@ -26,26 +26,28 @@ ScrollBarSmoothScroller::ScrollBarSmoothScroller(QObject *parent)
     : QObject(parent), _scrollee(0), _delta(0) {
     _timer.setInterval(20);
     _timer.setSingleShot(false);
-    connect(&_timer, SIGNAL(timeout()), this, SLOT(updateAnimationState()));
+    connect(&_timer, &QTimer::timeout, this, &ScrollBarSmoothScroller::updateAnimationState);
 }
 
 ScrollBarSmoothScroller::ScrollBarSmoothScroller(QScrollBar *bar, QObject *parent)
     : QObject(parent), _scrollee(0), _delta(0) {
     _timer.setInterval(20);
     _timer.setSingleShot(false);
-    connect(&_timer, SIGNAL(timeout()), this, SLOT(updateAnimationState()));
+    connect(&_timer, &QTimer::timeout, this, &ScrollBarSmoothScroller::updateAnimationState);
     setScrollBar(bar);
 }
 
 void ScrollBarSmoothScroller::setScrollBar(QScrollBar *bar) {
     if (_scrollee) {
-        disconnect(_scrollee, SIGNAL(actionTriggered(int)), this, SLOT(onScrollBarAction(int)));
+        disconnect(_scrollee, &QAbstractSlider::actionTriggered, this,
+                   &ScrollBarSmoothScroller::onScrollBarAction);
         _scrollee->removeEventFilter(this);
     }
     _scrollee = bar;
     if (_scrollee) {
         _scrollee->installEventFilter(this);
-        connect(_scrollee, SIGNAL(actionTriggered(int)), this, SLOT(onScrollBarAction(int)));
+        connect(_scrollee, &QAbstractSlider::actionTriggered, this,
+                &ScrollBarSmoothScroller::onScrollBarAction);
         _destination = _scrollee->value();
     }
 }

@@ -27,9 +27,8 @@ TJLineEdit::TJLineEdit(QWidget *parent) : QLineEdit(parent) {
     _resetButton->setCursor(Qt::ArrowCursor);
     _resetButton->setStyleSheet("QToolButton { border: none; padding: 0px; }");
     _resetButton->hide();
-    connect(_resetButton, SIGNAL(clicked()), this, SLOT(clear()));
-    connect(this, SIGNAL(textChanged(const QString &)), this,
-            SLOT(updateResetButton(const QString &)));
+    connect(_resetButton, &QAbstractButton::clicked, this, &QLineEdit::clear);
+    connect(this, &QLineEdit::textChanged, this, &TJLineEdit::updateResetButton);
 
     int frameWidth = style()->pixelMetric(QStyle::PM_DefaultFrameWidth);
     setStyleSheet(QString("QLineEdit { padding-right: %1px; } ")

@@ -45,8 +45,8 @@ MultiStackedWidgetButton::MultiStackedWidgetButton(QAction *action, QAction *res
     alt->setVisible(resetAction->isEnabled());
     _altWidget = alt;
     setMinimumHeight(ALTWIDGETSIZE + 2);
-    connect(action, SIGNAL(changed()), this, SLOT(onActionChanged()));
-    connect(resetAction, SIGNAL(changed()), this, SLOT(onResetActionChanged()));
+    connect(action, &QAction::changed, this, &MultiStackedWidgetButton::onActionChanged);
+    connect(resetAction, &QAction::changed, this, &MultiStackedWidgetButton::onResetActionChanged);
 }
 
 void MultiStackedWidgetButton::onResetActionChanged() {
@@ -113,7 +113,7 @@ MultiStackedWidget::MultiStackedWidget(QWidget *parent) : QWidget(parent) {
         //: Shortcut for popping up/down an extender
         popupShortcut->setShortcut(QKeySequence(tr("Ctrl+%1").arg(i)));
         popupShortcut->setAutoRepeat(false);
-        connect(popupShortcut, SIGNAL(triggered()), this, SLOT(onShortcutTriggered()));
+        connect(popupShortcut, &QAction::triggered, this, &MultiStackedWidget::onShortcutTriggered);
         addAction(popupShortcut);
         if (i == 0)
             break;
@@ -122,14 +122,14 @@ MultiStackedWidget::MultiStackedWidget(QWidget *parent) : QWidget(parent) {
     //: Shortcut for hiding all extenders
     popupShortcut->setShortcut(QKeySequence(tr("Ctrl+0")));
     popupShortcut->setAutoRepeat(false);
-    connect(popupShortcut, SIGNAL(triggered()), this, SLOT(hideAllExtenders()));
+    connect(popupShortcut, &QAction::triggered, this, &MultiStackedWidget::hideAllExtenders);
     addAction(popupShortcut);
 }
 
 QPair<QAction *, QAction *> MultiStackedWidget::addWidget(const QString &label, QWidget *widget) {
     QAction *action = new QAction(label, this);
     action->setCheckable(true);
-    connect(action, SIGNAL(toggled(bool)), this, SLOT(onButtonToggled()));
+    connect(action, &QAction::toggled, this, &MultiStackedWidget::onButtonToggled);
     QAction *resetAction =
         new QAction(QIcon(":/images/icons/eraser-small.png"), tr("Reset this filter"), this);
     resetAction->setEnabled(false);

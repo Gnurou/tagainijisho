@@ -122,28 +122,25 @@ KanjiPopup::KanjiPopup(QWidget *parent)
     setupUi(this);
     setMaximumSize(animationSize.value() + 250, animationSize.value() + 250);
 
-    connect(prevButton, SIGNAL(clicked()), this, SLOT(onPreviousClick()));
-    connect(nextButton, SIGNAL(clicked()), this, SLOT(onNextClick()));
-    connect(openButton, SIGNAL(clicked()), this, SLOT(onOpenClick()));
-    connect(closeButton, SIGNAL(clicked()), this, SLOT(close()));
+    connect(prevButton, &QAbstractButton::clicked, this, &KanjiPopup::onPreviousClick);
+    connect(nextButton, &QAbstractButton::clicked, this, &KanjiPopup::onNextClick);
+    connect(openButton, &QAbstractButton::clicked, this, &KanjiPopup::onOpenClick);
+    connect(closeButton, &QAbstractButton::clicked, this, &QWidget::close);
     QMenu *menu = new QMenu(moreButton);
     entryView.populateMenu(menu);
     moreButton->setMenu(menu);
 
     stroke->setPictureSize(animationSize.value());
 
-    connect(&entryView, SIGNAL(entryChanged(Entry *)), &entryView, SLOT(updateMenuEntries()));
-    connect(&entryView, SIGNAL(entryChanged(Entry *)), this, SLOT(updateInfo()));
-    connect(stroke, SIGNAL(componentHighlighted(const KanjiComponent *)), this,
-            SLOT(onComponentHighlighted(const KanjiComponent *)));
-    connect(stroke, SIGNAL(componentUnHighlighted(const KanjiComponent *)), this,
-            SLOT(onComponentUnHighlighted()));
-    connect(stroke, SIGNAL(componentClicked(const KanjiComponent *)), this,
-            SLOT(onComponentClicked(const KanjiComponent *)));
-    connect(componentsLabel, SIGNAL(linkHovered(QString)), this,
-            SLOT(onComponentLinkHovered(QString)));
-    connect(componentsLabel, SIGNAL(linkActivated(QString)), this,
-            SLOT(onComponentLinkActivated(QString)));
+    connect(&entryView, &SingleEntryView::entryChanged, &entryView,
+            &SingleEntryView::updateMenuEntries);
+    connect(&entryView, &SingleEntryView::entryChanged, this, &KanjiPopup::updateInfo);
+    connect(stroke, &KanjiPlayer::componentHighlighted, this, &KanjiPopup::onComponentHighlighted);
+    connect(stroke, &KanjiPlayer::componentUnHighlighted, this,
+            &KanjiPopup::onComponentUnHighlighted);
+    connect(stroke, &KanjiPlayer::componentClicked, this, &KanjiPopup::onComponentClicked);
+    connect(componentsLabel, &QLabel::linkHovered, this, &KanjiPopup::onComponentLinkHovered);
+    connect(componentsLabel, &QLabel::linkActivated, this, &KanjiPopup::onComponentLinkActivated);
 
     componentsLabel->installEventFilter(this);
 }

@@ -89,7 +89,8 @@ DetailedView::DetailedView(QWidget *parent)
     // Is the fonts manager instance already running?
     if (!DetailedViewFonts::_instance)
         DetailedViewFonts::_instance = new DetailedViewFonts();
-    connect(DetailedViewFonts::_instance, SIGNAL(fontsHaveChanged()), this, SLOT(redisplay()));
+    connect(DetailedViewFonts::_instance, &DetailedViewFonts::fontsHaveChanged, this,
+            &DetailedView::redisplay);
 
     // Add the registered event filters
     foreach (QObject *obj, _eventFilters)
@@ -99,24 +100,24 @@ DetailedView::DetailedView(QWidget *parent)
     _instances << this;
 
     // Let the navigation handler take care of our events related to navigation
-    connect(this, SIGNAL(anchorClicked(const QUrl &)), DetailedViewLinkManager::instance(),
-            SLOT(handleUrl(const QUrl &)));
+    connect(this, &QTextBrowser::anchorClicked, DetailedViewLinkManager::instance(),
+            &DetailedViewLinkManager::handleUrl);
 
     setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOn);
     setOpenLinks(false);
     setMouseTracking(true);
-    connect(&_entryView, SIGNAL(entryChanged(Entry *)), this, SLOT(redisplay()));
+    connect(&_entryView, &SingleEntryView::entryChanged, this, &DetailedView::redisplay);
 
     _historyPrevAction =
         new QAction(QIcon(":/images/icons/go-previous.png"), tr("Previous entry"), this);
     _historyPrevAction->setShortcuts(QKeySequence::Back);
-    connect(_historyPrevAction, SIGNAL(triggered()), this, SLOT(previous()));
+    connect(_historyPrevAction, &QAction::triggered, this, &DetailedView::previous);
     _historyPrevAction->setEnabled(false);
     addAction(_historyPrevAction);
 
     _historyNextAction = new QAction(QIcon(":/images/icons/go-next.png"), tr("Next entry"), this);
     _historyNextAction->setShortcuts(QKeySequence::Forward);
-    connect(_historyNextAction, SIGNAL(triggered()), this, SLOT(next()));
+    connect(_historyNextAction, &QAction::triggered, this, &DetailedView::next);
     _historyNextAction->setEnabled(false);
     addAction(_historyNextAction);
 
@@ -224,7 +225,7 @@ void DetailedView::redisplay() {
 
 void DetailedView::clear() {
     foreach (const ConstEntryPointer &entry, _watchedEntries) {
-        disconnect(entry.data(), SIGNAL(entryChanged(Entry *)), this, SLOT(redisplay()));
+        disconnect(entry.data(), &Entry::entryChanged, this, &DetailedView::redisplay);
     }
     _watchedEntries.clear();
 
@@ -281,7 +282,7 @@ void DetailedView::addBackgroundJob(DetailedViewJob *job) { _jobsRunner.addJob(j
 
 void DetailedView::addWatchEntry(const ConstEntryPointer &entry) {
     _watchedEntries << entry;
-    connect(entry.data(), SIGNAL(entryChanged(Entry *)), this, SLOT(redisplay()));
+    connect(entry.data(), &Entry::entryChanged, this, &DetailedView::redisplay);
 }
 
 void DetailedView::populateToolBar(QToolBar *toolBar) {
@@ -336,11 +337,11 @@ DetailedViewJobRunner::DetailedViewJobRunner(DetailedView *view, QObject *parent
 
     _aQuery = new ASyncEntryLoader(_dbThread);
 
-    connect(_aQuery, SIGNAL(firstResult()), this, SLOT(onFirstResult()));
-    connect(_aQuery, SIGNAL(result(EntryPointer)), this, SLOT(onResult(EntryPointer)));
-    connect(_aQuery, SIGNAL(completed()), this, SLOT(onCompleted()));
-    connect(_aQuery, SIGNAL(aborted()), this, SLOT(onAborted()));
-    connect(_aQuery, SIGNAL(error(const QString &)), this, SLOT(onError(const QString &)));
+    connect(_aQuery, &ASyncQuery::firstResult, this, &DetailedViewJobRunner::onFirstResult);
+    connect(_aQuery, &ASyncEntryLoader::result, this, &DetailedViewJobRunner::onResult);
+    connect(_aQuery, &ASyncQuery::completed, this, &DetailedViewJobRunner::onCompleted);
+    connect(_aQuery, &ASyncQuery::aborted, this, &DetailedViewJobRunner::onAborted);
+    connect(_aQuery, &ASyncQuery::error, this, &DetailedViewJobRunner::onError);
 }
 
 DetailedViewJobRunner::~DetailedViewJobRunner() {

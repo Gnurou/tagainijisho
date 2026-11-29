@@ -36,8 +36,8 @@ EntryListWidget::EntryListWidget(QWidget *parent) : SearchFilterWidget(parent) {
 
     vLayout->insertWidget(0, _toolBar);
 
-    connect(entryListView(), SIGNAL(rootHasChanged(QModelIndex)), this,
-            SLOT(onModelRootChanged(QModelIndex)));
+    connect(entryListView(), &EntryListView::rootHasChanged, this,
+            &EntryListWidget::onModelRootChanged);
 }
 
 void EntryListWidget::onModelRootChanged(const QModelIndex &idx) {

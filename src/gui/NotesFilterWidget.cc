@@ -27,8 +27,8 @@ NotesFilterWidget::NotesFilterWidget(QWidget *parent) : SearchFilterWidget(paren
     _propsToSave << "notes";
 
     words = new TJLineEdit(this);
-    connect(words, SIGNAL(textChanged(QString)), this, SLOT(onTextChanged(QString)));
-    connect(words, SIGNAL(returnPressed()), this, SLOT(commandUpdate()));
+    connect(words, &QLineEdit::textChanged, this, &NotesFilterWidget::onTextChanged);
+    connect(words, &QLineEdit::returnPressed, this, &NotesFilterWidget::commandUpdate);
 
     QHBoxLayout *hLayout = new QHBoxLayout(this);
     hLayout->setContentsMargins(0, 0, 0, 0);

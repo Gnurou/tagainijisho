@@ -47,9 +47,9 @@ void SearchBuilder::runSearch() { emit queryRequested(commands()); }
 bool SearchBuilder::addSearchFilter(SearchFilterWidget *filter) {
     if (_filters.contains(filter->name()))
         return false;
-    connect(filter, SIGNAL(commandUpdated()), this, SLOT(runSearch()));
-    connect(filter, SIGNAL(enableFeature(QString)), this, SLOT(onFeatureEnabled(QString)));
-    connect(filter, SIGNAL(disableFeature(QString)), this, SLOT(onFeatureDisabled(QString)));
+    connect(filter, &SearchFilterWidget::commandUpdated, this, &SearchBuilder::runSearch);
+    connect(filter, &SearchFilterWidget::enableFeature, this, &SearchBuilder::onFeatureEnabled);
+    connect(filter, &SearchFilterWidget::disableFeature, this, &SearchBuilder::onFeatureDisabled);
     _filters[filter->name()] = filter;
     return true;
 }
@@ -57,9 +57,11 @@ bool SearchBuilder::addSearchFilter(SearchFilterWidget *filter) {
 void SearchBuilder::removeSearchFilter(const QString &name) {
     if (_filters.contains(name)) {
         SearchFilterWidget *filter = _filters[name];
-        disconnect(filter, SIGNAL(disableFeature(QString)), this, SLOT(onFeatureDisabled(QString)));
-        disconnect(filter, SIGNAL(enableFeature(QString)), this, SLOT(onFeatureEnabled(QString)));
-        disconnect(filter, SIGNAL(commandUpdated()), this, SLOT(runSearch()));
+        disconnect(filter, &SearchFilterWidget::disableFeature, this,
+                   &SearchBuilder::onFeatureDisabled);
+        disconnect(filter, &SearchFilterWidget::enableFeature, this,
+                   &SearchBuilder::onFeatureEnabled);
+        disconnect(filter, &SearchFilterWidget::commandUpdated, this, &SearchBuilder::runSearch);
         _filters.remove(name);
     }
 }

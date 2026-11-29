@@ -94,21 +94,22 @@ EditEntryNotesDialog::EditEntryNotesDialog(Entry &entry, QWidget *parent)
     view->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Maximum);
     view->setModel(model);
     QItemSelectionModel *selModel = view->selectionModel();
-    connect(selModel, SIGNAL(selectionChanged(const QItemSelection &, const QItemSelection &)),
-            this, SLOT(displayNote(const QItemSelection &, const QItemSelection &)));
+    connect(selModel, &QItemSelectionModel::selectionChanged, this,
+            &EditEntryNotesDialog::displayNote);
 
     textEdit = new QTextEdit(this);
     textEdit->setAcceptRichText(false);
     textEdit->setEnabled(false);
 
     buttonBox = new QDialogButtonBox(QDialogButtonBox::Ok, Qt::Horizontal, this);
-    connect(buttonBox, SIGNAL(rejected()), this, SLOT(reject()));
-    connect(buttonBox->button(QDialogButtonBox::Ok), SIGNAL(clicked()), this, SLOT(close()));
+    connect(buttonBox, &QDialogButtonBox::rejected, this, &QDialog::reject);
+    connect(buttonBox->button(QDialogButtonBox::Ok), &QAbstractButton::clicked, this,
+            &QWidget::close);
     QPushButton *button = buttonBox->addButton(tr("&New note"), QDialogButtonBox::ActionRole);
-    connect(button, SIGNAL(clicked()), this, SLOT(newNote()));
+    connect(button, &QAbstractButton::clicked, this, &EditEntryNotesDialog::newNote);
     deleteButton = buttonBox->addButton(tr("&Delete note"), QDialogButtonBox::ActionRole);
     deleteButton->setEnabled(false);
-    connect(deleteButton, SIGNAL(clicked()), this, SLOT(deleteNote()));
+    connect(deleteButton, &QAbstractButton::clicked, this, &EditEntryNotesDialog::deleteNote);
 
     QVBoxLayout *layout = new QVBoxLayout(this);
     layout->addWidget(existingLabel);

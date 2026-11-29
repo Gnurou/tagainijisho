@@ -67,7 +67,7 @@ PreferencesWindow::PreferencesWindow(QWidget *parent, Qt::WindowFlags f) : QDial
 
     categories->setCurrentRow(0);
 
-    connect(this, SIGNAL(accepted()), this, SLOT(applySettings()));
+    connect(this, &QDialog::accepted, this, &PreferencesWindow::applySettings);
 }
 
 void PreferencesWindow::addCategory(PreferencesWindowCategory *category) {
@@ -164,8 +164,10 @@ GeneralPreferences::GeneralPreferences(QWidget *parent)
     firstDayOfWeek->addItem(tr("Monday"), Qt::Monday);
     firstDayOfWeek->addItem(tr("Sunday"), Qt::Sunday);
 
-    connect(checkForUpdates, SIGNAL(stateChanged(int)), this, SLOT(onCheckUpdatesChecked(int)));
-    connect(checkInterval, SIGNAL(valueChanged(int)), this, SLOT(updateNextCheckLabel()));
+    connect(checkForUpdates, &QCheckBox::stateChanged, this,
+            &GeneralPreferences::onCheckUpdatesChecked);
+    connect(checkInterval, &QSpinBox::valueChanged, this,
+            &GeneralPreferences::updateNextCheckLabel);
 }
 
 void GeneralPreferences::refresh() {
@@ -253,23 +255,23 @@ EntryDelegatePreferences::EntryDelegatePreferences(QWidget *parent) : QWidget(pa
     QFont kFont;
     kFont.fromString(ResultsView::kanjiFontSetting.defaultValue());
     kanjifontChooser = new PreferencesFontChooser(tr("Main writing"), kFont, this);
-    connect(kanjifontChooser, SIGNAL(fontChanged(const QFont &)), this,
-            SLOT(setKanjiFont(const QFont &)));
+    connect(kanjifontChooser, &PreferencesFontChooser::fontChanged, this,
+            &EntryDelegatePreferences::setKanjiFont);
     topLayout->addWidget(kanjifontChooser);
 
     kFont = QFont();
     kFont.fromString(ResultsView::kanaFontSetting.defaultValue());
     kanafontChooser =
         new PreferencesFontChooser(tr("Readings and alternate writings"), kFont, this);
-    connect(kanafontChooser, SIGNAL(fontChanged(const QFont &)), this,
-            SLOT(setKanaFont(const QFont &)));
+    connect(kanafontChooser, &PreferencesFontChooser::fontChanged, this,
+            &EntryDelegatePreferences::setKanaFont);
     topLayout->addWidget(kanafontChooser);
 
     kFont = QFont();
     kFont.fromString(ResultsView::textFontSetting.defaultValue());
     romajifontChooser = new PreferencesFontChooser(tr("Definitions"), kFont, this);
-    connect(romajifontChooser, SIGNAL(fontChanged(const QFont &)), this,
-            SLOT(setTextFont(const QFont &)));
+    connect(romajifontChooser, &PreferencesFontChooser::fontChanged, this,
+            &EntryDelegatePreferences::setTextFont);
     topLayout->addWidget(romajifontChooser);
 }
 
@@ -365,7 +367,8 @@ ResultsViewPreferences::ResultsViewPreferences(QWidget *parent)
     QVBoxLayout *vLayout = new QVBoxLayout(previewBox);
     vLayout->addWidget(_view);
 
-    connect(smoothScrolling, SIGNAL(toggled(bool)), this, SLOT(onSmoothScrollingToggled(bool)));
+    connect(smoothScrolling, &QAbstractButton::toggled, this,
+            &ResultsViewPreferences::onSmoothScrollingToggled);
 }
 
 void ResultsViewPreferences::refresh() {
@@ -401,7 +404,8 @@ ListsViewPreferences::ListsViewPreferences(QWidget *parent)
     QVBoxLayout *vLayout = new QVBoxLayout(previewBox);
     vLayout->addWidget(_view);
 
-    connect(smoothScrolling, SIGNAL(toggled(bool)), this, SLOT(onSmoothScrollingToggled(bool)));
+    connect(smoothScrolling, &QAbstractButton::toggled, this,
+            &ListsViewPreferences::onSmoothScrollingToggled);
 }
 
 void ListsViewPreferences::refresh() {
@@ -432,29 +436,29 @@ DetailedViewPreferences::DetailedViewPreferences(QWidget *parent)
         QFont kFont;
         kFont.fromString(DetailedViewFonts::textFont.defaultValue());
         romajifontChooser = new PreferencesFontChooser(tr("Default text"), kFont, fontsBox);
-        connect(romajifontChooser, SIGNAL(fontChanged(const QFont &)), detailedExample,
-                SLOT(redrawRomajis(const QFont &)));
+        connect(romajifontChooser, &PreferencesFontChooser::fontChanged, detailedExample,
+                &PreferencesDetailedViewExample::redrawRomajis);
         gridLayout->addWidget(romajifontChooser, 0, 0, 1, 2);
 
         kFont = QFont();
         kFont.fromString(DetailedViewFonts::kanaHeaderFont.defaultValue());
         kanaHeaderfontChooser = new PreferencesFontChooser(tr("Kana header"), kFont, fontsBox);
-        connect(kanaHeaderfontChooser, SIGNAL(fontChanged(const QFont &)), detailedExample,
-                SLOT(redrawKanasHeader(const QFont &)));
+        connect(kanaHeaderfontChooser, &PreferencesFontChooser::fontChanged, detailedExample,
+                &PreferencesDetailedViewExample::redrawKanasHeader);
         gridLayout->addWidget(kanaHeaderfontChooser, 1, 0);
 
         kFont = QFont();
         kFont.fromString(DetailedViewFonts::kanjiHeaderFont.defaultValue());
         kanjiHeaderfontChooser = new PreferencesFontChooser(tr("Kanji header"), kFont, fontsBox);
-        connect(kanjiHeaderfontChooser, SIGNAL(fontChanged(const QFont &)), detailedExample,
-                SLOT(redrawKanjisHeader(const QFont &)));
+        connect(kanjiHeaderfontChooser, &PreferencesFontChooser::fontChanged, detailedExample,
+                &PreferencesDetailedViewExample::redrawKanjisHeader);
         gridLayout->addWidget(kanjiHeaderfontChooser, 2, 0);
 
         kFont = QFont();
         kFont.fromString(DetailedViewFonts::kanjiFont.defaultValue());
         kanjifontChooser = new PreferencesFontChooser(tr("Kanji"), kFont, fontsBox);
-        connect(kanjifontChooser, SIGNAL(fontChanged(const QFont &)), detailedExample,
-                SLOT(redrawKanjis(const QFont &)));
+        connect(kanjifontChooser, &PreferencesFontChooser::fontChanged, detailedExample,
+                &PreferencesDetailedViewExample::redrawKanjis);
         connect(romajifontChooser, SIGNAL(fontChanged(const QFont &)), kanjifontChooser,
                 SLOT(checkDefaultState(const QFont &)));
         gridLayout->addWidget(kanjifontChooser, 1, 1);
@@ -462,8 +466,8 @@ DetailedViewPreferences::DetailedViewPreferences(QWidget *parent)
         kFont = QFont();
         kFont.fromString(DetailedViewFonts::kanaFont.defaultValue());
         kanafontChooser = new PreferencesFontChooser(tr("Kana"), kFont, fontsBox);
-        connect(kanafontChooser, SIGNAL(fontChanged(const QFont &)), detailedExample,
-                SLOT(redrawKanas(const QFont &)));
+        connect(kanafontChooser, &PreferencesFontChooser::fontChanged, detailedExample,
+                &PreferencesDetailedViewExample::redrawKanas);
         connect(romajifontChooser, SIGNAL(fontChanged(const QFont &)), kanafontChooser,
                 SLOT(checkDefaultState(const QFont &)));
         gridLayout->addWidget(kanafontChooser, 2, 1);
@@ -519,7 +523,8 @@ void DetailedViewPreferences::updateUI() {
 DataPreferences::DataPreferences(QWidget *parent)
     : PreferencesWindowCategory(tr("User data"), parent) {
     setupUi(this);
-    connect(wipeUserDataButton, SIGNAL(pressed()), this, SLOT(onWipeUserDataButtonPushed()));
+    connect(wipeUserDataButton, &QAbstractButton::pressed, this,
+            &DataPreferences::onWipeUserDataButtonPushed);
     userDBFileLabel->setText(Database::defaultDBFile());
 }
 
@@ -561,10 +566,10 @@ PreferencesFontChooser::PreferencesFontChooser(const QString &whatFor, const QFo
     layout->addWidget(new QLabel(QString(tr("%1:").arg(whatFor))));
     layout->addStretch();
     _default = new QCheckBox(tr("Default"), this);
-    connect(_default, SIGNAL(stateChanged(int)), this, SLOT(defaultChanged(int)));
+    connect(_default, &QCheckBox::stateChanged, this, &PreferencesFontChooser::defaultChanged);
     layout->addWidget(_default);
     _fontButton = new QPushButton(tr("Change..."), this);
-    connect(_fontButton, SIGNAL(clicked()), this, SLOT(changeFont()));
+    connect(_fontButton, &QAbstractButton::clicked, this, &PreferencesFontChooser::changeFont);
     setFont(_defaultFont);
     layout->addWidget(_fontButton);
 }

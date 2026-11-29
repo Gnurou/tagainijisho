@@ -36,17 +36,19 @@ TextFilterWidget::TextFilterWidget(QWidget *parent) : SearchFilterWidget(parent)
                                 _searchField->sizePolicy().verticalPolicy());
     _searchField->setInsertPolicy(QComboBox::NoInsert);
     //_searchField->setLineEdit(new TJLineEdit());
-    connect(_searchField->lineEdit(), SIGNAL(returnPressed()), this, SLOT(runSearch()));
-    connect(_searchField->lineEdit(), SIGNAL(textChanged(QString)), this,
-            SLOT(onSearchTextChanged(QString)));
-    connect(_searchField, SIGNAL(activated(int)), this, SLOT(onItemSelected(int)));
+    connect(_searchField->lineEdit(), &QLineEdit::returnPressed, this,
+            &TextFilterWidget::runSearch);
+    connect(_searchField->lineEdit(), &QLineEdit::textChanged, this,
+            &TextFilterWidget::onSearchTextChanged);
+    connect(_searchField, &QComboBox::activated, this, &TextFilterWidget::onItemSelected);
 
     _romajiSearchAllowed = new QCheckBox(tr("Romaji search"), this);
     _romajiSearchAllowed->setChecked(EntrySearcher::allowRomajiSearch());
     _romajiSearchAllowed->setToolTip(
         tr("If checked, text typed in romaji will be converted to kana and "
            "searched as such."));
-    connect(_romajiSearchAllowed, SIGNAL(toggled(bool)), this, SLOT(onRomajiChanged(bool)));
+    connect(_romajiSearchAllowed, &QAbstractButton::toggled, this,
+            &TextFilterWidget::onRomajiChanged);
 
     QHBoxLayout *hLayout = new QHBoxLayout(this);
     hLayout->setContentsMargins(0, 0, 0, 0);

@@ -61,7 +61,8 @@ KanjiResultsView::KanjiResultsView(QWidget *parent) : QGraphicsView(parent), _sc
     setResizeAnchor(QGraphicsView::AnchorViewCenter);
     _smoothScroller.setScrollBar(horizontalScrollBar());
 
-    connect(&_scene, SIGNAL(selectionChanged()), this, SLOT(onSelectionChanged()));
+    connect(&_scene, &QGraphicsScene::selectionChanged, this,
+            &KanjiResultsView::onSelectionChanged);
 }
 
 QSize KanjiResultsView::sizeHint() const {

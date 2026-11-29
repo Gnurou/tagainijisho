@@ -96,15 +96,15 @@ bool Kanjidic2GUIPlugin::onRegister() {
     QMenu *menu2 = menu->addMenu(tr("Character flashcards"));
     _flashKL = menu2->addAction(tr("From &character, whole study list"));
     _flashKS = menu2->addAction(tr("From &character, current set"));
-    connect(_flashKL, SIGNAL(triggered()), this, SLOT(trainingKanjiList()));
-    connect(_flashKS, SIGNAL(triggered()), this, SLOT(trainingKanjiSet()));
+    connect(_flashKL, &QAction::triggered, this, &Kanjidic2GUIPlugin::trainingKanjiList);
+    connect(_flashKS, &QAction::triggered, this, &Kanjidic2GUIPlugin::trainingKanjiSet);
     menu2->addSeparator();
     _flashML = menu2->addAction(tr("From &meaning, whole study list"));
     _flashMS = menu2->addAction(tr("From &meaning, current set"));
-    connect(_flashML, SIGNAL(triggered()), this, SLOT(trainingMeaningList()));
-    connect(_flashMS, SIGNAL(triggered()), this, SLOT(trainingMeaningSet()));
+    connect(_flashML, &QAction::triggered, this, &Kanjidic2GUIPlugin::trainingMeaningList);
+    connect(_flashMS, &QAction::triggered, this, &Kanjidic2GUIPlugin::trainingMeaningSet);
     _readingPractice = menu->addAction(tr("&Reading practice, whole study list"));
-    connect(_readingPractice, SIGNAL(triggered()), this, SLOT(readingPractice()));
+    connect(_readingPractice, &QAction::triggered, this, &Kanjidic2GUIPlugin::readingPractice);
 
     // Create and register the kana selector
     _kanaDockWidget = new QDockWidget(mainWindow);
@@ -121,8 +121,8 @@ bool Kanjidic2GUIPlugin::onRegister() {
     mainWindow->addDockWidget(Qt::LeftDockWidgetArea, _kanaDockWidget);
     // By default the kana dock widget is not visible
     _kanaDockWidget->setVisible(false);
-    connect(_kanaSelector->kanaView(), SIGNAL(entrySelected(EntryPointer)),
-            mainWindow->detailedView(), SLOT(display(EntryPointer)));
+    connect(_kanaSelector->kanaView(), &KanaView::entrySelected, mainWindow->detailedView(),
+            &DetailedView::display);
     // Toggle action
     QAction *action = _kanaDockWidget->toggleViewAction();
     action->setShortcut(QKeySequence("F4"));
@@ -144,7 +144,8 @@ bool Kanjidic2GUIPlugin::onRegister() {
     _showKanjiPopup = new QAction(tr("Show stroke popup for currently displayed kanji"), this);
     _showKanjiPopup->setShortcut(QKeySequence("Ctrl+s"));
     _showKanjiPopup->setShortcutContext(Qt::ApplicationShortcut);
-    connect(_showKanjiPopup, SIGNAL(triggered()), this, SLOT(popupDetailedViewKanjiEntry()));
+    connect(_showKanjiPopup, &QAction::triggered, this,
+            &Kanjidic2GUIPlugin::popupDetailedViewKanjiEntry);
     MainWindow::instance()->addAction(_showKanjiPopup);
 
     // Register the searchbar extender
@@ -223,7 +224,7 @@ void Kanjidic2GUIPlugin::training(YesNoTrainer::TrainingMode mode, const QString
         _trainer = new YesNoTrainer(MainWindow::instance());
         _trainer->setAttribute(Qt::WA_DeleteOnClose);
         _trainer->setWindowFlags(Qt::Window);
-        connect(_trainer, SIGNAL(destroyed()), this, SLOT(trainerDeleted()));
+        connect(_trainer, &QObject::destroyed, this, &Kanjidic2GUIPlugin::trainerDeleted);
         _trainer->setTrainingMode(mode);
         _trainer->setQuery(queryString);
     }
@@ -283,7 +284,8 @@ void Kanjidic2GUIPlugin::readingPractice() {
         _readingTrainer = new ReadingTrainer(MainWindow::instance());
         _readingTrainer->setAttribute(Qt::WA_DeleteOnClose);
         _readingTrainer->setWindowFlags(Qt::Window);
-        connect(_readingTrainer, SIGNAL(destroyed()), this, SLOT(readingTrainerDeleted()));
+        connect(_readingTrainer, &QObject::destroyed, this,
+                &Kanjidic2GUIPlugin::readingTrainerDeleted);
         _readingTrainer->newSession();
     }
 
@@ -478,8 +480,8 @@ void Kanjidic2GUIPlugin::showPopup(const Kanjidic2EntryPointer &entry, const QPo
         return;
 
     KanjiPopup *popup = new KanjiPopup();
-    QObject::connect(popup, SIGNAL(requestDisplay(EntryPointer)),
-                     MainWindow::instance()->detailedView(), SLOT(display(EntryPointer)));
+    QObject::connect(popup, &KanjiPopup::requestDisplay, MainWindow::instance()->detailedView(),
+                     &DetailedView::display);
 
     popup->setFrameStyle(QFrame::StyledPanel | QFrame::Raised);
     popup->setWindowTitle(tr("Tracing for %1").arg(entry->kanji()));

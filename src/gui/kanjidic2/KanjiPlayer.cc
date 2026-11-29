@@ -58,31 +58,31 @@ KanjiPlayer::KanjiPlayer(QWidget *parent)
                               .scaledToHeight(CONTROL_ICON_SIZE, Qt::SmoothTransformation)),
                     tr("Play"), this);
     _playAction->setShortcut(QKeySequence("Space"));
-    connect(_playAction, SIGNAL(triggered()), this, SLOT(play()));
+    connect(_playAction, &QAction::triggered, this, &KanjiPlayer::play);
     _pauseAction =
         new QAction(QIcon(QPixmap(":/images/icons/control-pause.png")
                               .scaledToHeight(CONTROL_ICON_SIZE, Qt::SmoothTransformation)),
                     tr("Pause"), this);
     _pauseAction->setShortcut(QKeySequence("Space"));
-    connect(_pauseAction, SIGNAL(triggered()), this, SLOT(stop()));
+    connect(_pauseAction, &QAction::triggered, this, &KanjiPlayer::stop);
     _gotoEndAction =
         new QAction(QIcon(QPixmap(":/images/icons/control-stop.png")
                               .scaledToHeight(CONTROL_ICON_SIZE, Qt::SmoothTransformation)),
                     tr("Stop"), this);
     _gotoEndAction->setShortcut(QKeySequence("R"));
-    connect(_gotoEndAction, SIGNAL(triggered()), this, SLOT(gotoEnd()));
+    connect(_gotoEndAction, &QAction::triggered, this, &KanjiPlayer::gotoEnd);
     _nextStrokeAction =
         new QAction(QIcon(QPixmap(":/images/icons/control-ff.png")
                               .scaledToHeight(CONTROL_ICON_SIZE, Qt::SmoothTransformation)),
                     tr("Next stroke"), this);
     _nextStrokeAction->setShortcut(QKeySequence("Right"));
-    connect(_nextStrokeAction, SIGNAL(triggered()), this, SLOT(nextStroke()));
+    connect(_nextStrokeAction, &QAction::triggered, this, &KanjiPlayer::nextStroke);
     _prevStrokeAction =
         new QAction(QIcon(QPixmap(":/images/icons/control-fr.png")
                               .scaledToHeight(CONTROL_ICON_SIZE, Qt::SmoothTransformation)),
                     tr("Previous stroke"), this);
     _prevStrokeAction->setShortcut(QKeySequence("Left"));
-    connect(_prevStrokeAction, SIGNAL(triggered()), this, SLOT(prevStroke()));
+    connect(_prevStrokeAction, &QAction::triggered, this, &KanjiPlayer::prevStroke);
 
     _playAction->setEnabled(false);
     _pauseAction->setEnabled(false);
@@ -146,7 +146,7 @@ KanjiPlayer::KanjiPlayer(QWidget *parent)
     setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
 
     _timer.setInterval(TIMER_INTERVAL);
-    connect(&_timer, SIGNAL(timeout()), this, SLOT(updateAnimationState()));
+    connect(&_timer, &QTimer::timeout, this, &KanjiPlayer::updateAnimationState);
 }
 
 void KanjiPlayer::setKanji(const ConstKanjidic2EntryPointer &entry) {
@@ -197,7 +197,7 @@ void KanjiPlayer::updateAnimationState() {
             stop();
             // Trigger a loop if needed
             if (_animationLoopDelay != -1) {
-                QTimer::singleShot(_animationLoopDelay * 1000, this, SLOT(play()));
+                QTimer::singleShot(_animationLoopDelay * 1000, this, &KanjiPlayer::play);
             }
             return;
         }

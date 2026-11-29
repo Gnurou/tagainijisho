@@ -26,11 +26,11 @@ PreferenceItem<int> TrainSettings::biasPref("training", "bias", TrainSettings::B
 TrainSettings::TrainSettings(QWidget *parent) : QDialog(parent) {
     setupUi(this);
 
-    connect(buttonBox->button(QDialogButtonBox::RestoreDefaults), SIGNAL(clicked()), this,
-            SLOT(restoreDefaults()));
-    connect(bias, SIGNAL(currentIndexChanged(int)), this, SLOT(updateBiasExplanation(int)));
-    connect(minScore, SIGNAL(valueChanged(int)), this, SLOT(checkMaxScoreValue(int)));
-    connect(maxScore, SIGNAL(valueChanged(int)), this, SLOT(checkMinScoreValue(int)));
+    connect(buttonBox->button(QDialogButtonBox::RestoreDefaults), &QAbstractButton::clicked, this,
+            &TrainSettings::restoreDefaults);
+    connect(bias, &QComboBox::currentIndexChanged, this, &TrainSettings::updateBiasExplanation);
+    connect(minScore, &QSpinBox::valueChanged, this, &TrainSettings::checkMaxScoreValue);
+    connect(maxScore, &QSpinBox::valueChanged, this, &TrainSettings::checkMinScoreValue);
 
     minDate->setDateString(minDatePref.value());
     maxDate->setDateString(maxDatePref.value());

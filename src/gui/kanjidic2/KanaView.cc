@@ -162,7 +162,7 @@ KanaView::KanaView(QWidget *parent, bool viewOnly)
     QMenu *contextMenu = helper()->contextMenu();
     QAction *selectAllAction = new QAction(tr("Select All"), contextMenu);
     selectAllAction->setShortcut(QKeySequence::SelectAll);
-    connect(selectAllAction, SIGNAL(triggered()), this, SLOT(selectAll()));
+    connect(selectAllAction, &QAction::triggered, this, &QAbstractItemView::selectAll);
     QAction *firstAction = contextMenu->actions().isEmpty() ? 0 : contextMenu->actions()[0];
     contextMenu->insertAction(firstAction, selectAllAction);
 

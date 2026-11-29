@@ -46,16 +46,20 @@ StudyFilterWidget::StudyFilterWidget(QWidget *parent) : SearchFilterWidget(paren
         minSpinBox->setRange(0, 100);
         maxSpinBox = new QSpinBox(scoreBox);
         maxSpinBox->setRange(0, 100);
-        connect(minSlider, SIGNAL(valueChanged(int)), minSpinBox, SLOT(setValue(int)));
-        connect(maxSlider, SIGNAL(valueChanged(int)), maxSpinBox, SLOT(setValue(int)));
-        connect(minSpinBox, SIGNAL(valueChanged(int)), minSlider, SLOT(setValue(int)));
-        connect(maxSpinBox, SIGNAL(valueChanged(int)), maxSlider, SLOT(setValue(int)));
+        connect(minSlider, &QAbstractSlider::valueChanged, minSpinBox, &QSpinBox::setValue);
+        connect(maxSlider, &QAbstractSlider::valueChanged, maxSpinBox, &QSpinBox::setValue);
+        connect(minSpinBox, &QSpinBox::valueChanged, minSlider, &QAbstractSlider::setValue);
+        connect(maxSpinBox, &QSpinBox::valueChanged, maxSlider, &QAbstractSlider::setValue);
         minSlider->setValue(0);
         maxSlider->setValue(100);
-        connect(minSpinBox, SIGNAL(valueChanged(int)), this, SLOT(delayedCommandUpdate()));
-        connect(minSpinBox, SIGNAL(valueChanged(int)), this, SLOT(checkMaxSpinBoxValue(int)));
-        connect(maxSpinBox, SIGNAL(valueChanged(int)), this, SLOT(delayedCommandUpdate()));
-        connect(maxSpinBox, SIGNAL(valueChanged(int)), this, SLOT(checkMinSpinBoxValue(int)));
+        connect(minSpinBox, &QSpinBox::valueChanged, this,
+                &StudyFilterWidget::delayedCommandUpdate);
+        connect(minSpinBox, &QSpinBox::valueChanged, this,
+                &StudyFilterWidget::checkMaxSpinBoxValue);
+        connect(maxSpinBox, &QSpinBox::valueChanged, this,
+                &StudyFilterWidget::delayedCommandUpdate);
+        connect(maxSpinBox, &QSpinBox::valueChanged, this,
+                &StudyFilterWidget::checkMinSpinBoxValue);
 
         QGridLayout *gridLayout = new QGridLayout(scoreBox);
         gridLayout->addWidget(new QLabel(tr("Min"), scoreBox), 0, 0);
@@ -69,7 +73,7 @@ StudyFilterWidget::StudyFilterWidget(QWidget *parent) : SearchFilterWidget(paren
     studyBox = new QGroupBox(tr("Study date"), this);
     studyBox->setEnabled(false);
     studyBox->setVisible(false);
-    connect(studyBox, SIGNAL(toggled(bool)), this, SLOT(commandUpdate()));
+    connect(studyBox, &QGroupBox::toggled, this, &StudyFilterWidget::commandUpdate);
     {
         QDate infDate, supDate;
         SQLite::Query query(Database::connection());
@@ -83,15 +87,15 @@ StudyFilterWidget::StudyFilterWidget(QWidget *parent) : SearchFilterWidget(paren
         }
 
         _studyMinDate = new RelativeDateEdit(studyBox);
-        connect(_studyMinDate, SIGNAL(dateSelected(const RelativeDate &)), this,
-                SLOT(commandUpdate()));
-        connect(_studyMinDate, SIGNAL(dateChanged(const RelativeDate &)), this,
-                SLOT(delayedCommandUpdate()));
+        connect(_studyMinDate, &RelativeDateEdit::dateSelected, this,
+                &StudyFilterWidget::commandUpdate);
+        connect(_studyMinDate, &RelativeDateEdit::dateChanged, this,
+                &StudyFilterWidget::delayedCommandUpdate);
         _studyMaxDate = new RelativeDateEdit(studyBox);
-        connect(_studyMaxDate, SIGNAL(dateSelected(const RelativeDate &)), this,
-                SLOT(commandUpdate()));
-        connect(_studyMaxDate, SIGNAL(dateChanged(const RelativeDate &)), this,
-                SLOT(delayedCommandUpdate()));
+        connect(_studyMaxDate, &RelativeDateEdit::dateSelected, this,
+                &StudyFilterWidget::commandUpdate);
+        connect(_studyMaxDate, &RelativeDateEdit::dateChanged, this,
+                &StudyFilterWidget::delayedCommandUpdate);
 
         QGridLayout *gridLayout = new QGridLayout(studyBox);
         gridLayout->addWidget(new QLabel(tr("since"), studyBox), 0, 3);
@@ -103,7 +107,7 @@ StudyFilterWidget::StudyFilterWidget(QWidget *parent) : SearchFilterWidget(paren
     trainBox = new QGroupBox(tr("Last trained"), this);
     trainBox->setEnabled(false);
     trainBox->setVisible(false);
-    connect(trainBox, SIGNAL(toggled(bool)), this, SLOT(commandUpdate()));
+    connect(trainBox, &QGroupBox::toggled, this, &StudyFilterWidget::commandUpdate);
     {
         QDate infDate, supDate;
         SQLite::Query query(Database::connection());
@@ -117,15 +121,15 @@ StudyFilterWidget::StudyFilterWidget(QWidget *parent) : SearchFilterWidget(paren
         }
 
         _trainMinDate = new RelativeDateEdit(trainBox);
-        connect(_trainMinDate, SIGNAL(dateSelected(const RelativeDate &)), this,
-                SLOT(commandUpdate()));
-        connect(_trainMinDate, SIGNAL(dateChanged(const RelativeDate &)), this,
-                SLOT(delayedCommandUpdate()));
+        connect(_trainMinDate, &RelativeDateEdit::dateSelected, this,
+                &StudyFilterWidget::commandUpdate);
+        connect(_trainMinDate, &RelativeDateEdit::dateChanged, this,
+                &StudyFilterWidget::delayedCommandUpdate);
         _trainMaxDate = new RelativeDateEdit(trainBox);
-        connect(_trainMaxDate, SIGNAL(dateSelected(const RelativeDate &)), this,
-                SLOT(commandUpdate()));
-        connect(_trainMaxDate, SIGNAL(dateChanged(const RelativeDate &)), this,
-                SLOT(delayedCommandUpdate()));
+        connect(_trainMaxDate, &RelativeDateEdit::dateSelected, this,
+                &StudyFilterWidget::commandUpdate);
+        connect(_trainMaxDate, &RelativeDateEdit::dateChanged, this,
+                &StudyFilterWidget::delayedCommandUpdate);
 
         QGridLayout *gridLayout = new QGridLayout(trainBox);
         gridLayout->addWidget(new QLabel(tr("since"), trainBox), 0, 3);
@@ -137,19 +141,19 @@ StudyFilterWidget::StudyFilterWidget(QWidget *parent) : SearchFilterWidget(paren
     mistakeBox = new QGroupBox(tr("Last mistaken"), this);
     mistakeBox->setEnabled(false);
     mistakeBox->setVisible(false);
-    connect(mistakeBox, SIGNAL(toggled(bool)), this, SLOT(commandUpdate()));
+    connect(mistakeBox, &QGroupBox::toggled, this, &StudyFilterWidget::commandUpdate);
     {
         _mistakenMinDate = new RelativeDateEdit(mistakeBox);
-        connect(_mistakenMinDate, SIGNAL(dateSelected(const RelativeDate &)), this,
-                SLOT(commandUpdate()));
-        connect(_mistakenMinDate, SIGNAL(dateChanged(const RelativeDate &)), this,
-                SLOT(delayedCommandUpdate()));
+        connect(_mistakenMinDate, &RelativeDateEdit::dateSelected, this,
+                &StudyFilterWidget::commandUpdate);
+        connect(_mistakenMinDate, &RelativeDateEdit::dateChanged, this,
+                &StudyFilterWidget::delayedCommandUpdate);
 
         _mistakenMaxDate = new RelativeDateEdit(mistakeBox);
-        connect(_mistakenMaxDate, SIGNAL(dateSelected(const RelativeDate &)), this,
-                SLOT(commandUpdate()));
-        connect(_mistakenMaxDate, SIGNAL(dateChanged(const RelativeDate &)), this,
-                SLOT(delayedCommandUpdate()));
+        connect(_mistakenMaxDate, &RelativeDateEdit::dateSelected, this,
+                &StudyFilterWidget::commandUpdate);
+        connect(_mistakenMaxDate, &RelativeDateEdit::dateChanged, this,
+                &StudyFilterWidget::delayedCommandUpdate);
 
         QGridLayout *gridLayout = new QGridLayout(mistakeBox);
         gridLayout->addWidget(new QLabel(tr("since"), mistakeBox), 0, 0);
@@ -163,13 +167,14 @@ StudyFilterWidget::StudyFilterWidget(QWidget *parent) : SearchFilterWidget(paren
     {
         allEntriesButton = new QRadioButton(tr("Any"), entriesBox);
         allEntriesButton->setChecked(true);
-        connect(allEntriesButton, SIGNAL(toggled(bool)), this, SLOT(onRadioButtonToggled(bool)));
+        connect(allEntriesButton, &QAbstractButton::toggled, this,
+                &StudyFilterWidget::onRadioButtonToggled);
         studiedEntriesButton = new QRadioButton(tr("Studied"), entriesBox);
-        connect(studiedEntriesButton, SIGNAL(toggled(bool)), this,
-                SLOT(onRadioButtonToggled(bool)));
+        connect(studiedEntriesButton, &QAbstractButton::toggled, this,
+                &StudyFilterWidget::onRadioButtonToggled);
         nonStudiedEntriesButton = new QRadioButton(tr("Not studied"), entriesBox);
-        connect(nonStudiedEntriesButton, SIGNAL(toggled(bool)), this,
-                SLOT(onRadioButtonToggled(bool)));
+        connect(nonStudiedEntriesButton, &QAbstractButton::toggled, this,
+                &StudyFilterWidget::onRadioButtonToggled);
 
         QHBoxLayout *hLayout = new QHBoxLayout(entriesBox);
         hLayout->addWidget(new QLabel(tr("Study status:"), entriesBox));

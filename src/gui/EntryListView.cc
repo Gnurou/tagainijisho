@@ -59,12 +59,14 @@ EntryListView::EntryListView(QWidget *parent, EntryDelegateLayout *delegateLayou
         contextMenu->addAction(&_deleteSelectionAction);
     }
     connect(&_newListAction, SIGNAL(triggered()), this, SLOT(newList()));
-    connect(&_rightClickNewListAction, SIGNAL(triggered()), this, SLOT(rightClickNewList()));
+    connect(&_rightClickNewListAction, &QAction::triggered, this,
+            &EntryListView::rightClickNewList);
     _deleteSelectionAction.setEnabled(false);
-    connect(&_deleteSelectionAction, SIGNAL(triggered()), this, SLOT(deleteSelectedItems()));
+    connect(&_deleteSelectionAction, &QAction::triggered, this,
+            &EntryListView::deleteSelectedItems);
     _goUpAction.setEnabled(false);
-    connect(&_renameListAction, SIGNAL(triggered()), this, SLOT(editSelectedList()));
-    connect(&_goUpAction, SIGNAL(triggered()), this, SLOT(goUp()));
+    connect(&_renameListAction, &QAction::triggered, this, &EntryListView::editSelectedList);
+    connect(&_goUpAction, &QAction::triggered, this, &EntryListView::goUp);
     connect(this, SIGNAL(doubleClicked(QModelIndex)), this, SLOT(setRootIndex(QModelIndex)));
 
     // If no delegate has been given, consider this view is ruled by the default
