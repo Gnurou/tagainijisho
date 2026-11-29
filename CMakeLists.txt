@@ -67,6 +67,13 @@ add_subdirectory(src)
 # Packaging stuff
 add_subdirectory(pack)
 
+# Unit tests
+include(CTest)
+if(BUILD_TESTING)
+  find_package(Qt6 6.4 REQUIRED COMPONENTS Test)
+  add_subdirectory(tests)
+endif()
+
 # External resources fetching and generation
 if(NOT EXISTS ${CMAKE_SOURCE_DIR}/3rdparty/)
   file(MAKE_DIRECTORY ${CMAKE_SOURCE_DIR}/3rdparty/)
