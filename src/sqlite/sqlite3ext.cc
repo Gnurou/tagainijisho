@@ -62,6 +62,10 @@ typedef struct {
 static void uniquecount_aggr_step(sqlite3_context *context, int nParams, sqlite3_value **values) {
     uniquecount_aggr *aggr_struct = static_cast<uniquecount_aggr *>(
         sqlite3_aggregate_context(context, sizeof(uniquecount_aggr)));
+    if (!aggr_struct) {
+        sqlite3_result_error_nomem(context);
+        return;
+    }
     if (!aggr_struct->_set)
         aggr_struct->_set = new QSet<int>();
     for (int i = 0; i < nParams; i++) {
@@ -72,10 +76,14 @@ static void uniquecount_aggr_step(sqlite3_context *context, int nParams, sqlite3
 }
 
 static void uniquecount_aggr_finalize(sqlite3_context *context) {
-    uniquecount_aggr *aggr_struct = static_cast<uniquecount_aggr *>(
-        sqlite3_aggregate_context(context, sizeof(uniquecount_aggr)));
-    int res = aggr_struct->_set->size();
-    delete aggr_struct->_set;
+    uniquecount_aggr *aggr_struct =
+        static_cast<uniquecount_aggr *>(sqlite3_aggregate_context(context, 0));
+    int res = 0;
+    if (aggr_struct && aggr_struct->_set) {
+        res = aggr_struct->_set->size();
+        delete aggr_struct->_set;
+        aggr_struct->_set = nullptr;
+    }
     sqlite3_result_int(context, res);
 }
 
