@@ -236,7 +236,7 @@ void Entry::addTags(const QStringList &tags) {
                       .arg(type())
                       .arg(id())
                       .arg(QDateTime::currentDateTime().toSecsSinceEpoch()));
-    foreach (const QString &tag, tags) {
+    for (const QString &tag : tags) {
         Tag t = Tag::getOrCreateTag(tag);
         if (!t.isValid()) {
             qCritical() << "Could not get valid tag for" << t.name();
@@ -302,7 +302,7 @@ QString Entry::shortVersion(VersionLength length) const {
             text += " " + means[0];
         else {
             int cpt = 1;
-            foreach (const QString &str, means)
+            for (const QString &str : means)
                 text += QString(" (%1) %2").arg(cpt++).arg(str);
         }
     }

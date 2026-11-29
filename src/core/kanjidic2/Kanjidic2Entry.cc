@@ -79,12 +79,12 @@ const QList<const KanjiComponent *> &Kanjidic2Entry::rootComponents() const {
     /*
     // Build a strokes coverage map associating each stroke to a "root"
     component QMap<const KanjiStroke *, const KanjiComponent *> strokesCoverage;
-    foreach (const KanjiStroke &stroke, strokes()) strokesCoverage[&stroke] = 0;
+    for (const KanjiStroke &stroke : strokes()) strokesCoverage[&stroke] = 0;
 
     // Now set each stroke coverage to point to the component that contains it
     and features the most strokes const QList<KanjiComponent>
-    &comps(components()); foreach (const KanjiComponent &component, comps) {
-            foreach (const KanjiStroke *stroke, component.strokes()) {
+    &comps(components()); for (const KanjiComponent &component : comps) {
+            for (const KanjiStroke *stroke : component.strokes()) {
                     if (strokesCoverage[stroke] == 0) strokesCoverage[stroke] =
     &component; else if (strokesCoverage[stroke]->strokes().size() <
     component.strokes().size()) strokesCoverage[stroke] = &component;
@@ -93,7 +93,7 @@ const QList<const KanjiComponent *> &Kanjidic2Entry::rootComponents() const {
 
     // Finally return all the components in our coverage map
     QList<const KanjiComponent *> ret;
-    foreach (const KanjiStroke &stroke, strokes()) {
+    for (const KanjiStroke &stroke : strokes()) {
             const KanjiComponent *comp(strokesCoverage[&stroke]);
             if (comp != 0 && !ret.contains(comp)) ret << comp;
     }
@@ -108,21 +108,21 @@ QStringList Kanjidic2Entry::writings() const {
 
 QStringList Kanjidic2Entry::readings() const {
     QStringList res;
-    foreach (const KanjiReading &reading, kanjiReadings())
+    for (const KanjiReading &reading : kanjiReadings())
         res << reading.reading();
     return res;
 }
 
 QStringList Kanjidic2Entry::meanings() const {
     QStringList res;
-    foreach (const KanjiMeaning &meaning, kanjiMeanings())
+    for (const KanjiMeaning &meaning : kanjiMeanings())
         res << meaning.meaning();
     return res;
 }
 
 QString Kanjidic2Entry::meaningsString() const {
     QStringList strList;
-    foreach (const Kanjidic2Entry::KanjiMeaning &meaning, kanjiMeanings()) {
+    for (const Kanjidic2Entry::KanjiMeaning &meaning : kanjiMeanings()) {
         strList << meaning.meaning();
     }
     QString s(strList.join(", "));
@@ -133,7 +133,7 @@ QString Kanjidic2Entry::meaningsString() const {
 
 QStringList Kanjidic2Entry::onyomiReadings() const {
     QStringList ret;
-    foreach (const QString &reading, readings()) {
+    for (const QString &reading : readings()) {
         if (TextTools::isKatakana(reading))
             ret << reading;
     }
@@ -142,7 +142,7 @@ QStringList Kanjidic2Entry::onyomiReadings() const {
 
 QStringList Kanjidic2Entry::kunyomiReadings() const {
     QStringList ret;
-    foreach (const QString &reading, readings()) {
+    for (const QString &reading : readings()) {
         if (TextTools::isHiragana(reading))
             ret << reading;
     }

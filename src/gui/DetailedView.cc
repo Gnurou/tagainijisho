@@ -66,12 +66,12 @@ QSet<DetailedView *> DetailedView::_instances;
 
 void DetailedView::registerEventFilter(QObject *obj) {
     _eventFilters << obj;
-    foreach (DetailedView *view, _instances)
+    for (DetailedView *view : _instances)
         view->viewport()->installEventFilter(obj);
 }
 
 void DetailedView::removeEventFilter(QObject *obj) {
-    foreach (DetailedView *view, _instances)
+    for (DetailedView *view : _instances)
         view->viewport()->removeEventFilter(obj);
     _eventFilters.remove(obj);
 }
@@ -93,7 +93,7 @@ DetailedView::DetailedView(QWidget *parent)
             &DetailedView::redisplay);
 
     // Add the registered event filters
-    foreach (QObject *obj, _eventFilters)
+    for (QObject *obj : _eventFilters)
         viewport()->installEventFilter(obj);
 
     // Add ourselves to the list of instances
@@ -184,7 +184,7 @@ void DetailedView::_display(const EntryPointer &entry, bool update) {
                 Q_RETURN_ARG(QList<DetailedViewJob *>, jobs), Q_ARG(ConstEntryPointer, entry),
                 Q_ARG(QTextCursor, matchPos));
             // Add the jobs added by the keyword to the list of jobs to run
-            foreach (DetailedViewJob *job, jobs) {
+            for (DetailedViewJob *job : jobs) {
                 addBackgroundJob(job);
             }
         }
@@ -224,7 +224,7 @@ void DetailedView::redisplay() {
 }
 
 void DetailedView::clear() {
-    foreach (const ConstEntryPointer &entry, _watchedEntries) {
+    for (const ConstEntryPointer &entry : _watchedEntries) {
         disconnect(entry.data(), &Entry::entryChanged, this, &DetailedView::redisplay);
     }
     _watchedEntries.clear();
@@ -241,7 +241,7 @@ void DetailedView::clear() {
         i.next();
         i.setValue(dir.filePath(i.value()));
     }
-    foreach (const QString &imageFile, fileNames) {
+    for (const QString &imageFile : fileNames) {
         QStringList split = imageFile.split("/");
         QString url = "flag:" + split[split.size() - 1].left(2);
         document()->addResource(QTextDocument::ImageResource, QUrl(url), QPixmap(imageFile));
@@ -406,7 +406,7 @@ void DetailedViewJobRunner::abortCurrentJob() {
 
 void DetailedViewJobRunner::abortAllJobs() {
     // Clean the jobs queue
-    foreach (DetailedViewJob *job, _jobs)
+    for (DetailedViewJob *job : _jobs)
         delete job;
     _jobs.clear();
     // And abort the running job

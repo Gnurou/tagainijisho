@@ -88,7 +88,7 @@ bool Kanjidic2Plugin::attachAllDatabases() {
     _attachedDBs[""] = dbFile;
 
     // Then look for language databases
-    foreach (const QString &lang, Lang::preferredDictLanguages()) {
+    for (const QString &lang : Lang::preferredDictLanguages()) {
         dbFile = lookForFile(QString("kanjidic2-%1.db").arg(lang));
         if (dbFile.isEmpty())
             continue;
@@ -107,7 +107,7 @@ bool Kanjidic2Plugin::attachAllDatabases() {
 
 void Kanjidic2Plugin::detachAllDatabases() {
     QString dbAlias;
-    foreach (const QString &lang, _attachedDBs.keys()) {
+    for (const QString &lang : _attachedDBs.keys()) {
         dbAlias = lang.isEmpty() ? "kanjidic2" : "kanjidic2_" + lang;
         if (!Database::detachDictionaryDB(dbAlias))
             qWarning("kanjidic2 plugin warning: Cannot detach database %s",

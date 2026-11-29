@@ -152,7 +152,7 @@ void ReadingTrainer::checkAnswer() {
     QString answer(ui.userInput->text());
     if (TextTools::isRomaji(answer))
         answer = TextTools::romajiToKana(answer);
-    foreach (const QString &reading, entry->readings()) {
+    for (const QString &reading : entry->readings()) {
         if (TextTools::hiragana2Katakana(answer) == TextTools::hiragana2Katakana(reading)) {
             correct = true;
             break;

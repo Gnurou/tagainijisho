@@ -45,7 +45,7 @@ QString TemplateFiller::fill(const QString &tmpl, const EntryFormatter *formatte
                                   Qt::DirectConnection, Q_RETURN_ARG(QString, repl),
                                   Q_ARG(ConstEntryPointer, entry));
         // Process options
-        foreach (const QString &option, options)
+        for (const QString &option : options)
             switch (option[0].toLatin1()) {
             // If the result if empty, remove the block which tag is given
             case 'R': {

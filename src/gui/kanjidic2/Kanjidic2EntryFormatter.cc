@@ -246,7 +246,7 @@ void Kanjidic2EntryFormatter::drawCustom(const ConstKanjidic2EntryPointer &entry
         painter.scale(printSize / 109.0, printSize / 109.0);
         painter.setRenderHint(QPainter::Antialiasing);
 
-        foreach (const KanjiStroke &stroke, entry->strokes()) {
+        for (const KanjiStroke &stroke : entry->strokes()) {
             painter.setPen(pen);
             renderer.strokeFor(stroke)->render(&painter);
         }
@@ -270,7 +270,7 @@ void Kanjidic2EntryFormatter::drawCustom(const ConstKanjidic2EntryPointer &entry
         painter.scale(printSize / 109.0, printSize / 109.0);
         painter.setRenderHint(QPainter::Antialiasing);
 
-        foreach (const KanjiStroke &stroke, entry->strokes()) {
+        for (const KanjiStroke &stroke : entry->strokes()) {
             renderer.renderStrokeNumber(stroke, &painter, printStrokesNumbersSize);
         }
         painter.restore();
@@ -281,7 +281,7 @@ void Kanjidic2EntryFormatter::drawCustom(const ConstKanjidic2EntryPointer &entry
     if (printComponents) {
         // Draw the components
         painter.setFont(textFont);
-        foreach (const KanjiComponent *c, entry->rootComponents()) {
+        for (const KanjiComponent *c : entry->rootComponents()) {
             ConstKanjidic2EntryPointer original(getMeaningEntry(c));
             ConstKanjidic2EntryPointer element(getShapeEntry(c));
 
@@ -394,7 +394,7 @@ void Kanjidic2EntryFormatter::showToolTip(const ConstKanjidic2EntryPointer entry
         alt;
     if (!entry->readings().isEmpty()) {
         QStringList readings;
-        foreach (const QString &reading, entry->readings())
+        for (const QString &reading : entry->readings())
             readings << DetailedViewFonts::HTML(DetailedViewFonts::Kana) + reading + "</span>";
         alt = "(" + readings.join(", ") + ")";
     }
@@ -530,14 +530,14 @@ QString Kanjidic2EntryFormatter::formatMeanings(const ConstEntryPointer &_entry)
     QStringList meanStrings;
     QString curLang;
     QMap<QString, QStringList> means;
-    foreach (const Kanjidic2Entry::KanjiMeaning &mean, entry->kanjiMeanings()) {
+    for (const Kanjidic2Entry::KanjiMeaning &mean : entry->kanjiMeanings()) {
         if (mean.lang() != curLang) {
             means[mean.lang()] = QStringList();
             curLang = mean.lang();
         }
         means[mean.lang()] << mean.meaning();
     }
-    foreach (const QString &lang, Lang::preferredDictLanguages()) {
+    for (const QString &lang : Lang::preferredDictLanguages()) {
         if (!means.contains(lang))
             continue;
         meanStrings << QString("<img src=\"flag:%1\"/> ").arg(lang) + means[lang].join(", ");
@@ -643,7 +643,7 @@ QString Kanjidic2EntryFormatter::formatVariationsOf(const ConstEntryPointer &_en
     ConstKanjidic2EntryPointer entry(_entry.staticCast<const Kanjidic2Entry>());
     if (showVariationOf.value() && !entry->variationOf().isEmpty()) {
         QStringList formats;
-        foreach (quint32 kid, entry->variationOf()) {
+        for (quint32 kid : entry->variationOf()) {
             ConstKanjidic2EntryPointer kEntry(KanjiEntryRef(kid).get());
             formats << entryTitle(kEntry);
         }
@@ -683,7 +683,7 @@ QString Kanjidic2EntryFormatter::formatRadicals(const ConstEntryPointer &_entry)
     if (!entry->radicals().isEmpty() && showRadicals.value()) {
         QStringList formats;
         typedef QPair<uint, quint8> radicalType;
-        foreach (const radicalType &radical, entry->radicals()) {
+        for (const radicalType &radical : entry->radicals()) {
             ConstKanjidic2EntryPointer kEntry(KanjiEntryRef(radical.first).get());
             // TODO
             // view->addWatchEntry(kEntry);
@@ -701,7 +701,7 @@ QString Kanjidic2EntryFormatter::formatComponents(const ConstEntryPointer &_entr
         QStringList formats;
         QList<const KanjiComponent *> singleComponents;
         QSet<uint> listedComps;
-        foreach (const KanjiComponent *component, components) {
+        for (const KanjiComponent *component : components) {
             if (listedComps.contains(component->unicode()))
                 continue;
             listedComps << component->unicode();
@@ -725,7 +725,7 @@ QString Kanjidic2EntryFormatter::formatDictionaries(const ConstEntryPointer &_en
                             .arg(tr("Dictionaries"));
         uint n = 0;
         QStringList lines(dictionaries.split('\n', Qt::SkipEmptyParts));
-        foreach (const QString &line, lines) {
+        for (const QString &line : lines) {
             QStringList parts(line.split('\t'));
             const QString &dictType = parts[0];
             const QString &dictEntry = parts[1];

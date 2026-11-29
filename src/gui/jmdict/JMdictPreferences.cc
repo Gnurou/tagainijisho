@@ -25,7 +25,7 @@ JMdictPreferences::JMdictPreferences(QWidget *parent)
     : PreferencesWindowCategory(tr("Vocabulary entries"), parent) {
     setupUi(this);
 
-    foreach (const QString &idx, JMdictEntryFormatter::getExampleSentencesServices().keys())
+    for (const QString &idx : JMdictEntryFormatter::getExampleSentencesServices().keys())
         exampleSentencesServiceBox->addItem(idx);
 
     connect(printKanjis, &QAbstractButton::toggled, printOnlyStudiedKanjis, &QWidget::setEnabled);
@@ -65,7 +65,7 @@ bool JMdictPreferences::eventFilter(QObject *obj, QEvent *event) {
 }
 
 void JMdictPreferences::onFilterButtonClicked() {
-    foreach (QListWidgetItem *item, displayedDefs->selectedItems()) {
+    for (QListWidgetItem *item : displayedDefs->selectedItems()) {
         QListWidgetItem *newItem = new QListWidgetItem(item->text());
         newItem->setData(Qt::UserRole, item->data(Qt::UserRole));
         filteredDefs->addItem(newItem);
@@ -74,7 +74,7 @@ void JMdictPreferences::onFilterButtonClicked() {
 }
 
 void JMdictPreferences::onUnFilterButtonClicked() {
-    foreach (QListWidgetItem *item, filteredDefs->selectedItems()) {
+    for (QListWidgetItem *item : filteredDefs->selectedItems()) {
         QListWidgetItem *newItem = new QListWidgetItem(item->text());
         newItem->setData(Qt::UserRole, item->data(Qt::UserRole));
         displayedDefs->addItem(newItem);

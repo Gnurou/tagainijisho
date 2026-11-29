@@ -53,7 +53,8 @@ void EntrySearcher::buildStatement(QList<SearchCommand> &commands,
                                    QueryBuilder::Statement &statement) {
     QStringList notesSearch;
     QStringList tagSearch;
-    foreach (const SearchCommand &command, commands) {
+    const QList<SearchCommand> commandsCopy = commands;
+    for (const SearchCommand &command : commandsCopy) {
         bool processed = true;
         if (command.command() == "study") {
             if (command.args().size() > 2)
@@ -99,7 +100,7 @@ void EntrySearcher::buildStatement(QList<SearchCommand> &commands,
             if (command.args().isEmpty())
                 statement.addWhere(QString("notes.dateAdded not null"));
             else
-                foreach (const QString &arg, command.args())
+                for (const QString &arg : command.args())
                     notesSearch << "\"" + arg + "\"";
             statement.setFirstTable("notes");
         } else if (command.command() == "tag") {
@@ -111,7 +112,7 @@ void EntrySearcher::buildStatement(QList<SearchCommand> &commands,
                 statement.addWhere(QString("taggedEntries.date not null"));
                 allTagsHandled = true;
             } else
-                foreach (const QString &arg, command.args())
+                for (const QString &arg : command.args())
                     // We filter the "*" tag as FTS3 does not support it - but
                     // since the condition is added, all non-tagged entries will
                     // be filtered which is the desired result anyway.
@@ -178,10 +179,10 @@ void EntrySearcher::buildStatement(QList<SearchCommand> &commands,
     if (!tagSearch.isEmpty()) {
         // Remove duplicates, case insensitively
         QSet<QString> tmpSet;
-        foreach (const QString &string, tagSearch)
+        for (const QString &string : tagSearch)
             tmpSet << string.toLower();
         tagSearch.clear();
-        foreach (const QString &string, tmpSet)
+        for (const QString &string : tmpSet)
             tagSearch << string;
         statement.addWhere(QString("taggedEntries.id in (select id from taggedEntries where type "
                                    "= %1 and tagId in (select docid from tags where tag match "
@@ -206,7 +207,7 @@ QueryBuilder::Column EntrySearcher::canSort(const QString &sort,
 
 bool EntrySearcher::searchToCommands(const QStringList &searches,
                                      QList<SearchCommand> &commands) const {
-    foreach (const QString &search, searches) {
+    for (const QString &search : searches) {
         if (SearchCommand::commandMatch().match(search).hasMatch()) {
             SearchCommand command = SearchCommand::fromString(search);
             if (validCommands.contains(command.command()))

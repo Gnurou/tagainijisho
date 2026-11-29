@@ -100,7 +100,7 @@ bool EntrySearcherManager::buildQuery(const QString &search, QueryBuilder &query
 
     // Transform words into commands, if applicable
     bool validQuery = false;
-    foreach (EntrySearcher *searcher, _instances) {
+    for (EntrySearcher *searcher : _instances) {
 
         // Try to convert all parameters to commands
         QList<SearchCommand> commands;
@@ -111,7 +111,7 @@ bool EntrySearcherManager::buildQuery(const QString &search, QueryBuilder &query
             // Try to get every command into sql statements
             searcher->buildStatement(commands, statement);
             if (commands.isEmpty()) {
-                foreach (const QString &order, orders) {
+                for (const QString &order : orders) {
                     statement.addColumn(searcher->canSort(order, statement));
                 }
 
@@ -135,7 +135,7 @@ bool EntrySearcherManager::buildQuery(const QString &search, QueryBuilder &query
 }
 
 EntrySearcher *EntrySearcherManager::getEntrySearcher(EntryType entryType) {
-    foreach (EntrySearcher *searcher, _instances)
+    for (EntrySearcher *searcher : _instances)
         if (searcher->entryType() == entryType)
             return searcher;
     return 0;

@@ -69,8 +69,7 @@ QSize FlowLayout::sizeHint() const { return minimumSize(); }
 
 QSize FlowLayout::minimumSize() const {
     QSize size;
-    QLayoutItem *item;
-    foreach (item, itemList)
+    for (QLayoutItem *item : itemList)
         size = size.expandedTo(item->minimumSize());
 
     QMargins margins = contentsMargins();
@@ -83,8 +82,7 @@ int FlowLayout::doLayout(const QRect &rect, bool testOnly) const {
     int y = rect.y();
     int lineHeight = 0;
 
-    QLayoutItem *item;
-    foreach (item, itemList) {
+    for (QLayoutItem *item : itemList) {
         int nextX = x + item->sizeHint().width() + spacing();
         if (nextX - spacing() > rect.right() && lineHeight > 0) {
             x = rect.x();

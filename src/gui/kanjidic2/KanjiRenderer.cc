@@ -184,14 +184,14 @@ void KanjiRenderer::setKanji(ConstKanjidic2EntryPointer kanji) {
     // stored in _strokesMap. This is critical in Qt6 where QList stores
     // elements contiguously (like QVector in Qt5).
     _strokes.reserve(strokes.size());
-    foreach (const KanjiStroke &stroke, strokes) {
+    for (const KanjiStroke &stroke : strokes) {
         _strokes << Stroke(&stroke);
         _strokesMap.insert(&stroke, &_strokes.last());
     }
     // Center the character horizontally if we are treating a kana
     if (TextTools::isKana(kanji->kanji())) {
         QRectF bbox;
-        foreach (const Stroke &stroke, _strokes) {
+        for (const Stroke &stroke : _strokes) {
             bbox = bbox.united(stroke.painterPath().boundingRect());
         }
         QPointF translatePoint(QPointF(KANJI_AREA_WIDTH, KANJI_AREA_HEIGHT) / 2.0 - bbox.center());
@@ -204,13 +204,13 @@ void KanjiRenderer::setKanji(ConstKanjidic2EntryPointer kanji) {
 }
 
 void KanjiRenderer::renderStrokes(QPainter *painter) {
-    foreach (const KanjiStroke &stroke, _kanji->strokes())
+    for (const KanjiStroke &stroke : _kanji->strokes())
         renderStroke(stroke, painter);
 }
 
 void KanjiRenderer::renderComponentStrokes(const KanjiComponent &component, QPainter *painter) {
     // Recursively render all the childs of the component
-    foreach (const KanjiStroke *stroke, component.strokes())
+    for (const KanjiStroke *stroke : component.strokes())
         renderStroke(*stroke, painter);
 }
 

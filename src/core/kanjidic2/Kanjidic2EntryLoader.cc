@@ -25,7 +25,7 @@ Kanjidic2EntryLoader::Kanjidic2EntryLoader()
       readingsQuery(&connection), nanoriQuery(&connection), componentsQuery(&connection),
       radicalsQuery(&connection), skipQuery(&connection), fourCornerQuery(&connection) {
     const QMap<QString, QString> &allDBs = Kanjidic2Plugin::instance()->attachedDBs();
-    foreach (const QString &lang, allDBs.keys()) {
+    for (const QString &lang : allDBs.keys()) {
         QString dbAlias(lang.isEmpty() ? "kanjidic2" : "kanjidic2_" + lang);
         if (!connection.attach(allDBs[lang], dbAlias)) {
             qFatal("Kanjidic2EntrySearcher cannot attach Kanjidic2 databases!");
@@ -54,7 +54,7 @@ Kanjidic2EntryLoader::Kanjidic2EntryLoader()
     fourCornerQuery.prepare("select topLeft, topRight, botLeft, botRight, extra "
                             "from fourCorner where entry = ? limit 1");
 
-    foreach (const QString &lang, allDBs.keys()) {
+    for (const QString &lang : allDBs.keys()) {
         if (lang.isEmpty())
             continue;
         SQLite::Query &query = meaningsQueries[lang];
@@ -69,7 +69,7 @@ QList<Kanjidic2Entry::KanjiMeaning> Kanjidic2EntryLoader::getMeanings(int id) {
     QList<Kanjidic2Entry::KanjiMeaning> ret;
     const QMap<QString, QString> &allDBs = Kanjidic2Plugin::instance()->attachedDBs();
     bool nonEnglishLoaded = false;
-    foreach (const QString &lang, Lang::preferredDictLanguages()) {
+    for (const QString &lang : Lang::preferredDictLanguages()) {
         // Do not load english if a preferred language is already loaded and the
         // corresponding option is set
         if (!Lang::alwaysShowEnglish() && nonEnglishLoaded && lang == "en" && ret.size() > 0)
@@ -170,7 +170,7 @@ Entry *Kanjidic2EntryLoader::loadEntry(EntryId id) {
     // the meanings are inherited
     if (entry->_meanings.isEmpty()) {
         // Look for every variation until we find one that has meanings
-        foreach (int vid, entry->_variationOf) {
+        for (int vid : entry->_variationOf) {
             QList<Kanjidic2Entry::KanjiMeaning> meanings(getMeanings(vid));
             if (!meanings.isEmpty()) {
                 entry->_meanings = meanings;
@@ -191,7 +191,7 @@ Entry *Kanjidic2EntryLoader::loadEntry(EntryId id) {
     // stored in components. This is critical in Qt6 where QList stores
     // elements contiguously (like QVector in Qt5).
     entry->_strokes.reserve(paths.size());
-    foreach (const QString &path, paths)
+    for (const QString &path : paths)
         entry->addStroke(QChar(), path);
 
     // Load components

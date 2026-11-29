@@ -117,7 +117,7 @@ QList<EntryPointer> EntriesViewHelper::selectedEntries() const {
     QList<EntryPointer> selectedEntries;
     int i = 0;
     int completed = true;
-    foreach (const QModelIndex &index, selection) {
+    for (const QModelIndex &index : selection) {
         if (progressDialog.wasCanceled()) {
             completed = false;
             break;
@@ -137,7 +137,7 @@ void EntriesViewHelper::applyOnSelection(const BatchHandler &handler) {
     QModelIndexList selection(client()->selectionModel()->selectedIndexes());
 
     BatchHandler::applyOnEntries(handler, selectedEntries());
-    foreach (const QModelIndex &index, selection)
+    for (const QModelIndex &index : selection)
         client()->update(index);
 }
 
@@ -206,14 +206,14 @@ void EntriesViewHelper::resetTraining() { applyOnSelection(ResetTrainingHandler(
 void EntriesViewHelper::setTags() {
     TagsDialogs::setTagsDialog(selectedEntries(), client());
     QModelIndexList selection = client()->selectionModel()->selectedIndexes();
-    foreach (const QModelIndex &index, selection)
+    for (const QModelIndex &index : selection)
         client()->update(index);
 }
 
 void EntriesViewHelper::addTags() {
     TagsDialogs::addTagsDialog(selectedEntries(), client());
     QModelIndexList selection = client()->selectionModel()->selectedIndexes();
-    foreach (const QModelIndex &index, selection)
+    for (const QModelIndex &index : selection)
         client()->update(index);
 }
 
@@ -238,7 +238,7 @@ void EntriesViewHelper::addNote() {
     EditEntryNotesDialog dialog(*entry, client());
     if (dialog.exec() != QDialog::Accepted)
         return;
-    foreach (const QModelIndex &index, selection)
+    for (const QModelIndex &index : selection)
         client()->update(index);
 }
 
@@ -303,7 +303,7 @@ QModelIndexList EntriesViewHelper::getAllIndexes(const QModelIndexList &indexes,
                                                  QSet<QModelIndex> &alreadyIn) {
     QModelIndexList ret;
 
-    foreach (const QModelIndex &idx, indexes) {
+    for (const QModelIndex &idx : indexes) {
         // Should never happen
         if (!idx.isValid())
             continue;
@@ -389,7 +389,7 @@ void EntriesViewHelper::tabExport() {
 
     // Dummy entry to notify Anki that tab is our delimiter
     // outFile.write("\t\t\n");
-    foreach (const QModelIndex &idx, entries) {
+    for (const QModelIndex &idx : entries) {
         ConstEntryPointer entry(idx.data(Entry::EntryRole).value<EntryPointer>());
         // We cannot "export" lists due to the file purpose
         if (!entry)
@@ -408,7 +408,7 @@ void EntriesViewHelper::tabExport() {
             meaning += " " + meanings[0];
         else {
             int cpt = 1;
-            foreach (const QString &str, meanings)
+            for (const QString &str : meanings)
                 meaning += QString(" (%1) %2").arg(cpt++).arg(str);
         }
         if (outFile.write(QString("%1\t%2\t%3\n")
@@ -445,7 +445,7 @@ void EntriesViewHelper::jsExport() {
     QModelIndexList entries(getEntriesToProcess());
     QList<ConstEntryPointer> realEntries;
 
-    foreach (const QModelIndex &idx, entries) {
+    for (const QModelIndex &idx : entries) {
         ConstEntryPointer entry(idx.data(Entry::EntryRole).value<EntryPointer>());
         // We cannot "export" lists due to the file purpose
         if (!entry)
@@ -467,7 +467,7 @@ void EntriesViewHelper::jsExport() {
                          "entries[i] = Array();\n")
                      .arg(realEntries.size())
                      .toUtf8());
-    foreach (const ConstEntryPointer &entry, realEntries) {
+    for (const ConstEntryPointer &entry : realEntries) {
         QStringList readings = entry->readings();
         QStringList meanings = entry->meanings();
         QString mainRepr(escapeQuotes(entry->mainRepr()));
@@ -480,7 +480,7 @@ void EntriesViewHelper::jsExport() {
             meaning = escapeQuotes(meanings[0]);
         else {
             int cpt = 1;
-            foreach (const QString &str, meanings)
+            for (const QString &str : meanings)
                 meaning += QString(" (%1) %2").arg(cpt++).arg(escapeQuotes(str));
         }
         data += QString("entries[%1][0]=\"%2\";\nentries[%1][1]=\"%3\";\nentries[%"
@@ -510,7 +510,7 @@ bool EntriesViewHelper::eventFilter(QObject *obj, QEvent *ev) {
             if (numSelectedEntries < 250) {
                 QList<EntryPointer> _selectedEntries(selectedEntries());
                 // This is stupid, but const-safety forces us here
-                foreach (const EntryPointer &entry, _selectedEntries)
+                for (const EntryPointer &entry : _selectedEntries)
                     cSelectedEntries << entry;
                 updateStatus(cSelectedEntries);
             } else {

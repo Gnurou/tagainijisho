@@ -168,7 +168,7 @@ void MultiStackedWidget::showWidget(QWidget *widget) {
     if (!_buttonMap.contains(widget))
         return;
     if (!widget->isVisible()) {
-        foreach (QWidget *otherWidget, _buttonMap.keys())
+        for (QWidget *otherWidget : _buttonMap.keys())
             if (otherWidget->isVisible())
                 _buttonMap[otherWidget].actions.first->toggle();
         _buttonMap[widget].actions.first->setChecked(true);
@@ -190,7 +190,7 @@ void MultiStackedWidget::hideWidget(QWidget *widget) {
 
 QWidget *MultiStackedWidget::getWidgetByLabel(const QString &label) {
     QWidget *widget = 0;
-    foreach (QWidget *key, _buttonMap.keys()) {
+    for (QWidget *key : _buttonMap.keys()) {
         if (_buttonMap[key].label == label) {
             widget = key;
             break;
@@ -202,7 +202,7 @@ QWidget *MultiStackedWidget::getWidgetByLabel(const QString &label) {
 void MultiStackedWidget::onButtonToggled() {
     QObject *signalSender = sender();
     QWidget *widget = 0;
-    foreach (QWidget *key, _buttonMap.keys()) {
+    for (QWidget *key : _buttonMap.keys()) {
         if (_buttonMap[key].actions.first == signalSender) {
             widget = key;
             break;
@@ -251,7 +251,7 @@ void MultiStackedWidget::onShortcutTriggered() {
 }
 
 void MultiStackedWidget::hideAllExtenders() {
-    foreach (QWidget *key, _buttonMap.keys()) {
+    for (QWidget *key : _buttonMap.keys()) {
         if (_buttonMap[key].actions.first->isChecked())
             _buttonMap[key].actions.first->trigger();
     }

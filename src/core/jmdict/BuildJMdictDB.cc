@@ -123,7 +123,7 @@ bool JMdictDBParser::onItemParsed(const JMdictItem &entry) {
     // Insert writings
     int kanjiCount = 0;
     quint8 idx = 0;
-    foreach (const JMdictKanjiWritingItem &kWriting, entry.kanji) {
+    for (const JMdictKanjiWritingItem &kWriting : entry.kanji) {
         BIND(insertKanjiTextQuery, kWriting.writing);
         EXEC(insertKanjiTextQuery);
         qint64 rowId = insertKanjiTextQuery.lastInsertId();
@@ -157,7 +157,7 @@ bool JMdictDBParser::onItemParsed(const JMdictItem &entry) {
 
     // Insert readings
     idx = 0;
-    foreach (const JMdictKanaReadingItem &kReading, entry.kana) {
+    for (const JMdictKanaReadingItem &kReading : entry.kana) {
         BIND(insertKanaTextQuery, kReading.reading);
         EXEC(insertKanaTextQuery);
         qint64 rowId = insertKanaTextQuery.lastInsertId();
@@ -167,7 +167,7 @@ bool JMdictDBParser::onItemParsed(const JMdictItem &entry) {
         BIND(insertKanaQuery, (quint8)kReading.noKanji);
         AUTO_BIND(insertKanaQuery, kReading.frequency, 0);
         QStringList restrictedToList;
-        foreach (quint8 res, kReading.restrictedTo)
+        for (quint8 res : kReading.restrictedTo)
             restrictedToList << QString::number(res);
         AUTO_BIND(insertKanaQuery, restrictedToList.join(","), "");
         EXEC(insertKanaQuery);
@@ -177,9 +177,9 @@ bool JMdictDBParser::onItemParsed(const JMdictItem &entry) {
     // Insert senses and glosses
     idx = 0;
     QMap<QString, QStringList> allGlosses;
-    foreach (const QString &lang, languages)
+    for (const QString &lang : languages)
         allGlosses[lang] = QStringList();
-    foreach (const JMdictSenseItem &sense, entry.senses) {
+    for (const JMdictSenseItem &sense : entry.senses) {
         BIND(insertSenseQuery, entry.id);
         BIND(insertSenseQuery, idx);
         BIND(insertSenseQuery, sense.pos.join(','));
@@ -187,17 +187,17 @@ bool JMdictDBParser::onItemParsed(const JMdictItem &entry) {
         BIND(insertSenseQuery, sense.dialect.join(','));
         BIND(insertSenseQuery, sense.field.join(','));
         QStringList restrictedToList;
-        foreach (quint8 res, sense.restrictedToKanji)
+        for (quint8 res : sense.restrictedToKanji)
             restrictedToList << QString::number(res);
         AUTO_BIND(insertSenseQuery, restrictedToList.join(","), "");
         restrictedToList.clear();
-        foreach (quint8 res, sense.restrictedToKana)
+        for (quint8 res : sense.restrictedToKana)
             restrictedToList << QString::number(res);
         AUTO_BIND(insertSenseQuery, restrictedToList.join(","), "");
         EXEC(insertSenseQuery);
 
         // Insert the gloss for all languages (search table)
-        foreach (const QString &lang, languages) {
+        for (const QString &lang : languages) {
             // Do we have a replacement for the glosses?
             const QStringList &glosses =
                 jmf[lang][entry.id][idx].isEmpty() ? sense.gloss[lang] : jmf[lang][entry.id][idx];
@@ -215,7 +215,7 @@ bool JMdictDBParser::onItemParsed(const JMdictItem &entry) {
         ++idx;
     }
     // For every language, insert all glosses of an entry (load table)
-    foreach (const QString &lang, languages) {
+    for (const QString &lang : languages) {
         QString all(allGlosses[lang].join("\n\n"));
         if (all.split("\n", Qt::SkipEmptyParts).empty())
             continue;
@@ -371,7 +371,7 @@ static QVector<quint64> entityInsert(const QString &entities,
                                      const QHash<QString, quint16> &entityBitFields) {
     QVector<quint64> columns((entityBitFields.size() / 64) + 1, 0);
 
-    foreach (const QString &entity, entities.split(',', Qt::SkipEmptyParts)) {
+    for (const QString &entity : entities.split(',', Qt::SkipEmptyParts)) {
         const int idx = entityBitFields[entity] / 64;
         const quint16 bit = entityBitFields[entity] % 64;
         const quint64 mask = ((quint64)1) << bit;
@@ -426,13 +426,13 @@ bool JMdictDBParser::finalizeSensesTable() {
         BIND(query2, query.valueInt64(0));
         BIND(query2, query.valueInt64(1));
         BIND(query2, query.valueInt(2));
-        foreach (quint64 mask, entityInsert(query.valueString(3), posBitFields))
+        for (quint64 mask : entityInsert(query.valueString(3), posBitFields))
             BIND(query2, mask);
-        foreach (quint64 mask, entityInsert(query.valueString(4), miscBitFields))
+        for (quint64 mask : entityInsert(query.valueString(4), miscBitFields))
             BIND(query2, mask);
-        foreach (quint64 mask, entityInsert(query.valueString(5), dialBitFields))
+        for (quint64 mask : entityInsert(query.valueString(5), dialBitFields))
             BIND(query2, mask);
-        foreach (quint64 mask, entityInsert(query.valueString(6), fieldBitFields))
+        for (quint64 mask : entityInsert(query.valueString(6), fieldBitFields))
             BIND(query2, mask);
         BIND(query2, query.valueString(7));
         BIND(query2, query.valueString(8));
@@ -448,7 +448,7 @@ bool JMdictDBParser::finalizeSensesTable() {
 bool JMdictDBParser::finalizeMainDatabase() { return closeDatabase("main"); }
 
 bool JMdictDBParser::prepareLanguagesQueries() {
-    foreach (const QString &lang, languages) {
+    for (const QString &lang : languages) {
 #define PREPQUERY(query, text)                                                                     \
     query.useWith(&connections[lang]);                                                             \
     ASSERT(query.prepare(text))
@@ -461,7 +461,7 @@ bool JMdictDBParser::prepareLanguagesQueries() {
 }
 
 bool JMdictDBParser::clearLanguagesQueries() {
-    foreach (const QString &lang, languages) {
+    for (const QString &lang : languages) {
         insertGlossTextQueries[lang].clear();
         insertGlossQueries[lang].clear();
         insertGlossesQueries[lang].clear();
@@ -470,7 +470,7 @@ bool JMdictDBParser::clearLanguagesQueries() {
 }
 
 bool JMdictDBParser::createLanguagesDatabases() {
-    foreach (const QString &lang, languages) {
+    for (const QString &lang : languages) {
         bool created = openDatabase(QString("jmdict-%1.db").arg(lang), lang);
         if (!created) {
             return false;
@@ -480,7 +480,7 @@ bool JMdictDBParser::createLanguagesDatabases() {
 }
 
 bool JMdictDBParser::createLanguagesTables() {
-    foreach (const QString &lang, languages) {
+    for (const QString &lang : languages) {
         SQLite::Query query(&connections[lang]);
         EXEC_STMT(query, "create table info(version INT, JMdictVersion TEXT)");
         EXEC_STMT(query, "create table gloss(id INTEGER SECONDARY KEY, docid "
@@ -492,7 +492,7 @@ bool JMdictDBParser::createLanguagesTables() {
 }
 
 bool JMdictDBParser::createLanguagesIndexes() {
-    foreach (const QString &lang, languages) {
+    for (const QString &lang : languages) {
         SQLite::Query query(&connections[lang]);
         EXEC_STMT(query, "DELETE FROM glossText_content");
     }
@@ -500,7 +500,7 @@ bool JMdictDBParser::createLanguagesIndexes() {
 }
 
 bool JMdictDBParser::finalizeLanguagesDatabases() {
-    foreach (const QString &lang, languages) {
+    for (const QString &lang : languages) {
         bool closed = closeDatabase(lang);
         if (!closed) {
             return false;
@@ -520,7 +520,7 @@ bool JMdictDBParser::fillMainInfoTable() {
 
 bool JMdictDBParser::fillLanguagesInfoTable() {
     SQLite::Query query;
-    foreach (const QString &lang, languages) {
+    for (const QString &lang : languages) {
         query.useWith(&connections[lang]);
         query.prepare("insert into info values(?, ?)");
         query.bindValue(JMDICTDB_REVISION);
@@ -533,28 +533,28 @@ bool JMdictDBParser::fillLanguagesInfoTable() {
 bool JMdictDBParser::populateEntitiesTable() {
     SQLite::Query entitiesQuery(&connections["main"]);
     entitiesQuery.prepare("insert into posEntities values(?, ?, ?)");
-    foreach (const QString &name, posBitFields.keys()) {
+    for (const QString &name : posBitFields.keys()) {
         entitiesQuery.bindValue(posBitFields[name]);
         entitiesQuery.bindValue(name);
         entitiesQuery.bindValue(entities[name]);
         ASSERT(entitiesQuery.exec());
     }
     entitiesQuery.prepare("insert into miscEntities values(?, ?, ?)");
-    foreach (const QString &name, miscBitFields.keys()) {
+    for (const QString &name : miscBitFields.keys()) {
         entitiesQuery.bindValue(miscBitFields[name]);
         entitiesQuery.bindValue(name);
         entitiesQuery.bindValue(entities[name]);
         ASSERT(entitiesQuery.exec());
     }
     entitiesQuery.prepare("insert into fieldEntities values(?, ?, ?)");
-    foreach (const QString &name, fieldBitFields.keys()) {
+    for (const QString &name : fieldBitFields.keys()) {
         entitiesQuery.bindValue(fieldBitFields[name]);
         entitiesQuery.bindValue(name);
         entitiesQuery.bindValue(entities[name]);
         ASSERT(entitiesQuery.exec());
     }
     entitiesQuery.prepare("insert into dialectEntities values(?, ?, ?)");
-    foreach (const QString &name, dialBitFields.keys()) {
+    for (const QString &name : dialBitFields.keys()) {
         entitiesQuery.bindValue(dialBitFields[name]);
         entitiesQuery.bindValue(name);
         entitiesQuery.bindValue(entities[name]);
@@ -588,7 +588,7 @@ bool JMdictDBParser::parseJMF(const QString &fName, const QString &lang) {
 bool JMdictDBParser::parseJMFs(const QStringList &supportedLanguages) {
     QDir dir(QDir(srcDir).absoluteFilePath("src/core/jmdict"));
 
-    foreach (QString fName, dir.entryList(QStringList() << "*.jmf")) {
+    for (QString fName : dir.entryList(QStringList() << "*.jmf")) {
         QString lang(fName.split('.')[0]);
         if (supportedLanguages.contains(lang))
             parseJMF(dir.absoluteFilePath(fName), lang);
@@ -659,7 +659,7 @@ int main(int argc, char *argv[]) {
             return 1;
         }
         QStringList langs(param.mid(2).split(',', Qt::SkipEmptyParts));
-        foreach (const QString &lang, langs) {
+        for (const QString &lang : langs) {
             languages << lang;
         };
         ++argCpt;

@@ -232,7 +232,7 @@ void JMdictEntryFormatter::drawCustom(const ConstEntryPointer &_entry, QPainter 
     // Print meaning of kanjis used in writing
     if (printKanjis) {
         QList<QChar> usedKanjis;
-        foreach (const QChar &c, writing) {
+        for (const QChar &c : writing) {
             if (TextTools::isKanjiChar(c) && !usedKanjis.contains(c)) {
                 usedKanjis << c;
                 ConstKanjidic2EntryPointer kanji(
@@ -255,7 +255,7 @@ void JMdictEntryFormatter::drawCustom(const ConstEntryPointer &_entry, QPainter 
         }
     }
     // Now print definitions.
-    foreach (const Sense *sense, entry->getSenses()) {
+    for (const Sense *sense : entry->getSenses()) {
         QStringList posList;
         for (const auto &pos : sense->partOfSpeech())
             posList << pos;
@@ -337,7 +337,7 @@ QString JMdictEntryFormatter::formatAltReadings(const ConstEntryPointer &_entry)
     if (kanjis.isEmpty())
         altReadings = kanas;
     else
-        foreach (qint32 idx, kanjis[0].getKanaReadings())
+        for (qint32 idx : kanjis[0].getKanaReadings())
             altReadings << kanas[idx];
     if (altReadings.size() > 1) {
         QString ret(QString("<b>%1</b> ").arg(tr("Alternate readings: ")));
@@ -370,7 +370,7 @@ QString JMdictEntryFormatter::formatAltWritings(const ConstEntryPointer &_entry)
             if (!kanaReadings.isEmpty()) {
                 ret += " (";
                 int notFirst = false;
-                foreach (qint32 kanaIdx, kanaReadings) {
+                for (qint32 kanaIdx : kanaReadings) {
                     if (notFirst)
                         ret += ", ";
                     ret += kanas[kanaIdx].getReading();
@@ -441,7 +441,7 @@ QString JMdictEntryFormatter::formatSenses(const ConstEntryPointer &_entry) cons
         ret += "</div>";
     }
 
-    foreach (const Sense *sense, senses) {
+    for (const Sense *sense : senses) {
         ret += "<div class=\"sense\">\n";
         // Shall we output the part of speech?
         if (oldPos != sense->partOfSpeech() || oldMisc != sense->misc() ||
@@ -457,7 +457,7 @@ QString JMdictEntryFormatter::formatSenses(const ConstEntryPointer &_entry) cons
         ret += "<div class=\"glosses\">\n";
         QList<Gloss> glosses = sense->getGlosses();
         QStringList gls;
-        foreach (const Gloss &gloss, glosses) {
+        for (const Gloss &gloss : glosses) {
             QString str(gloss.gloss());
             str.replace("\n", ", ");
             if (str.isEmpty())
@@ -473,13 +473,13 @@ QString JMdictEntryFormatter::formatSenses(const ConstEntryPointer &_entry) cons
         QStringList senseHeaders;
         // Check if the writing is restricted
         if (!sense->stagK().isEmpty()) {
-            foreach (int idx, sense->stagK()) {
+            for (int idx : sense->stagK()) {
                 const KanjiReading &kReading = kanjis[idx];
                 QString str(kReading.getReading());
                 const QList<qint32> &kList = kReading.getKanaReadings();
                 if (!kList.isEmpty()) {
                     QStringList kanasList;
-                    foreach (qint32 idx2, kList)
+                    for (qint32 idx2 : kList)
                         kanasList << kanas[idx2].getReading();
                     str += " (" + kanasList.join(",") + ")";
                 }
@@ -487,7 +487,7 @@ QString JMdictEntryFormatter::formatSenses(const ConstEntryPointer &_entry) cons
             }
         }
         if (!sense->stagR().isEmpty()) {
-            foreach (int idx, sense->stagR()) {
+            for (int idx : sense->stagR()) {
                 const KanaReading &kReading = kanas[idx];
                 senseHeaders << kReading.getReading();
             }
@@ -578,7 +578,7 @@ QList<DetailedViewJob *> JMdictEntryFormatter::jobVerbBuddy(const ConstEntryPoin
     bold.setFontWeight(QFont::Bold);
     bool searchVi = true, searchVt = true;
 
-    foreach (const Sense *sense, senses) {
+    for (const Sense *sense : senses) {
         if (sense->partOfSpeech().contains("vi") && searchVt) {
             ret << new FindVerbBuddyJob(entry, "vt", cursor);
             searchVt = false;

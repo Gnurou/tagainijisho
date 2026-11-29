@@ -133,7 +133,7 @@ void JMdictFilterWidget::updateMiscFilteredProperties() {
     QFont normalFont;
     QFont italicFont;
     italicFont.setItalic(true);
-    foreach (QAction *action, _miscButton->menu()->actions()) {
+    for (QAction *action : _miscButton->menu()->actions()) {
         if (filtered.contains(action->property("TJpropertyIndex").toString()))
             action->setFont(italicFont);
         else

@@ -90,7 +90,7 @@ void EntryMenu::updateStatus(const QList<ConstEntryPointer> &entries) {
     bool hasSelection = entries.size() != 0;
     bool oneEntry = entries.size() == 1;
 
-    foreach (ConstEntryPointer entry, entries) {
+    for (ConstEntryPointer entry : entries) {
         if (!entry->trained())
             allMarked = false;
         else

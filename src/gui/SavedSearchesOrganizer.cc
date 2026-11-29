@@ -70,7 +70,7 @@ void SavedSearchesTreeWidget::dropEvent(QDropEvent *event) { QAbstractItemView::
 QMimeData *SavedSearchesTreeWidget::mimeData(const QList<QTreeWidgetItem *> items) const {
     QByteArray ba;
     QDataStream ds(&ba, QIODevice::WriteOnly);
-    foreach (QTreeWidgetItem *item, items) {
+    for (QTreeWidgetItem *item : items) {
         SavedSearchTreeItem *clone =
             new SavedSearchTreeItem(*static_cast<SavedSearchTreeItem *>(item));
         populateFolder(clone);
@@ -119,7 +119,7 @@ bool SavedSearchesTreeWidget::dropMimeData(QTreeWidgetItem *parent, int index,
                       .arg(!prevParentId ? "is null" : QString("= %1").arg(prevParentId))
                       .arg(prevPosition));
             QList<SavedSearchTreeItem *> siblings(childsOf(prevParent));
-            foreach (SavedSearchTreeItem *sibling, siblings) {
+            for (SavedSearchTreeItem *sibling : siblings) {
                 int sibPos = sibling->position();
                 if (sibPos > prevPosition)
                     sibling->setPosition(sibPos - 1);
@@ -131,7 +131,7 @@ bool SavedSearchesTreeWidget::dropMimeData(QTreeWidgetItem *parent, int index,
                       .arg(!newParentId ? "is null" : QString("= %1").arg(newParentId))
                       .arg(newPosition));
             siblings = childsOf(newParent);
-            foreach (SavedSearchTreeItem *sibling, siblings) {
+            for (SavedSearchTreeItem *sibling : siblings) {
                 // Do not update the item
                 if (sibling == movedItem)
                     continue;
@@ -191,7 +191,7 @@ void SavedSearchesTreeWidget::deleteSavedSearch(SavedSearchTreeItem *item) {
     }
     // Don't forget to update our model
     QList<SavedSearchTreeItem *> siblings(childsOf(parent));
-    foreach (SavedSearchTreeItem *sibling, siblings)
+    for (SavedSearchTreeItem *sibling : siblings)
         if (sibling->position() > item->position())
             sibling->setPosition(sibling->position() - 1);
     delete item;
@@ -204,7 +204,7 @@ void SavedSearchesTreeWidget::deleteSelection() {
         return;
 
     QList<QTreeWidgetItem *> selected = selectedItems();
-    foreach (QTreeWidgetItem *rItem, selected) {
+    for (QTreeWidgetItem *rItem : selected) {
         SavedSearchTreeItem *item(static_cast<SavedSearchTreeItem *>(rItem));
         deleteSavedSearch(item);
     }

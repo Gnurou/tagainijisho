@@ -145,7 +145,7 @@ QString QueryBuilder::Where::toString() const {
         return _constraint;
     else {
         QStringList s;
-        foreach (const Where &where, _wheres)
+        for (const Where &where : _wheres)
             s << where.toString();
         return "(" + s.join(QString(" %1 ").arg(_constraint)) + ")";
     }
@@ -194,7 +194,7 @@ QString QueryBuilder::Statement::sqlStatementRightPart() const {
         if (leftJoin->hasAdditionalCondition())
             whereStrs << "(" + leftJoin->additionalCondition() + ")";
 
-        foreach (const Where &where, wheres()) {
+        for (const Where &where : wheres()) {
             whereStrs << "(" + where.toString() + ")";
         }
         res += whereStrs.join(" AND ");
@@ -231,10 +231,10 @@ QString QueryBuilder::Statement::buildSqlStatement() const {
 }
 
 void QueryBuilder::Statement::autoJoin() {
-    foreach (const Column &column, columns()) {
+    for (const Column &column : columns()) {
         const QString &table = column.table();
         bool found = false;
-        foreach (const Join &join, joins()) {
+        for (const Join &join : joins()) {
             if (join.column1().table() == table || join.column2().table() == table) {
                 found = true;
                 break;
@@ -248,7 +248,7 @@ void QueryBuilder::Statement::autoJoin() {
 
     // Now do the same for where statements
     // TODO would be nice to analyze where statements as well!
-    /*	foreach (const Where &where, wheres()) {
+    /*	for (const Where &where : wheres()) {
                     QRegularExpression regexp("[a-zA-Z][\w.]*\w* *[^\\(]");
             }*/
 }
@@ -265,7 +265,7 @@ QString QueryBuilder::buildSqlStatement(bool order) const {
     if (statements().size() == 0)
         return "";
     QStringList statementsList;
-    foreach (const Statement &statement, statements())
+    for (const Statement &statement : statements())
         statementsList << statement.buildSqlStatement();
 
     QString res = statementsList.join(" UNION ALL ");
@@ -301,7 +301,7 @@ void QueryBuilder::addOrder(const Order &order, int pos) {
 }
 
 const QueryBuilder::Statement *QueryBuilder::getStatementForEntryType(int entryType) const {
-    foreach (const Statement &statement, _statements) {
+    for (const Statement &statement : _statements) {
         if (statement.columns()[0].toString().toInt() == entryType)
             return &statement;
     }

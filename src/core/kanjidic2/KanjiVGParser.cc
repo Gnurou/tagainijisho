@@ -55,7 +55,7 @@ bool KanjiVGParser::parse_strokegr(QXmlStreamReader &reader, KanjiVGItem &kanji,
         // will be zero anyway)
         if (part > 1) {
             int pos = 0;
-            foreach (const KanjiVGGroupItem &tGroup, kanji.groups) {
+            for (const KanjiVGGroupItem &tGroup : kanji.groups) {
                 if (tGroup.element == element && tGroup.number == number) {
                     // Foreach won't let us loop on a non-const reference
                     groupIdx = pos;
@@ -108,7 +108,7 @@ bool KanjiVGParser::parse_strokegr(QXmlStreamReader &reader, KanjiVGItem &kanji,
     kanji.strokes << KanjiVGStrokeItem();
     KanjiVGStrokeItem &stroke = kanji.strokes.last();
     stroke.path = path;
-    foreach (qsizetype idx, gStack) {
+    for (qsizetype idx : gStack) {
         KanjiVGGroupItem &group = kanji.groups[idx];
 
         group.pathsIndexes << strokeCounter;

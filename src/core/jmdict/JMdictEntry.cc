@@ -45,7 +45,7 @@ void Sense::addGloss(const Gloss &gloss) { glosses << gloss; }
 QString Sense::senseText() const {
     const QList<Gloss> &glosses = getGlosses();
     QStringList strList;
-    foreach (const Gloss &gloss, glosses) {
+    for (const Gloss &gloss : glosses) {
         strList << QString(gloss.gloss()).replace("\n", ", ");
     }
     QString res(strList.join(" - "));
@@ -81,10 +81,10 @@ QString JMdictEntry::mainRepr() const {
 QStringList JMdictEntry::writings() const {
     QStringList res;
     if (hasKanjiReadings())
-        foreach (const KanjiReading &reading, getKanjiReadings())
+        for (const KanjiReading &reading : getKanjiReadings())
             res << reading.getReading();
     else
-        foreach (const KanaReading &reading, getKanaReadings())
+        for (const KanaReading &reading : getKanaReadings())
             res << reading.getReading();
 
     if (res.isEmpty()) {
@@ -97,7 +97,7 @@ QStringList JMdictEntry::writings() const {
 QStringList JMdictEntry::readings() const {
     QStringList res;
     if (hasKanjiReadings()) {
-        foreach (const KanaReading &reading, getKanaReadings())
+        for (const KanaReading &reading : getKanaReadings())
             res << reading.getReading();
     }
     return res;
@@ -105,7 +105,7 @@ QStringList JMdictEntry::readings() const {
 
 QStringList JMdictEntry::meanings() const {
     QStringList res;
-    foreach (const Sense *sense, getSenses()) {
+    for (const Sense *sense : getSenses()) {
         if (sense->senseText().isEmpty())
             continue;
         res << sense->senseText();
@@ -121,7 +121,7 @@ QList<const Sense *> JMdictEntry::getSenses() const {
     QList<const Sense *> res;
     QSet<QString> filter(JMdictEntrySearcher::miscFilterEntities() -
                          JMdictEntrySearcher::explicitlyRequestedMiscs());
-    foreach (const Sense &sense, getAllSenses()) {
+    for (const Sense &sense : getAllSenses()) {
         if ((sense.misc() & filter).isEmpty())
             res << &sense;
     }

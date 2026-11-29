@@ -77,11 +77,11 @@ static QString buildTextSearchCondition(const QStringList &words, const QString 
     QStringList globalMatches;
     QStringList langs(Kanjidic2Plugin::instance()->attachedDBs().keys());
     langs.removeAll("");
-    foreach (const QString &lang, langs) {
+    for (const QString &lang : langs) {
         QStringList fts;
         QStringList conds;
         QStringList condsGloss;
-        foreach (const QString &w, words) {
+        for (const QString &w : words) {
             if (w.contains(regExpChars)) {
                 // First check if we can optimize by using the FTS index (i.e.
                 // the first character is not a wildcard)
@@ -128,7 +128,8 @@ void Kanjidic2EntrySearcher::buildStatement(QList<SearchCommand> &commands,
     QStringList romajiSearch;
     QStringList radicalSearch;
     QStringList componentSearch;
-    foreach (const SearchCommand &command, commands) {
+    const QList<SearchCommand> commandsCopy = commands;
+    for (const SearchCommand &command : commandsCopy) {
         bool processed = true;
         if (command.command() == "kanji") {
             if (command.args().size() > 1)
@@ -136,24 +137,24 @@ void Kanjidic2EntrySearcher::buildStatement(QList<SearchCommand> &commands,
             if (command.args().size() == 1) {
                 if (command.args()[0].size() != 1)
                     continue;
-                statement.addWhere(
-                    QString("kanjidic2.entries.id = %1").arg(static_cast<uint>(command.args()[0][0].unicode())));
+                statement.addWhere(QString("kanjidic2.entries.id = %1")
+                                       .arg(static_cast<uint>(command.args()[0][0].unicode())));
             }
         } else if (command.command() == "kana") {
-            foreach (const QString &arg, command.args())
+            for (const QString &arg : command.args())
                 kanaSearch << arg;
         } else if (command.command() == "romaji") {
-            foreach (const QString &arg, command.args())
+            for (const QString &arg : command.args())
                 romajiSearch << arg;
         } else if (command.command() == "mean") {
-            foreach (const QString &arg, command.args())
+            for (const QString &arg : command.args())
                 transSearch << arg;
         } else if (command.command() == "jlpt") {
             if (command.args().isEmpty())
                 statement.addWhere(QString("kanjidic2.entries.jlpt not null"));
             else {
                 QStringList levelsList;
-                foreach (const QString &arg, command.args()) {
+                for (const QString &arg : command.args()) {
                     bool isInt;
                     int level = arg.toInt(&isInt);
                     if (!isInt)
@@ -170,7 +171,7 @@ void Kanjidic2EntrySearcher::buildStatement(QList<SearchCommand> &commands,
                 statement.addWhere(QString("kanjidic2.entries.grade not null"));
             else {
                 QStringList levelsList;
-                foreach (const QString &arg, command.args()) {
+                for (const QString &arg : command.args()) {
                     bool isInt;
                     int level = arg.toInt(&isInt);
                     if (!isInt)
@@ -197,7 +198,7 @@ void Kanjidic2EntrySearcher::buildStatement(QList<SearchCommand> &commands,
         } else if (command.command() == "radical") {
             if (command.args().size() > 0) {
                 bool valid = true;
-                foreach (const QString &arg, command.args()) {
+                for (const QString &arg : command.args()) {
                     if (arg.size() != 1 || !TextTools::isKanjiChar(arg)) {
                         valid = false;
                         break;
@@ -211,7 +212,7 @@ void Kanjidic2EntrySearcher::buildStatement(QList<SearchCommand> &commands,
         } else if (command.command() == "component") {
             if (command.args().size() > 0) {
                 bool valid = true;
-                foreach (const QString &arg, command.args()) {
+                for (const QString &arg : command.args()) {
                     if (arg.size() != 1 || !TextTools::isKanjiChar(arg)) {
                         valid = false;
                         break;
@@ -297,7 +298,7 @@ void Kanjidic2EntrySearcher::buildStatement(QList<SearchCommand> &commands,
             statement.addJoin(QueryBuilder::Column("kanjidic2.entries", "id"));
         }
     }
-    foreach (const QString &rword, romajiSearch) {
+    for (const QString &rword : romajiSearch) {
         QueryBuilder::Where where("OR");
         QString kword(TextTools::romajiToKana(rword));
         if (kword.isEmpty())
@@ -362,7 +363,7 @@ QueryBuilder::Column Kanjidic2EntrySearcher::canSort(const QString &sort,
     // Maybe in a future database revision?
     /*
     if (sort == "matchPos") {
-            foreach(const QueryBuilder::Join &join, statement.joins()) {
+            for (const QueryBuilder::Join &join : statement.joins()) {
                     const QString &t1 = join.column1().table();
                     const QString &t2 = join.column2().table();
                     if (t1 == "kanjidic2.meaning" || t2 == "kanjidic2.meaning")

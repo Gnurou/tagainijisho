@@ -52,7 +52,7 @@ void TagsFilterWidget::populateTagsMenu() {
     menu->clear();
     QStringList tags(
         lineInput->text().toLower().split(QRegularExpression("[ ,\\.]"), Qt::SkipEmptyParts));
-    foreach (QString tag, Tag::knownTagsModel()->contents()) {
+    for (QString tag : Tag::knownTagsModel()->contents()) {
         QString tagStr = tag;
         QAction *action = menu->addAction(tag.replace(0, 1, tag[0].toUpper()));
         action->setProperty("TJtag", tagStr);

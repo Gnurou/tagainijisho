@@ -53,7 +53,7 @@ PreferencesWindow::PreferencesWindow(QWidget *parent, Qt::WindowFlags f) : QDial
     addCategory(category);
 
     // Now add the panels provided by plugins
-    foreach (const QMetaObject *objClass, _pluginPanels) {
+    for (const QMetaObject *objClass : _pluginPanels) {
         category = qobject_cast<PreferencesWindowCategory *>(
             objClass->newInstance(Q_ARG(QWidget *, this)));
         if (!category)
@@ -82,9 +82,9 @@ void PreferencesWindow::applySettings() {
     QList<PreferencesWindowCategory *> cats;
     for (int i = 0; i < stackedWidget->count(); i++)
         cats << qobject_cast<PreferencesWindowCategory *>(stackedWidget->widget(i));
-    foreach (PreferencesWindowCategory *category, cats)
+    for (PreferencesWindowCategory *category : cats)
         category->applySettings();
-    foreach (PreferencesWindowCategory *category, cats)
+    for (PreferencesWindowCategory *category : cats)
         category->updateUI();
 }
 
@@ -123,7 +123,7 @@ typedef QPair<QString, QString> qps;
 /* Localized sorted version of langMapping */
 static const QList<qps> _prefLangs() {
     QList<qps> ret;
-    foreach (const QString &lang, langMapping.keys()) {
+    for (const QString &lang : langMapping.keys()) {
         // FIXME log(n2)
         int i;
         QString trans = QCoreApplication::translate("GeneralPreferences",
@@ -145,7 +145,7 @@ GeneralPreferences::GeneralPreferences(QWidget *parent)
     static_cast<QBoxLayout *>(generalGroupBox->layout())->insertWidget(0, fontChooser);
 
     QList<qps> prefLangs = _prefLangs();
-    foreach (const qps &langPair, prefLangs) {
+    for (const qps &langPair : prefLangs) {
         QString lang(langPair.second);
         const QString &enLang = langMapping[langPair.first];
         QIcon langIcon(QString(":/images/flags/%1.png").arg(langPair.first));
@@ -515,7 +515,7 @@ void DetailedViewPreferences::applySettings() {
 }
 
 void DetailedViewPreferences::updateUI() {
-    foreach (DetailedView *view, DetailedView::instances())
+    for (DetailedView *view : DetailedView::instances())
         view->setSmoothScrolling(smoothScrolling->isChecked());
     DetailedViewFonts::fontsChanged();
 }

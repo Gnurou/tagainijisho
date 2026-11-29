@@ -36,7 +36,7 @@ void BatchHandler::applyOnEntries(const BatchHandler &handler, const QList<Entry
         return;
     }
     bool completed = true;
-    foreach (const EntryPointer &entry, entries) {
+    for (const EntryPointer &entry : entries) {
         if (progressDialog.wasCanceled()) {
             completed = false;
             break;

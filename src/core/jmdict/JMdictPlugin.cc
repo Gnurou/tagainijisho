@@ -91,7 +91,7 @@ bool JMdictPlugin::attachAllDatabases() {
     _attachedDBs[""] = dbFile;
 
     // Then look for language databases
-    foreach (const QString &lang, Lang::preferredDictLanguages()) {
+    for (const QString &lang : Lang::preferredDictLanguages()) {
         dbFile = lookForFile(QString("jmdict-%1.db").arg(lang));
         if (dbFile.isEmpty())
             continue;
@@ -110,7 +110,7 @@ bool JMdictPlugin::attachAllDatabases() {
 
 void JMdictPlugin::detachAllDatabases() {
     QString dbAlias;
-    foreach (const QString &lang, _attachedDBs.keys()) {
+    for (const QString &lang : _attachedDBs.keys()) {
         dbAlias = lang.isEmpty() ? "jmdict" : "jmdict_" + lang;
         if (!Database::detachDictionaryDB(dbAlias))
             qWarning("JMdict plugin warning: Cannot detach database %s",

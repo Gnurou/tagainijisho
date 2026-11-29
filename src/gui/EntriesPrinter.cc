@@ -35,7 +35,7 @@ void EntriesPrinter::printPageOfEntries(const QList<QPicture> &entries, QPainter
         dist = 0;
     else {
         qreal totalHeight = 0.0;
-        foreach (const QPicture &pic, entries)
+        for (const QPicture &pic : entries)
             totalHeight += pic.height();
         // Use uniform repartition only if the space taken by the entries is
         // more than 3/4 of the page
@@ -48,7 +48,7 @@ void EntriesPrinter::printPageOfEntries(const QList<QPicture> &entries, QPainter
 
     // Then print all entries drawn so far
     qreal pos = 0;
-    foreach (const QPicture &pic, entries) {
+    for (const QPicture &pic : entries) {
         painter->save();
         painter->drawPicture(QPointF(0.0, pos), pic);
         painter->restore();

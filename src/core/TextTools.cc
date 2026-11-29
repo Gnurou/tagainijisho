@@ -307,7 +307,7 @@ static void initKanaInfos() {
 
     // Katakana
     // Lazy loop for katakana that have a hiragana equivalent
-    foreach (const QChar hira, _kanaInfos.keys()) {
+    for (const QChar hira : _kanaInfos.keys()) {
         _kanaInfos[hiraganaChar2Katakana(hira)] = _kanaInfos[hira];
     }
     // Other katakana
@@ -582,7 +582,7 @@ QString romajiToKana(const QString &_src) {
         }
         if (p != i)
             continue;
-        foreach (const QString &roma, kanaTranscribe.keys()) {
+        for (const QString &roma : kanaTranscribe.keys()) {
             if (part.startsWith(roma)) {
                 ret += kanaTranscribe[roma];
                 i += roma.size();

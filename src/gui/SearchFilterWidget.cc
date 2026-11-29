@@ -58,7 +58,7 @@ void SearchFilterWidget::reset() {
 QMap<QString, QVariant> SearchFilterWidget::getState() const {
     QStringList toSave = propertiesToSave();
     QMap<QString, QVariant> ret;
-    foreach (const QString &prop, toSave) {
+    for (const QString &prop : toSave) {
         ret[prop] = property(prop.toLatin1().data());
     }
     return ret;
@@ -66,7 +66,7 @@ QMap<QString, QVariant> SearchFilterWidget::getState() const {
 
 void SearchFilterWidget::restoreState(const QMap<QString, QVariant> &state) {
     setAutoUpdateQuery(false);
-    foreach (const QString &prop, state.keys()) {
+    for (const QString &prop : state.keys()) {
         setProperty(prop.toLatin1().data(), state.value(prop));
     }
     updateTitle(currentTitle());

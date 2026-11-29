@@ -235,7 +235,7 @@ void KanjiPopup::setComponentsLabelText(int highlightPos) {
     ConstKanjidic2EntryPointer entry(entryView.entry().staticCast<const Kanjidic2Entry>());
     QStringList componentsStrings;
     int i = 0;
-    foreach (const KanjiComponent *component, entry->rootComponents()) {
+    for (const KanjiComponent *component : entry->rootComponents()) {
         componentsStrings << QString("<a %3href=\"%1|%2\">%2</a>")
                                  .arg(i)
                                  .arg(component->original().isEmpty() ? component->element()
@@ -266,7 +266,7 @@ void KanjiPopup::setComponentsLabelText(int highlightPos) {
     if (!rads.isEmpty()) {
         QStringList strl;
         typedef QPair<uint, quint8> radType;
-        foreach (const radType &rad, rads)
+        for (const radType &rad : rads)
             strl << QString("%1 (%2)")
                         .arg(TextTools::unicodeToSingleChar(rad.first))
                         .arg(rad.second);

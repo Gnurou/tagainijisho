@@ -259,7 +259,7 @@ QMimeData *EntryListModel::mimeData(const QModelIndexList &indexes) const {
     QByteArray itemsEncodedData;
     QDataStream itemsStream(&itemsEncodedData, QIODevice::WriteOnly);
 
-    foreach (const QModelIndex &index, indexes) {
+    for (const QModelIndex &index : indexes) {
         if (index.isValid()) {
             // Add the item
             itemsStream << (quint64)index.internalId() << (quint64)index.row();
@@ -331,7 +331,7 @@ bool EntryListModel::dropMimeData(const QMimeData *data, Qt::DropAction action, 
         }
 
         // Remove all nodes from their source list
-        foreach (const struct ListItemRef &iRef, iRefs) {
+        for (const struct ListItemRef &iRef : iRefs) {
             if (!iRef.list->removeNode(iRef.node)) {
                 qWarning("Error removing node from list, aborting.");
                 goto failure_2;
@@ -339,7 +339,7 @@ bool EntryListModel::dropMimeData(const QMimeData *data, Qt::DropAction action, 
         }
 
         QMap<QModelIndex, ListItemPos> updatedPIndexes;
-        foreach (const QModelIndex &idx, pIdxs) {
+        for (const QModelIndex &idx : pIdxs) {
             ListItemPos pos = {idx.internalId(), idx.row()};
             updatedPIndexes[idx] = pos;
         }
@@ -377,7 +377,7 @@ bool EntryListModel::dropMimeData(const QMimeData *data, Qt::DropAction action, 
             }
         }
         // Update the persistent indexes that need to be
-        foreach (const QModelIndex &idx, updatedPIndexes.keys()) {
+        for (const QModelIndex &idx : updatedPIndexes.keys()) {
             const ListItemPos &pos = updatedPIndexes[idx];
             if (pos.listId != idx.internalId() || pos.row != idx.row()) {
                 changePersistentIndex(idx, indexFromList(pos.listId, pos.row));
@@ -415,7 +415,7 @@ bool EntryListModel::dropMimeData(const QMimeData *data, Qt::DropAction action, 
             goto failure_1;
         // Insert rows must be done on what the view thinks is the parent
         int cpt = 0;
-        foreach (const EntryRef &entry, entries) {
+        for (const EntryRef &entry : entries) {
             EntryListData eData;
             eData.type = entry.type();
             eData.id = entry.id();

@@ -341,7 +341,7 @@ void Kanjidic2FilterWidget::allKyoukuKanjis(bool checked) {
     allJouyou->setChecked(false);
     allJouyou->blockSignals(prevStatus);
     _gradesList.clear();
-    foreach (QAction *action, actionGroup->actions()) {
+    for (QAction *action : actionGroup->actions()) {
         int grade = action->property("Agrade").toInt();
         if (grade <= 6) {
             action->setChecked(checked);
@@ -359,7 +359,7 @@ void Kanjidic2FilterWidget::allJouyouKanjis(bool checked) {
     allKyouku->setChecked(false);
     allKyouku->blockSignals(prevStatus);
     _gradesList.clear();
-    foreach (QAction *action, actionGroup->actions()) {
+    for (QAction *action : actionGroup->actions()) {
         int grade = action->property("Agrade").toInt();
         if (grade <= 8) {
             action->setChecked(checked);
@@ -387,7 +387,7 @@ QString Kanjidic2FilterWidget::currentCommand() const {
     if (!kanjis.isEmpty()) {
         bool first = true;
         ret += " :radical=";
-        foreach (QChar c, kanjis) {
+        for (QChar c : kanjis) {
             if (!first)
                 ret += ",";
             else
@@ -399,7 +399,7 @@ QString Kanjidic2FilterWidget::currentCommand() const {
     if (!kanjis.isEmpty()) {
         bool first = true;
         ret += " :component=";
-        foreach (QChar c, kanjis) {
+        for (QChar c : kanjis) {
             if (!first)
                 ret += ",";
             else
@@ -427,7 +427,7 @@ QString Kanjidic2FilterWidget::currentTitle() const {
     if (!kanjis.isEmpty()) {
         bool first = true;
         ret += "[";
-        foreach (QChar c, kanjis) {
+        for (QChar c : kanjis) {
             if (!first)
                 ret += ",";
             else
@@ -502,7 +502,7 @@ void Kanjidic2FilterWidget::_reset() {
     _fcBotRight->setCurrentIndex(0);
     _fcExtra->setCurrentIndex(0);
     _gradesList.clear();
-    foreach (QAction *action, _gradeButton->menu()->actions())
+    for (QAction *action : _gradeButton->menu()->actions())
         if (action->isChecked())
             action->trigger();
     _radicals->clear();
@@ -511,7 +511,7 @@ void Kanjidic2FilterWidget::_reset() {
 
 void Kanjidic2FilterWidget::setGrades(const QStringList &list) {
     _gradesList.clear();
-    foreach (QAction *action, _gradeButton->menu()->actions()) {
+    for (QAction *action : _gradeButton->menu()->actions()) {
         if (action->isChecked())
             action->trigger();
         if (list.contains(action->property("Agrade").toString()))

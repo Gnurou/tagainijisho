@@ -137,7 +137,7 @@ QMimeData *KanaModel::mimeData(const QModelIndexList &indexes) const {
 
     QDataStream stream(&encodedData, QIODevice::WriteOnly);
 
-    foreach (QModelIndex index, indexes) {
+    for (QModelIndex index : indexes) {
         if (index.isValid()) {
             stream << data(index, Entry::EntryRefRole).value<EntryRef>();
         }

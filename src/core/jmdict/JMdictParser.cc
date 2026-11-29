@@ -54,7 +54,7 @@ static uint getFreqScore(const QString &code) {
 bool JMdictParser::parse(QXmlStreamReader &reader) {
     DOCUMENT_BEGIN(reader)
     if (reader.tokenType() == QXmlStreamReader::DTD) {
-        foreach (const QXmlStreamEntityDeclaration &decl, reader.entityDeclarations()) {
+        for (const QXmlStreamEntityDeclaration &decl : reader.entityDeclarations()) {
             const QString vString = decl.value().toString();
             const QString nString = decl.name().toString();
             entities[nString] = vString;
@@ -97,7 +97,7 @@ bool JMdictParser::parse(QXmlStreamReader &reader) {
     QString writing(TEXT);
     // Find the index of the writing that matches the given parameter
     int idx = 0;
-    foreach (const JMdictKanjiWritingItem &kWriting, entry.kanji) {
+    for (const JMdictKanjiWritingItem &kWriting : entry.kanji) {
         if (kWriting.writing == writing)
             break;
         ++idx;
@@ -158,7 +158,7 @@ bool JMdictParser::parse(QXmlStreamReader &reader) {
     QString writing(TEXT);
     // Find the index of the writing that matches the given parameter
     int idx = 0;
-    foreach (const JMdictKanjiWritingItem &kWriting, entry.kanji) {
+    for (const JMdictKanjiWritingItem &kWriting : entry.kanji) {
         if (kWriting.writing == writing)
             break;
         ++idx;
@@ -170,7 +170,7 @@ bool JMdictParser::parse(QXmlStreamReader &reader) {
     DONE ENDTAG TAG(stagr) CHARACTERS QString reading(TEXT);
     // Find the index of the writing that matches the given parameter
     int idx = 0;
-    foreach (const JMdictKanaReadingItem &kReading, entry.kana) {
+    for (const JMdictKanaReadingItem &kReading : entry.kana) {
         if (kReading.reading == reading)
             break;
         ++idx;

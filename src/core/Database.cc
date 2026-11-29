@@ -479,13 +479,13 @@ bool Database::attachDictionaryDB(const QString &file, const QString &alias, int
     _attachedDBs[alias] = file;
 
     // Now attach the database on all other threaded connections
-    foreach (DatabaseThread *dbThread, DatabaseThread::instances()) {
+    for (DatabaseThread *dbThread : DatabaseThread::instances()) {
         if (!dbThread->connection()->attach(file, alias))
             goto errorDetachAll;
     }
     return true;
 errorDetachAll:
-    foreach (DatabaseThread *dbThread, DatabaseThread::instances())
+    for (DatabaseThread *dbThread : DatabaseThread::instances())
         dbThread->connection()->detach(alias);
 errorDetach:
     QUERY("detach database " + alias);

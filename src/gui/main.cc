@@ -289,7 +289,7 @@ int main(int argc, char *argv[]) {
     // Start database thread
     bool temporaryDB = false;
     QString userDBFile;
-    foreach (const QString &arg, args) {
+    for (const QString &arg : args) {
         if (arg == "--temp-db")
             temporaryDB = true;
         else if (arg.startsWith("--user-db="))

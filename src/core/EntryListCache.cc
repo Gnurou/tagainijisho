@@ -37,7 +37,7 @@ EntryListCache::EntryListCache() : _dbAccess(LISTS_DB_TABLES_PREFIX) {
 }
 
 EntryListCache::~EntryListCache() {
-    foreach (EntryList *list, _cachedLists) {
+    for (EntryList *list : _cachedLists) {
         delete list;
     }
 }

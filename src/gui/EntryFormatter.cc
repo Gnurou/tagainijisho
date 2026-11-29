@@ -119,7 +119,7 @@ void EntryFormatter::drawInfo(const ConstEntryPointer &entry, QPainter &painter,
         QFont italic(textFont);
         italic.setItalic(true);
         painter.setFont(italic);
-        foreach (const Entry::Note &note, entry->notes()) {
+        for (const Entry::Note &note : entry->notes()) {
             QString s(note.note());
             QRectF textBB = painter.boundingRect(rectangle, Qt::AlignLeft | Qt::TextWordWrap, s);
             painter.drawText(rectangle, Qt::AlignLeft | Qt::TextWordWrap, s);
@@ -247,7 +247,7 @@ QString EntryFormatter::formatLists(const ConstEntryPointer &entry) const {
         EntryListModel listModel;
         QStringList ret;
         // Display all the lists.
-        foreach (quint64 rowid, entry->lists()) {
+        for (quint64 rowid : entry->lists()) {
             QModelIndex idx(listModel.index(rowid));
             if (!idx.isValid())
                 continue;
@@ -282,7 +282,7 @@ QString EntryFormatter::formatTags(const ConstEntryPointer &entry) const {
     if (!entry->tags().isEmpty()) {
         QString ret("<img src=\"tagicon\"/> ");
         bool first = true;
-        foreach (const Tag &tag, entry->tags()) {
+        for (const Tag &tag : entry->tags()) {
             if (!first)
                 ret += "   ";
             else
@@ -303,12 +303,12 @@ QString EntryFormatter::formatTags(const ConstEntryPointer &entry) const {
 QString EntryFormatter::formatNotes(const ConstEntryPointer &entry) const {
     if (!entry->notes().isEmpty()) {
         /*QString ret("<div class=\"title\">" + tr("Notes:") + "</div>");
-        foreach(const Entry::Note &note, entry->notes()) {
+        for (const Entry::Note &note : entry->notes()) {
                 ret += QString("<p>%1</p>").arg(autoFormat(note.note()));
         }
         return ret;*/
         QStringList notes;
-        foreach (const Entry::Note &note, entry->notes())
+        for (const Entry::Note &note : entry->notes())
             notes << QString("<p>%1</p>").arg(autoFormat(note.note()));
         return notes.join("<hr/>");
     } else

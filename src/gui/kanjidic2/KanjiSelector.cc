@@ -60,7 +60,7 @@ void ComplementsList::setupGridSize() {
 QSet<uint> ComplementsList::currentSelection() const {
     QSet<uint> ret;
     QList<QListWidgetItem *> selection(selectedItems());
-    foreach (const QListWidgetItem *item, selection)
+    for (const QListWidgetItem *item : selection)
         ret << item->data(Qt::UserRole).toInt();
     return ret;
 }
@@ -126,15 +126,15 @@ void KanjiSelector::updateAssociateFromSelection(QSet<uint> selection) {
     QList<uint> selComps;
     QString compText(_associate->text());
     // Add the missing components to the text search area
-    foreach (uint code, selection) {
+    for (uint code : selection) {
         selComps << code;
     }
     // Remove text search components that are not selected from the associate
-    foreach (uint comp, currentComps)
+    for (uint comp : currentComps)
         if (!selComps.contains(comp))
             compText.remove(TextTools::unicodeToSingleChar(comp));
     QStringList addComps;
-    foreach (uint comp, selComps) {
+    for (uint comp : selComps) {
         QString compRepr(TextTools::unicodeToSingleChar(comp));
         if (!compText.contains(compRepr))
             compText += compRepr;
@@ -188,7 +188,7 @@ QSet<uint> KanjiSelector::getCandidates(const QSet<uint> &selection) {
     // Get the new results
     emit startQuery();
     QSet<uint> realSel;
-    foreach (uint kanji, selection)
+    for (uint kanji : selection)
         realSel << complementCode(TextTools::unicodeToSingleChar(kanji));
     QString resQuery(getCandidatesQuery(realSel));
     if (!resQuery.isEmpty()) {
@@ -263,7 +263,7 @@ QValidator::State KanjiSelectorValidator::validate(QString &input, int &pos) con
     typedef QPair<uint, QString> compType;
     const QSet<compType> &complements = _filter->currentComplements();
     QSet<QString> validChars;
-    foreach (const compType &comp, complements)
+    for (const compType &comp : complements)
         validChars << comp.second;
     int i = 0;
     while (i < input.size()) {
@@ -292,7 +292,7 @@ QString RadicalKanjiSelector::getCandidatesQuery(const QSet<uint> &selection) co
     if (selection.isEmpty())
         return "";
     QStringList select;
-    foreach (uint sel, selection)
+    for (uint sel : selection)
         select << QString::number(sel);
 
     return QString("select r1.kanji from kanjidic2.radicals as r1 join "
@@ -313,7 +313,7 @@ QString RadicalKanjiSelector::getComplementsQuery(const QSet<uint> &selection,
                "strokeCount, number, radicalsList.rowid";
     else {
         QString selString;
-        foreach (uint candidate, candidates) {
+        for (uint candidate : candidates) {
             if (selString.isEmpty())
                 selString = QString::number(candidate);
             else
@@ -356,7 +356,7 @@ QString ComponentKanjiSelector::getCandidatesQuery(const QSet<uint> &selection) 
     if (selection.isEmpty())
         return "";
     QStringList select;
-    foreach (uint sel, selection)
+    for (uint sel : selection)
         select << QString::number(sel);
 
     return QString("select ks1.kanji from kanjidic2.strokeGroups as ks1 left join "
@@ -382,7 +382,7 @@ QString ComponentKanjiSelector::getComplementsQuery(const QSet<uint> &selection,
     // Selection but no candidates - just get the selection
     else if (candidates.isEmpty()) {
         QString selString;
-        foreach (uint sel, selection) {
+        for (uint sel : selection) {
             if (selString.isEmpty())
                 selString = QString::number(sel);
             else
@@ -393,7 +393,7 @@ QString ComponentKanjiSelector::getComplementsQuery(const QSet<uint> &selection,
             .arg(selString);
     } else {
         QString selString;
-        foreach (uint candidate, candidates) {
+        for (uint candidate : candidates) {
             if (selString.isEmpty())
                 selString = QString::number(candidate);
             else

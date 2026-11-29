@@ -95,7 +95,7 @@ bool Tag::isValidTag(const QString &string) {
     // return (TextTools::isRomaji(string) || TextTools::isJapanese(string));
 
     // A tag is valid if it is made of letters, digits, or Japanese characters
-    foreach (const QChar &c, string) {
+    for (const QChar &c : string) {
         switch (c.category()) {
         case QChar::Punctuation_InitialQuote:
         case QChar::Punctuation_FinalQuote:

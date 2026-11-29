@@ -317,7 +317,7 @@ void MainWindow::about() {
                 "version.</p><hr/>");
     QString credits = "<p>Tagaini Jisho uses data from various sources:</p>";
 
-    foreach (const Plugin *plugin, Plugin::plugins()) {
+    for (const Plugin *plugin : Plugin::plugins()) {
         credits += plugin->pluginInfo();
     }
     credits += "<p>Fugue Icons Copyright (C) 2010 <a "
@@ -448,10 +448,10 @@ void MainWindow::populateMenu(QMenu *menu, int parentId) {
 
 void MainWindow::populateSavedSearchesMenu() {
     // First clear previous actions and menus
-    foreach (QAction *action, _rootActions)
+    for (QAction *action : _rootActions)
         delete action;
     _rootActions.clear();
-    foreach (QMenu *menu, _rootMenus)
+    for (QMenu *menu : _rootMenus)
         delete menu;
     _rootMenus.clear();
 
@@ -611,7 +611,7 @@ void MainWindow::onClipboardChanged(QClipboard::Mode mode) {
     // Remove any space between Japanese content
     bool lastCharJapanese = true;
     bool lastCharSpace = false;
-    foreach (QChar c, cText) {
+    for (QChar c : cText) {
         bool isJapanese = TextTools::isJapaneseChar(c);
         bool isSpace = c.isSpace();
         if (lastCharSpace) {

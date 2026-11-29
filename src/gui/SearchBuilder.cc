@@ -22,7 +22,7 @@
 SearchBuilder::SearchBuilder(QObject *parent) : QObject(parent) {}
 
 void SearchBuilder::reset() {
-    foreach (SearchFilterWidget *filter, _filters.values()) {
+    for (SearchFilterWidget *filter : _filters.values()) {
         filter->setAutoUpdateQuery(false);
         filter->reset();
         filter->setAutoUpdateQuery(true);
@@ -32,7 +32,7 @@ void SearchBuilder::reset() {
 
 QString SearchBuilder::commands() const {
     QStringList cmds;
-    foreach (const SearchFilterWidget *filter, _filters.values()) {
+    for (const SearchFilterWidget *filter : _filters.values()) {
         if (filter->isEnabled()) {
             QString command(filter->currentCommand().trimmed());
             if (!command.isEmpty())
@@ -68,7 +68,7 @@ void SearchBuilder::removeSearchFilter(const QString &name) {
 
 QMap<QString, QVariant> SearchBuilder::getState() const {
     QMap<QString, QVariant> ret;
-    foreach (SearchFilterWidget *filter, _filters.values()) {
+    for (SearchFilterWidget *filter : _filters.values()) {
         QMap<QString, QVariant> state = filter->getState();
         ret[filter->name()] = state;
     }
@@ -77,7 +77,7 @@ QMap<QString, QVariant> SearchBuilder::getState() const {
 }
 
 void SearchBuilder::restoreState(const QMap<QString, QVariant> &state) {
-    foreach (SearchFilterWidget *filter, _filters.values()) {
+    for (SearchFilterWidget *filter : _filters.values()) {
         filter->setAutoUpdateQuery(false);
         filter->reset();
         if (state.contains(filter->name())) {
@@ -88,14 +88,14 @@ void SearchBuilder::restoreState(const QMap<QString, QVariant> &state) {
 }
 
 void SearchBuilder::onFeatureEnabled(const QString &feature) {
-    foreach (SearchFilterWidget *filter, _filters.values()) {
+    for (SearchFilterWidget *filter : _filters.values()) {
         if (filter->feature() == feature)
             filter->setEnabled(true);
     }
 }
 
 void SearchBuilder::onFeatureDisabled(const QString &feature) {
-    foreach (SearchFilterWidget *filter, _filters.values()) {
+    for (SearchFilterWidget *filter : _filters.values()) {
         if (filter->feature() == feature)
             filter->setEnabled(false);
     }

@@ -47,7 +47,7 @@ TagsLineInput::TagsLineInput(QWidget *parent) : TJLineEdit(parent) {
 
 void TagsLineInput::onTextChanged(const QString &newText) {
     QStringList tags = newText.split(QRegularExpression("[ ,\\.]"), Qt::SkipEmptyParts);
-    foreach (const QString &tag, tags) {
+    for (const QString &tag : tags) {
         if (tag.endsWith('*')) {
             if (!Tag::knownTagsModel()->containsMatch(tag))
                 return;
@@ -149,7 +149,7 @@ bool TagsDialogs::setTagsDialog(const QList<EntryPointer> &entries, QWidget *par
     if (entries.isEmpty())
         return false;
 
-    foreach (const Tag &tag, entries[0]->tags())
+    for (const Tag &tag : entries[0]->tags())
         split << tag.name();
     bool identical = true;
     for (int i = 1; i < entries.size(); i++) {
@@ -161,7 +161,7 @@ bool TagsDialogs::setTagsDialog(const QList<EntryPointer> &entries, QWidget *par
             identical = false;
             continue;
         }
-        foreach (const Tag &tag, tags)
+        for (const Tag &tag : tags)
             if (!split.contains(tag.name())) {
                 identical = false;
                 continue;

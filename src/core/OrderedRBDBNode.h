@@ -205,7 +205,7 @@ template <class T> class OrderedRBDBTree {
     }
 
     bool commitChanges() {
-        foreach (Node *n, _changedNodes) {
+        for (Node *n : _changedNodes) {
             if (!n->updateDB()) {
                 _ldb->connection()->rollback();
                 return false;

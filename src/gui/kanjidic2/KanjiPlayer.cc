@@ -278,7 +278,7 @@ void KanjiPlayer::renderCurrentState() {
         if (highlightedComponent() && highlightedComponent()->strokes().contains(&kStrokes[i]))
             parent = highlightedComponent();
         else
-            foreach (const KanjiComponent *comp, kComponents) {
+            for (const KanjiComponent *comp : kComponents) {
                 if (comp->strokes().contains(&kStrokes[i])) {
                     parent = comp;
                     break;
@@ -301,7 +301,7 @@ void KanjiPlayer::renderCurrentState() {
             highlightedComponent()->strokes().contains(currentStroke.stroke()))
             parent = highlightedComponent();
         else
-            foreach (const KanjiComponent *comp, kComponents) {
+            for (const KanjiComponent *comp : kComponents) {
                 if (comp->strokes().contains(currentStroke.stroke())) {
                     parent = comp;
                     break;
@@ -350,10 +350,10 @@ bool KanjiPlayer::eventFilter(QObject *obj, QEvent *event) {
 
         const KanjiComponent *comp(0);
         const QList<const KanjiComponent *> &kComponents(_kanji->rootComponents());
-        foreach (const KanjiRenderer::Stroke &stroke, strokes) {
+        for (const KanjiRenderer::Stroke &stroke : strokes) {
             QPainterPath nPath(stroker.createStroke(stroke.painterPath()));
             if (nPath.contains(fPos)) {
-                foreach (const KanjiComponent *component, kComponents)
+                for (const KanjiComponent *component : kComponents)
                     if (component->strokes().contains(stroke.stroke())) {
                         comp = component;
                         break;

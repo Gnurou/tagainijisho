@@ -192,14 +192,14 @@ void EntryListView::deleteSelectedItems() {
     // Build a persistent list of all the indexes to remove as we are going to
     // mess with their order
     QList<QPersistentModelIndex> perList;
-    foreach (const QModelIndex &idx, selection) {
+    for (const QModelIndex &idx : selection) {
         perList << QPersistentModelIndex(idx);
     }
 
     // TODO progress bar
     if (!EntryListCache::connection()->transaction())
         goto failure_1;
-    foreach (const QPersistentModelIndex &index, perList) {
+    for (const QPersistentModelIndex &index : perList) {
         if (!deleteEntries(index))
             goto failure_2;
     }

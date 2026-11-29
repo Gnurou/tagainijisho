@@ -35,7 +35,7 @@ JMdictEntrySearcher::JMdictEntrySearcher() : EntrySearcher(JMDICTENTRY_GLOBALID)
     QueryBuilder::Join::addTablePriority("jmdict.kanjiText", 35);
     QueryBuilder::Join::addTablePriority("jmdict.kana", 30);
     QueryBuilder::Join::addTablePriority("jmdict.kanaText", 25);
-    foreach (const QString &lang, JMdictPlugin::instance()->attachedDBs().keys()) {
+    for (const QString &lang : JMdictPlugin::instance()->attachedDBs().keys()) {
         if (lang.isEmpty())
             continue;
         QueryBuilder::Join::addTablePriority("jmdict_" + lang + ".gloss", 20);
@@ -99,11 +99,11 @@ static QString buildTextSearchCondition(const QStringList &words, const QString 
     QStringList globalMatches;
     QStringList langs(JMdictPlugin::instance()->attachedDBs().keys());
     langs.removeAll("");
-    foreach (const QString &lang, langs) {
+    for (const QString &lang : langs) {
         QStringList fts;
         QStringList conds;
         QStringList condsGloss;
-        foreach (const QString &w, words) {
+        for (const QString &w : words) {
             if (w.contains(regExpChars)) {
                 // First check if we can optimize by using the FTS index (i.e.
                 // the first character is not a wildcard)
@@ -156,17 +156,18 @@ void JMdictEntrySearcher::buildStatement(QList<SearchCommand> &commands,
 
     QSet<QString> allCommands;
     // First build the global list of all commands
-    foreach (const SearchCommand &command, commands)
+    for (const SearchCommand &command : commands)
         allCommands << command.command();
 
     _explicitlyRequestedMiscs.clear();
 
-    foreach (const SearchCommand &command, commands) {
+    const QList<SearchCommand> commandsCopy = commands;
+    for (const SearchCommand &command : commandsCopy) {
         const QString &commandLabel = command.command();
 
         // Search for text search commands
         if (commandLabel == "mean" || commandLabel == "kana" || commandLabel == "kanji") {
-            foreach (const QString &arg, command.args()) {
+            for (const QString &arg : command.args()) {
                 // TODO Protect multi-words arguments within quotes
                 if (command.command() == "mean")
                     transReadingsMatch << arg;
@@ -177,7 +178,7 @@ void JMdictEntrySearcher::buildStatement(QList<SearchCommand> &commands,
             }
             commands.removeOne(command);
         } else if (command.command() == "romaji") {
-            foreach (const QString &arg, command.args())
+            for (const QString &arg : command.args())
                 romajiSearch << arg;
             commands.removeOne(command);
         } else if (commandLabel == "jmdict") {
@@ -185,7 +186,7 @@ void JMdictEntrySearcher::buildStatement(QList<SearchCommand> &commands,
             if (command.args().size() >= 1) {
                 QStringList entriesId;
                 bool ok;
-                foreach (const QString &arg, command.args()) {
+                for (const QString &arg : command.args()) {
                     arg.toInt(&ok);
                     if (!ok)
                         continue;
@@ -198,7 +199,7 @@ void JMdictEntrySearcher::buildStatement(QList<SearchCommand> &commands,
             if (command.args().size() == 0)
                 continue;
             bool valid = true;
-            foreach (const QString &arg, command.args()) {
+            for (const QString &arg : command.args()) {
                 if (arg.size() != 1 || !TextTools::isKanjiChar(arg)) {
                     valid = false;
                     break;
@@ -217,7 +218,7 @@ void JMdictEntrySearcher::buildStatement(QList<SearchCommand> &commands,
             if (command.args().size() == 0)
                 continue;
             bool valid = true;
-            foreach (const QString &arg, command.args()) {
+            for (const QString &arg : command.args()) {
                 if (arg.size() != 1 || !TextTools::isKanjiChar(arg)) {
                     valid = false;
                     break;
@@ -236,7 +237,7 @@ void JMdictEntrySearcher::buildStatement(QList<SearchCommand> &commands,
             statement.addJoin(QueryBuilder::Column("jmdict.jlpt", "id"));
             if (command.args().size() > 0) {
                 QStringList levelsList;
-                foreach (const QString &arg, command.args()) {
+                for (const QString &arg : command.args()) {
                     bool isInt;
                     int level = arg.toInt(&isInt);
                     if (!isInt)
@@ -301,7 +302,7 @@ void JMdictEntrySearcher::buildStatement(QList<SearchCommand> &commands,
         // Check for sense property commands
         else if (commandLabel == "pos") {
             bool allArgsProcessed = true;
-            foreach (const QString &arg, command.args()) {
+            for (const QString &arg : command.args()) {
                 // Check if the argument is defined
                 auto it = JMdictPlugin::posMap().find(arg);
                 if (it != JMdictPlugin::posMap().end())
@@ -314,7 +315,7 @@ void JMdictEntrySearcher::buildStatement(QList<SearchCommand> &commands,
             commands.removeOne(command);
         } else if (commandLabel == "misc") {
             bool allArgsProcessed = true;
-            foreach (const QString &arg, command.args()) {
+            for (const QString &arg : command.args()) {
                 // Check if the argument is defined
                 auto it = JMdictPlugin::miscMap().find(arg);
                 if (it != JMdictPlugin::miscMap().end()) {
@@ -329,7 +330,7 @@ void JMdictEntrySearcher::buildStatement(QList<SearchCommand> &commands,
             commands.removeOne(command);
         } else if (commandLabel == "dial") {
             bool allArgsProcessed = true;
-            foreach (const QString &arg, command.args()) {
+            for (const QString &arg : command.args()) {
                 // Check if the argument is defined
                 auto it = JMdictPlugin::dialMap().find(arg);
                 if (it != JMdictPlugin::dialMap().end())
@@ -342,7 +343,7 @@ void JMdictEntrySearcher::buildStatement(QList<SearchCommand> &commands,
             commands.removeOne(command);
         } else if (commandLabel == "field") {
             bool allArgsProcessed = true;
-            foreach (const QString &arg, command.args()) {
+            for (const QString &arg : command.args()) {
                 // Check if the argument is defined
                 auto it = JMdictPlugin::fieldMap().find(arg);
                 if (it != JMdictPlugin::fieldMap().end())
@@ -357,7 +358,7 @@ void JMdictEntrySearcher::buildStatement(QList<SearchCommand> &commands,
     }
 
     // Add where statements for text search
-    foreach (const QString &rword, romajiSearch) {
+    for (const QString &rword : romajiSearch) {
         QueryBuilder::Where where("OR");
         QString kword(TextTools::romajiToKana(rword));
         if (kword.isEmpty())
@@ -457,7 +458,7 @@ void JMdictEntrySearcher::buildStatement(QList<SearchCommand> &commands,
 
 void JMdictEntrySearcher::updateMiscFilterMask() {
     _miscFilterMask.clear();
-    foreach (const QString &str, miscPropertiesFilter.value().split(','))
+    for (const QString &str : miscPropertiesFilter.value().split(','))
         if (JMdictPlugin::miscMap().contains(str))
             _miscFilterMask << str;
 }
@@ -469,7 +470,7 @@ QueryBuilder::Column JMdictEntrySearcher::canSort(const QString &sort,
         return res;
 
     if (sort == "matchPos") {
-        foreach (const QueryBuilder::Join &join, statement.joins()) {
+        for (const QueryBuilder::Join &join : statement.joins()) {
             const QString &t1 = join.column1().table();
             const QString &t2 = join.column2().table();
             // TODO Update matching pattern, replace by sense.priority?

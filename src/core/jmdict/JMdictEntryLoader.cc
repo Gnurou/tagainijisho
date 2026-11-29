@@ -23,7 +23,7 @@ JMdictEntryLoader::JMdictEntryLoader()
     : EntryLoader(), validEntryQuery(&connection), kanjiQuery(&connection), kanaQuery(&connection),
       sensesQuery(&connection), jlptQuery(&connection) {
     const QMap<QString, QString> &allDBs = JMdictPlugin::instance()->attachedDBs();
-    foreach (const QString &lang, allDBs.keys()) {
+    for (const QString &lang : allDBs.keys()) {
         QString dbAlias(lang.isEmpty() ? "jmdict" : "jmdict_" + lang);
         if (!connection.attach(allDBs[lang], dbAlias)) {
             qFatal("JMdictEntryLoader cannot attach JMdict databases!");
@@ -45,7 +45,7 @@ JMdictEntryLoader::JMdictEntryLoader()
                         "order by priority asc");
     jlptQuery.prepare("select jlpt.level from jmdict.jlpt where jlpt.id=?");
 
-    foreach (const QString &lang, allDBs.keys()) {
+    for (const QString &lang : allDBs.keys()) {
         if (lang.isEmpty())
             continue;
         SQLite::Query &query = glossQueries[lang];
@@ -126,16 +126,16 @@ Entry *JMdictEntryLoader::loadEntry(EntryId id) {
         Sense sense(posStr, miscStr, dialStr, fieldStr);
         // Get restricted readings/writing
         QStringList restrictedTo(sensesQuery.valueString(pos++).split(',', Qt::SkipEmptyParts));
-        foreach (const QString &idx, restrictedTo)
+        for (const QString &idx : restrictedTo)
             sense.addStagK(idx.toInt());
         restrictedTo = sensesQuery.valueString(pos++).split(',', Qt::SkipEmptyParts);
-        foreach (const QString &idx, restrictedTo)
+        for (const QString &idx : restrictedTo)
             sense.addStagR(idx.toInt());
 
         entry->senses << sense;
     }
     sensesQuery.reset();
-    foreach (const QString &lang, Lang::preferredDictLanguages()) {
+    for (const QString &lang : Lang::preferredDictLanguages()) {
         if (!allDBs.contains(lang))
             continue;
         SQLite::Query &glossQuery = glossQueries[lang];
