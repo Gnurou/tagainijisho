@@ -7,9 +7,6 @@ on:
   pull_request:
     branches: [master]
 
-env:
-  BUILD_TYPE: Release
-
 jobs:
   package-source:
     name: Create source package
@@ -39,17 +36,17 @@ jobs:
         sys:
           - os: ubuntu-24.04
             shell: bash
-            install_prefix: /usr
+            preset: ci-linux
           - os: windows-2022
             shell: "msys2 {0}"
-            install_prefix: "c:/Program Files/Tagaini Jisho"
+            preset: ci-windows
           - os: macos-15-intel
             shell: bash
-            install_prefix: "/Applications"
+            preset: ci-macos
             arch: x86_64
           - os: macos-15
             shell: bash
-            install_prefix: "/Applications"
+            preset: ci-macos
             arch: arm64
 
     defaults:
@@ -67,7 +64,7 @@ jobs:
 
       - name: Install Qt6 and build dependencies (Ubuntu)
         if: runner.os == 'Linux'
-        run: sudo apt-get install -y qt6-base-dev qt6-base-dev-tools qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools libgl1-mesa-dev rpm
+        run: sudo apt-get install -y qt6-base-dev qt6-base-dev-tools qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools libgl1-mesa-dev ninja-build rpm
 
       - name: Install MSYS2 and Qt6 (Windows)
         if: runner.os == 'Windows'
@@ -77,37 +74,23 @@ jobs:
           update: true
           install: gzip mingw-w64-ucrt-x86_64-toolchain mingw-w64-ucrt-x86_64-zlib mingw-w64-ucrt-x86_64-pcre2 mingw-w64-ucrt-x86_64-libpng mingw-w64-ucrt-x86_64-harfbuzz mingw-w64-ucrt-x86_64-libwebp mingw-w64-ucrt-x86_64-qt6-static mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja mingw-w64-ucrt-x86_64-nsis
 
-      - name: Install Qt6 (Mac OS)
+      - name: Install Qt6 and build dependencies (Mac OS)
         if: runner.os == 'macos'
-        run: brew install qt@6
+        run: brew install qt@6 ninja
 
       - name: Extract source package
         run: tar xvf tagainijisho-*.tar.gz --strip 1
 
-      # On Windows we need to fix the path to the workspace so MSYS can use it. Use an environment
-      # variable for that.
-      - name: Fixup workspace path (Windows)
-        if: runner.os == 'Windows'
-        run: echo "fixed_workspace=`cygpath -u '${{github.workspace}}'`" >> $GITHUB_ENV
-      - name: Propagate workspace path
-        if: runner.os != 'Windows'
-        run: echo "fixed_workspace=${{github.workspace}}" >> $GITHUB_ENV
-
-      - name: Configure (Ubuntu)
-        if: runner.os == 'Linux'
-        run: cmake -B ${{env.fixed_workspace}}/build -DCMAKE_INSTALL_PREFIX="${{matrix.sys.install_prefix}}" -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}}
-
-      - name: Configure (Windows)
-        if: runner.os == 'Windows'
-        run: cmake -B ${{env.fixed_workspace}}/build -DCMAKE_INSTALL_PREFIX="${{matrix.sys.install_prefix}}" -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}} -DMINGW_DIR=/ucrt64
-
-      - name: Configure (Mac OS)
-        if: runner.os == 'macos'
-        run: cmake -B ${{env.fixed_workspace}}/build -DCMAKE_INSTALL_PREFIX="${{matrix.sys.install_prefix}}" -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}} -DCMAKE_PREFIX_PATH=$(brew --prefix qt@6)
+      - name: Configure
+        run: |
+          case "${{ matrix.sys.preset }}" in
+            ci-windows) cmake --preset ci-windows -DMINGW_DIR="$(cygpath -m /ucrt64)" ;;
+            ci-macos)   cmake --preset ci-macos -DCMAKE_PREFIX_PATH="$(brew --prefix qt@6)" ;;
+            *)          cmake --preset "${{ matrix.sys.preset }}" ;;
+          esac
 
       - name: Build
-        run: cmake --build . -j2
-        working-directory: ${{github.workspace}}/build
+        run: cmake --build --preset "${{ matrix.sys.preset }}"
 
       - name: Create DEB package (Ubuntu)
         if: runner.os == 'Linux'
