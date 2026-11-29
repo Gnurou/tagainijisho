@@ -35,7 +35,7 @@ class TJLineEdit : public QLineEdit {
     QToolButton *_resetButton;
 
   protected:
-    void resizeEvent(QResizeEvent *event);
+    void resizeEvent(QResizeEvent *event) override;
 
   public:
     TJLineEdit(QWidget *parent = 0);

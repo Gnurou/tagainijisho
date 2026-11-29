@@ -80,8 +80,8 @@ class RelativeDateEdit : public ElidedPushButton<QPushButton> {
 
     const RelativeDate &date() const { return _date; }
 
-    virtual bool eventFilter(QObject *obj, QEvent *event);
-    virtual void wheelEvent(QWheelEvent *event);
+    bool eventFilter(QObject *obj, QEvent *event) override;
+    void wheelEvent(QWheelEvent *event) override;
 
   protected slots:
     void togglePopup(bool status);

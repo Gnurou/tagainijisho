@@ -45,15 +45,16 @@ class EntryListView : public QTreeView {
     void rightClickNewList();
 
   protected:
-    virtual void startDrag(Qt::DropActions supportedActions);
-    virtual void selectionChanged(const QItemSelection &selected, const QItemSelection &deselected);
+    void startDrag(Qt::DropActions supportedActions) override;
+    void selectionChanged(const QItemSelection &selected,
+                          const QItemSelection &deselected) override;
 
   public:
     EntryListView(QWidget *parent = 0, EntryDelegateLayout *delegateLayout = 0,
                   bool viewOnly = false);
     EntriesViewHelper *helper() { return &_helper; }
 
-    virtual void setModel(QAbstractItemModel *model);
+    void setModel(QAbstractItemModel *model) override;
 
     bool smoothScrolling() const {
         return verticalScrollMode() == QAbstractItemView::ScrollPerPixel;
@@ -76,7 +77,7 @@ class EntryListView : public QTreeView {
     void editSelectedList();
     void deleteSelectedItems();
     void goUp();
-    void setRootIndex(const QModelIndex &idx);
+    void setRootIndex(const QModelIndex &idx) override;
 
   signals:
     void selectionHasChanged(const QItemSelection &selected, const QItemSelection &deselected);

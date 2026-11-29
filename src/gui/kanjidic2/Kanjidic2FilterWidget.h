@@ -47,17 +47,17 @@ class Kanjidic2FilterWidget : public SearchFilterWidget {
     QAction *allKyouku, *allJouyou;
 
   protected:
-    virtual void _reset();
-    virtual bool eventFilter(QObject *watched, QEvent *event);
+    void _reset() override;
+    bool eventFilter(QObject *watched, QEvent *event) override;
 
   public:
     Kanjidic2FilterWidget(QWidget *parent = 0);
 
-    virtual QString name() const { return "kanjidicoptions"; }
-    virtual QString currentTitle() const;
-    virtual QString currentCommand() const;
+    QString name() const override { return "kanjidicoptions"; }
+    QString currentTitle() const override;
+    QString currentCommand() const override;
 
-    virtual void updateFeatures();
+    void updateFeatures() override;
 
     int strokeCount() const { return _strokeCountSpinBox->value(); }
     void setStrokeCount(int value) { _strokeCountSpinBox->setValue(value); }

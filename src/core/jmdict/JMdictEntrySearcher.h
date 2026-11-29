@@ -44,17 +44,18 @@ class JMdictEntrySearcher : public QObject, public EntrySearcher {
     static QSet<QString> explicitlyRequestedMiscs() { return _explicitlyRequestedMiscs; }
 
     JMdictEntrySearcher();
-    virtual ~JMdictEntrySearcher() {}
+    ~JMdictEntrySearcher() override {}
 
-    virtual QueryBuilder::Column entryId() const {
+    QueryBuilder::Column entryId() const override {
         return QueryBuilder::Column("jmdict.entries", "id");
     }
 
-    virtual SearchCommand commandFromWord(const QString &word) const;
+    SearchCommand commandFromWord(const QString &word) const override;
 
-    virtual void buildStatement(QList<SearchCommand> &commands, QueryBuilder::Statement &statement);
-    virtual QueryBuilder::Column canSort(const QString &sort,
-                                         const QueryBuilder::Statement &statement);
+    void buildStatement(QList<SearchCommand> &commands,
+                        QueryBuilder::Statement &statement) override;
+    QueryBuilder::Column canSort(const QString &sort,
+                                 const QueryBuilder::Statement &statement) override;
 
     static PreferenceItem<QString> miscPropertiesFilter;
 };

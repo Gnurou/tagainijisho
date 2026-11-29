@@ -47,7 +47,7 @@ class JMdictFilterWidget : public SearchFilterWidget {
     void __onPropertyTriggered(QAction *action, QStringList &list, QPushButton *button);
 
   protected:
-    virtual void _reset();
+    void _reset() override;
     static QActionGroup *addCheckableProperties(const QMap<QString, QPair<QString, quint16>> &map,
                                                 QMenu *menu);
 
@@ -56,10 +56,10 @@ class JMdictFilterWidget : public SearchFilterWidget {
 
   public:
     JMdictFilterWidget(QWidget *parent = 0);
-    virtual QString name() const { return "jmdictoptions"; }
-    virtual QString currentTitle() const;
-    virtual QString currentCommand() const;
-    virtual void updateFeatures();
+    QString name() const override { return "jmdictoptions"; }
+    QString currentTitle() const override;
+    QString currentCommand() const override;
+    void updateFeatures() override;
 
     QString containedKanjis() const { return _containedKanjis->text(); }
     void setContainedKanjis(const QString &kanjis) { _containedKanjis->setText(kanjis); }

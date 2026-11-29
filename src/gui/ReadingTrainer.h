@@ -41,7 +41,7 @@ class ReadingTrainer : public QFrame {
 
   public:
     ReadingTrainer(QWidget *parent = 0);
-    ~ReadingTrainer();
+    ~ReadingTrainer() override;
 
     void newSession();
     static PreferenceItem<bool> showMeaning;

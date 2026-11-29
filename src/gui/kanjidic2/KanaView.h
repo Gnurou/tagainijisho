@@ -39,12 +39,13 @@ class KanaModel : public QAbstractTableModel {
 
   public:
     KanaModel(QObject *parent = 0);
-    int rowCount(const QModelIndex &parent = QModelIndex()) const;
-    int columnCount(const QModelIndex &parent = QModelIndex()) const;
-    QVariant headerData(int section, Qt::Orientation orientation, int role = Qt::DisplayRole) const;
-    QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const;
-    virtual Qt::ItemFlags flags(const QModelIndex &index) const;
-    virtual QMimeData *mimeData(const QModelIndexList &indexes) const;
+    int rowCount(const QModelIndex &parent = QModelIndex()) const override;
+    int columnCount(const QModelIndex &parent = QModelIndex()) const override;
+    QVariant headerData(int section, Qt::Orientation orientation,
+                        int role = Qt::DisplayRole) const override;
+    QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
+    Qt::ItemFlags flags(const QModelIndex &index) const override;
+    QMimeData *mimeData(const QModelIndexList &indexes) const override;
 
     bool showObsolete() const { return _showObsolete; }
     void setShowObsolete(bool show);
@@ -62,8 +63,9 @@ class KanaView : public QTableView {
     EntriesViewHelper _helper;
 
   protected:
-    virtual void selectionChanged(const QItemSelection &selected, const QItemSelection &deselected);
-    virtual void startDrag(Qt::DropActions supportedActions);
+    void selectionChanged(const QItemSelection &selected,
+                          const QItemSelection &deselected) override;
+    void startDrag(Qt::DropActions supportedActions) override;
     void updateLayout();
 
   public:

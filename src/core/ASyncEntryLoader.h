@@ -43,7 +43,7 @@ class ASyncEntryLoader : public ASyncEntryFinder {
 
   public:
     ASyncEntryLoader(DatabaseThread *dbConn);
-    virtual ~ASyncEntryLoader();
+    ~ASyncEntryLoader() override;
 
   signals:
     void result(EntryPointer result);

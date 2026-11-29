@@ -34,13 +34,13 @@ class EntryTypeFilterWidget : public SearchFilterWidget {
     QComboBox *_comboBox;
 
   protected:
-    virtual void _reset();
+    void _reset() override;
 
   public:
     EntryTypeFilterWidget(QWidget *parent = 0);
-    virtual QString name() const { return "entrytypeselector"; }
-    virtual QString currentTitle() const { return tr("Entry type filter"); }
-    virtual QString currentCommand() const;
+    QString name() const override { return "entrytypeselector"; }
+    QString currentTitle() const override { return tr("Entry type filter"); }
+    QString currentCommand() const override;
 
     int type() const { return _comboBox->currentIndex(); }
     void setType(int newType) { _comboBox->setCurrentIndex(newType); }

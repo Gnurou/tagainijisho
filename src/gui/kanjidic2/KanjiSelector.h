@@ -97,7 +97,7 @@ class KanjiSelector : public QFrame, protected Ui::KanjiSelector {
      */
     virtual QSet<uint> getCandidates(const QSet<uint> &selection);
     virtual void updateComplementsList(const QSet<uint> &selection, const QSet<uint> &candidates);
-    virtual void showEvent(QShowEvent *event);
+    void showEvent(QShowEvent *event) override;
 
   protected slots:
     virtual void onSelectionChanged();
@@ -105,7 +105,7 @@ class KanjiSelector : public QFrame, protected Ui::KanjiSelector {
     void updateAssociateFromSelection(QSet<uint> selection);
 
   public:
-    virtual ~KanjiSelector() {}
+    ~KanjiSelector() override {}
     virtual void reset() = 0;
     const QSet<QPair<uint, QString>> &currentComplements() const { return _currentComplements; }
     /**
@@ -144,7 +144,7 @@ class KanjiSelectorValidator : public QValidator {
   public:
     KanjiSelectorValidator(KanjiSelector *filter, QObject *parent = 0);
     KanjiSelector *filter() { return _filter; }
-    virtual State validate(QString &input, int &pos) const;
+    State validate(QString &input, int &pos) const override;
 };
 
 /**
@@ -153,16 +153,16 @@ class KanjiSelectorValidator : public QValidator {
 class RadicalKanjiSelector : public KanjiSelector {
     Q_OBJECT
   protected:
-    virtual QString getCandidatesQuery(const QSet<uint> &selection) const;
-    virtual QString getComplementsQuery(const QSet<uint> &selection,
-                                        const QSet<uint> &candidates) const;
+    QString getCandidatesQuery(const QSet<uint> &selection) const override;
+    QString getComplementsQuery(const QSet<uint> &selection,
+                                const QSet<uint> &candidates) const override;
     /// Returns the kanji associated with the given radical code
-    virtual QString complementRepr(uint kanji) const;
-    virtual uint complementCode(const QString &repr) const;
+    QString complementRepr(uint kanji) const override;
+    uint complementCode(const QString &repr) const override;
 
   public:
     RadicalKanjiSelector(QWidget *parent = 0) : KanjiSelector(parent) {}
-    virtual void reset();
+    void reset() override;
 };
 
 /**
@@ -171,13 +171,13 @@ class RadicalKanjiSelector : public KanjiSelector {
 class ComponentKanjiSelector : public KanjiSelector {
     Q_OBJECT
   protected:
-    virtual QString getCandidatesQuery(const QSet<uint> &selection) const;
-    virtual QString getComplementsQuery(const QSet<uint> &selection,
-                                        const QSet<uint> &candidates) const;
+    QString getCandidatesQuery(const QSet<uint> &selection) const override;
+    QString getComplementsQuery(const QSet<uint> &selection,
+                                const QSet<uint> &candidates) const override;
 
   public:
     ComponentKanjiSelector(QWidget *parent = 0);
-    virtual void reset();
+    void reset() override;
 };
 
 /**
@@ -215,7 +215,7 @@ class KanjiInputPopupAction : public QAction {
     QWidget *focusWidget;
 
   protected:
-    virtual bool eventFilter(QObject *obj, QEvent *event);
+    bool eventFilter(QObject *obj, QEvent *event) override;
 
   protected slots:
     void togglePopup(bool status);

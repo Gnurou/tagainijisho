@@ -146,11 +146,11 @@ void addToClipboard(const QString &text) {
 }
 
 struct StudyHandler : BatchHandler {
-    void apply(const EntryPointer &e) const { e->addToTraining(); }
+    void apply(const EntryPointer &e) const override { e->addToTraining(); }
 };
 
 struct CopyWritingHandler : BatchHandler {
-    void apply(const EntryPointer &e) const {
+    void apply(const EntryPointer &e) const override {
         const QStringList &writings(e->writings());
 
         if (writings.isEmpty())
@@ -161,7 +161,7 @@ struct CopyWritingHandler : BatchHandler {
 };
 
 struct CopyReadingHandler : BatchHandler {
-    void apply(const EntryPointer &e) const {
+    void apply(const EntryPointer &e) const override {
         const QStringList &readings(e->readings());
 
         if (readings.isEmpty())
@@ -184,19 +184,19 @@ void EntriesViewHelper::copyReading() {
 void EntriesViewHelper::studySelected() { applyOnSelection(StudyHandler()); }
 
 struct UnstudyHandler : BatchHandler {
-    void apply(const EntryPointer &e) const { e->removeFromTraining(); }
+    void apply(const EntryPointer &e) const override { e->removeFromTraining(); }
 };
 
 void EntriesViewHelper::unstudySelected() { applyOnSelection(UnstudyHandler()); }
 
 struct MarkAsKnownHandler : BatchHandler {
-    void apply(const EntryPointer &e) const { e->setAlreadyKnown(); }
+    void apply(const EntryPointer &e) const override { e->setAlreadyKnown(); }
 };
 
 void EntriesViewHelper::markAsKnown() { applyOnSelection(MarkAsKnownHandler()); }
 
 struct ResetTrainingHandler : BatchHandler {
-    void apply(const EntryPointer &e) const { e->resetScore(); }
+    void apply(const EntryPointer &e) const override { e->resetScore(); }
 };
 
 void EntriesViewHelper::resetTraining() { applyOnSelection(ResetTrainingHandler()); }
@@ -219,7 +219,7 @@ struct AddTagsListHandler : BatchHandler {
     const QStringList &_tags;
     AddTagsListHandler(const QStringList &tags) : _tags(tags) {}
 
-    void apply(const EntryPointer &e) const { e->addTags(_tags); }
+    void apply(const EntryPointer &e) const override { e->addTags(_tags); }
 };
 
 void EntriesViewHelper::addTags(const QStringList &tags) {

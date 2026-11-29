@@ -31,7 +31,7 @@ class StudyFilterWidget : public SearchFilterWidget {
     typedef enum { All = 0, Studied = 1, NonStudied = 2 } StudyFilter;
 
   protected:
-    virtual void _reset();
+    void _reset() override;
 
   private:
     QRadioButton *allEntriesButton, *studiedEntriesButton, *nonStudiedEntriesButton;
@@ -50,9 +50,9 @@ class StudyFilterWidget : public SearchFilterWidget {
 
   public:
     StudyFilterWidget(QWidget *parent = 0);
-    virtual QString name() const { return "studyoptions"; }
-    virtual QString currentTitle() const;
-    virtual QString currentCommand() const;
+    QString name() const override { return "studyoptions"; }
+    QString currentTitle() const override;
+    QString currentCommand() const override;
 
     int studyState() const;
     void setStudyState(int state);

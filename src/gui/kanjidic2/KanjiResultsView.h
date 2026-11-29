@@ -40,11 +40,11 @@ class KanjiResultsView : public QGraphicsView {
 
   protected slots:
     void onSelectionChanged();
-    void wheelEvent(QWheelEvent *event);
+    void wheelEvent(QWheelEvent *event) override;
 
   public:
     KanjiResultsView(QWidget *parent = 0);
-    virtual QSize sizeHint() const;
+    QSize sizeHint() const override;
     void clear();
     QGraphicsScene *scene() { return &_scene; }
 

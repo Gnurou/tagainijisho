@@ -36,13 +36,13 @@ class TagsFilterWidget : public SearchFilterWidget {
     void untaggedBoxToggled(bool status);
 
   protected:
-    virtual void _reset();
+    void _reset() override;
 
   public:
     TagsFilterWidget(QWidget *parent = 0);
-    virtual QString name() const { return "tagssearch"; }
-    virtual QString currentTitle() const;
-    virtual QString currentCommand() const;
+    QString name() const override { return "tagssearch"; }
+    QString currentTitle() const override;
+    QString currentCommand() const override;
 
     QString tags() const { return lineInput->text(); }
     void setTags(const QString &tags);

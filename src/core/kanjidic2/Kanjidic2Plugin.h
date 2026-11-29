@@ -40,16 +40,16 @@ class Kanjidic2Plugin : public Plugin {
 
   public:
     Kanjidic2Plugin();
-    virtual ~Kanjidic2Plugin();
+    ~Kanjidic2Plugin() override;
     static Kanjidic2Plugin *instance() { return _instance; }
     const QString &dbFile() const { return _dbFile; }
     const QString &kanjidic2Version() const { return _kanjidic2Version; }
     const QString &kanjiVGVersion() const { return _kanjiVGVersion; }
-    virtual QString pluginInfo() const;
+    QString pluginInfo() const override;
     const QMap<QString, QString> &attachedDBs() const { return _attachedDBs; }
 
-    virtual bool onRegister();
-    virtual bool onUnregister();
+    bool onRegister() override;
+    bool onUnregister() override;
 };
 
 #endif

@@ -38,12 +38,15 @@ class EntryNotesModel : public QAbstractListModel {
     EntryNotesModel(Entry &entry, QObject *parent = 0)
         : QAbstractListModel(parent), _entry(entry) {}
 
-    int rowCount(const QModelIndex &parent = QModelIndex()) const { return _entry.notes().size(); }
-    QVariant data(const QModelIndex &index, int role) const;
-    QVariant headerData(int section, Qt::Orientation orientation, int role = Qt::DisplayRole) const;
-    bool setData(const QModelIndex &index, const QVariant &value, int role = Qt::EditRole);
-    bool insertRows(int row, int count, const QModelIndex &parent = QModelIndex());
-    bool removeRows(int row, int count, const QModelIndex &parent = QModelIndex());
+    int rowCount(const QModelIndex &parent = QModelIndex()) const override {
+        return _entry.notes().size();
+    }
+    QVariant data(const QModelIndex &index, int role) const override;
+    QVariant headerData(int section, Qt::Orientation orientation,
+                        int role = Qt::DisplayRole) const override;
+    bool setData(const QModelIndex &index, const QVariant &value, int role = Qt::EditRole) override;
+    bool insertRows(int row, int count, const QModelIndex &parent = QModelIndex()) override;
+    bool removeRows(int row, int count, const QModelIndex &parent = QModelIndex()) override;
 
     Entry &entry() { return _entry; }
 };
@@ -52,8 +55,8 @@ class EditEntryNotesDialogEntryDelegate : public QStyledItemDelegate {
     Q_OBJECT
   public:
     EditEntryNotesDialogEntryDelegate(QObject *parent = 0) : QStyledItemDelegate(parent) {}
-    virtual QString displayText(const QVariant &value, const QLocale &locale) const;
-    QSize sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const;
+    QString displayText(const QVariant &value, const QLocale &locale) const override;
+    QSize sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const override;
 };
 
 class EditEntryNotesDialog : public QDialog {
@@ -75,9 +78,9 @@ class EditEntryNotesDialog : public QDialog {
 
   public:
     EditEntryNotesDialog(Entry &entry, QWidget *parent = 0);
-    ~EditEntryNotesDialog();
+    ~EditEntryNotesDialog() override;
 
-    virtual void closeEvent(QCloseEvent *event);
+    void closeEvent(QCloseEvent *event) override;
 };
 
 #endif

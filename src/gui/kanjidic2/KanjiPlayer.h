@@ -66,8 +66,8 @@ class KanjiPlayer : public QWidget {
      * Render the state of the animation into _picture
      */
     void renderCurrentState();
-    virtual void paintEvent(QPaintEvent *event);
-    virtual bool eventFilter(QObject *obj, QEvent *event);
+    void paintEvent(QPaintEvent *event) override;
+    bool eventFilter(QObject *obj, QEvent *event) override;
     void updateStrokesCountLabel();
     void updateActionsState();
 

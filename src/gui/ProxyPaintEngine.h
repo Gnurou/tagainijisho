@@ -34,23 +34,23 @@ class ProxyPaintEngine : public QPaintEngine {
 
   public:
     ProxyPaintEngine(QPaintDevice *target);
-    virtual ~ProxyPaintEngine();
+    ~ProxyPaintEngine() override;
 
     QPainter *proxyPainter() { return &_painter; }
 
-    virtual bool begin(QPaintDevice *pdev);
-    virtual bool end();
+    bool begin(QPaintDevice *pdev) override;
+    bool end() override;
 
-    virtual void drawImage(const QRectF &rectangle, const QImage &image, const QRectF &sr,
-                           Qt::ImageConversionFlags flags = Qt::AutoColor);
-    virtual void drawPixmap(const QRectF &r, const QPixmap &pm, const QRectF &sr);
-    virtual void drawPath(const QPainterPath &path);
-    virtual void drawPoints(const QPointF *points, int pointCount);
-    virtual void drawPolygon(const QPointF *points, int pointCount, PolygonDrawMode mode);
-    virtual void drawTextItem(const QPointF &p, const QTextItem &textItem);
-    virtual void drawTiledPixmap(const QRectF &rect, const QPixmap &pixmap, const QPointF &p);
-    virtual Type type() const;
-    virtual void updateState(const QPaintEngineState &state);
+    void drawImage(const QRectF &rectangle, const QImage &image, const QRectF &sr,
+                   Qt::ImageConversionFlags flags = Qt::AutoColor) override;
+    void drawPixmap(const QRectF &r, const QPixmap &pm, const QRectF &sr) override;
+    void drawPath(const QPainterPath &path) override;
+    void drawPoints(const QPointF *points, int pointCount) override;
+    void drawPolygon(const QPointF *points, int pointCount, PolygonDrawMode mode) override;
+    void drawTextItem(const QPointF &p, const QTextItem &textItem) override;
+    void drawTiledPixmap(const QRectF &rect, const QPixmap &pixmap, const QPointF &p) override;
+    Type type() const override;
+    void updateState(const QPaintEngineState &state) override;
 };
 
 #endif

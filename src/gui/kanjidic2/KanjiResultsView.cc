@@ -39,15 +39,15 @@ class KanjiGraphicsItem : public QGraphicsSimpleTextItem {
         setAcceptHoverEvents(true);
     }
 
-    virtual ~KanjiGraphicsItem() {}
+    ~KanjiGraphicsItem() override {}
 
   protected:
-    virtual void hoverEnterEvent(QGraphicsSceneHoverEvent *event) {
+    void hoverEnterEvent(QGraphicsSceneHoverEvent *event) override {
         Kanjidic2EntryFormatter::instance().showToolTip(KanjiEntryRef(text()).get(),
                                                         QCursor::pos());
     }
 
-    virtual void hoverLeaveEvent(QGraphicsSceneHoverEvent *event) { QToolTip::hideText(); }
+    void hoverLeaveEvent(QGraphicsSceneHoverEvent *event) override { QToolTip::hideText(); }
 };
 
 KanjiResultsView::KanjiResultsView(QWidget *parent) : QGraphicsView(parent), _scene() {

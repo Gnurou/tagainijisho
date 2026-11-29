@@ -41,17 +41,17 @@ class BookletPrintEngine : public QPrintEngine, public ProxyPaintEngine {
 
   public:
     BookletPrintEngine(QPrinter *printer);
-    virtual ~BookletPrintEngine();
+    ~BookletPrintEngine() override;
 
-    virtual bool abort();
-    virtual int metric(QPaintDevice::PaintDeviceMetric id) const;
-    virtual bool newPage();
-    virtual QPrinter::PrinterState printerState() const;
-    virtual QVariant property(PrintEnginePropertyKey key) const;
-    virtual void setProperty(PrintEnginePropertyKey key, const QVariant &value);
+    bool abort() override;
+    int metric(QPaintDevice::PaintDeviceMetric id) const override;
+    bool newPage() override;
+    QPrinter::PrinterState printerState() const override;
+    QVariant property(PrintEnginePropertyKey key) const override;
+    void setProperty(PrintEnginePropertyKey key, const QVariant &value) override;
 
-    virtual bool begin(QPaintDevice *pdev);
-    virtual bool end();
+    bool begin(QPaintDevice *pdev) override;
+    bool end() override;
 };
 
 #endif

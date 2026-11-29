@@ -43,8 +43,8 @@ class SavedSearchTreeItem : public QTreeWidgetItem {
   public:
     SavedSearchTreeItem(int setId, int position, bool isFolder, const QString &label);
     SavedSearchTreeItem(const SavedSearchTreeItem &other);
-    virtual ~SavedSearchTreeItem();
-    void setData(int column, int role, const QVariant &value);
+    ~SavedSearchTreeItem() override;
+    void setData(int column, int role, const QVariant &value) override;
     int setId() const { return _setId; }
     int position() const { return _position; }
     void setPosition(int newPos) { _position = newPos; }
@@ -64,12 +64,12 @@ class SavedSearchesTreeWidget : public QTreeWidget {
     SavedSearchesTreeWidget(QWidget *parent = 0);
 
   protected:
-    virtual void dropEvent(QDropEvent *event);
-    virtual QStringList mimeTypes() const { return _mimeTypes; }
-    virtual bool dropMimeData(QTreeWidgetItem *parent, int index, const QMimeData *data,
-                              Qt::DropAction action);
+    void dropEvent(QDropEvent *event) override;
+    QStringList mimeTypes() const override { return _mimeTypes; }
+    bool dropMimeData(QTreeWidgetItem *parent, int index, const QMimeData *data,
+                      Qt::DropAction action) override;
     virtual QMimeData *mimeData(const QList<QTreeWidgetItem *> items) const;
-    virtual void contextMenuEvent(QContextMenuEvent *event);
+    void contextMenuEvent(QContextMenuEvent *event) override;
     void deleteSavedSearch(SavedSearchTreeItem *item);
     void populateFolder(SavedSearchTreeItem *parent) const;
 

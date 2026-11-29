@@ -39,11 +39,11 @@ class KanjiComponentWidget : public QWidget {
     ConstKanjidic2EntryPointer _kanji;
 
   protected:
-    virtual void paintEvent(QPaintEvent *event);
+    void paintEvent(QPaintEvent *event) override;
 
   public:
     KanjiComponentWidget(QWidget *parent = 0);
-    virtual QSize sizeHint() const;
+    QSize sizeHint() const override;
     void setComponent(const KanjiComponent *component);
     const KanjiComponent *component() const { return _component; }
     const ConstKanjidic2EntryPointer &kanji() const { return _kanji; }
@@ -61,9 +61,9 @@ class KanjiPopup : public QFrame, public Ui::KanjiPopup {
     void setComponentsLabelText(int highlightPos = -1);
 
   protected:
-    bool eventFilter(QObject *obj, QEvent *event);
-    virtual void mousePressEvent(QMouseEvent *event);
-    virtual void mouseMoveEvent(QMouseEvent *event);
+    bool eventFilter(QObject *obj, QEvent *event) override;
+    void mousePressEvent(QMouseEvent *event) override;
+    void mouseMoveEvent(QMouseEvent *event) override;
 
   private slots:
     void showKanji(const Kanjidic2EntryPointer &entry);
@@ -79,7 +79,7 @@ class KanjiPopup : public QFrame, public Ui::KanjiPopup {
 
   public:
     KanjiPopup(QWidget *parent = 0);
-    ~KanjiPopup();
+    ~KanjiPopup() override;
 
     void display(const Kanjidic2EntryPointer &entry);
 

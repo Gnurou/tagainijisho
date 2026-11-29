@@ -32,9 +32,9 @@ class Kanjidic2EntryLoader : public EntryLoader {
 
   public:
     Kanjidic2EntryLoader();
-    virtual ~Kanjidic2EntryLoader() {}
+    ~Kanjidic2EntryLoader() override {}
 
-    virtual Entry *loadEntry(EntryId id);
+    Entry *loadEntry(EntryId id) override;
 };
 
 #endif

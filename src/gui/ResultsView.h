@@ -44,12 +44,13 @@ class ResultsView : public QListView {
     QAction *selectAllAction;
     SmoothScroller _charm;
 
-    void contextMenuEvent(QContextMenuEvent *event);
-    virtual void startDrag(Qt::DropActions supportedActions);
+    void contextMenuEvent(QContextMenuEvent *event) override;
+    void startDrag(Qt::DropActions supportedActions) override;
     /**
      * Reimplemented to emit the listSelectionChanged signal
      */
-    void selectionChanged(const QItemSelection &selected, const QItemSelection &deselected);
+    void selectionChanged(const QItemSelection &selected,
+                          const QItemSelection &deselected) override;
 
   public:
     ResultsView(QWidget *parent = 0, EntryDelegateLayout *delegateLayout = 0,

@@ -43,7 +43,7 @@ class EntryFormatter : public QObject {
 
     EntryFormatter(const QString &_cssFile = "", const QString &_htmlFile = "",
                    QObject *parent = 0);
-    virtual ~EntryFormatter() {}
+    ~EntryFormatter() override {}
 
     typedef enum { Romaji, Kanji, Kana } formatType;
     QString formatString(const QString &str, formatType type) const;

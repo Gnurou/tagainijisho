@@ -23,17 +23,18 @@
 class Kanjidic2EntrySearcher : public EntrySearcher {
   public:
     Kanjidic2EntrySearcher();
-    virtual ~Kanjidic2EntrySearcher() {}
+    ~Kanjidic2EntrySearcher() override {}
 
-    virtual QueryBuilder::Column entryId() const {
+    QueryBuilder::Column entryId() const override {
         return QueryBuilder::Column("kanjidic2.entries", "id");
     }
 
-    virtual SearchCommand commandFromWord(const QString &word) const;
+    SearchCommand commandFromWord(const QString &word) const override;
 
-    virtual void buildStatement(QList<SearchCommand> &commands, QueryBuilder::Statement &statement);
-    virtual QueryBuilder::Column canSort(const QString &sort,
-                                         const QueryBuilder::Statement &statement);
+    void buildStatement(QList<SearchCommand> &commands,
+                        QueryBuilder::Statement &statement) override;
+    QueryBuilder::Column canSort(const QString &sort,
+                                 const QueryBuilder::Statement &statement) override;
 };
 
 #endif

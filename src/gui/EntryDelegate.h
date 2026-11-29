@@ -93,9 +93,9 @@ class EntryDelegate : public QStyledItemDelegate {
 
   public:
     EntryDelegate(EntryDelegateLayout *dLayout, QObject *parent = 0);
-    QSize sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const;
-    virtual void paint(QPainter *painter, const QStyleOptionViewItem &option,
-                       const QModelIndex &index) const;
+    QSize sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const override;
+    void paint(QPainter *painter, const QStyleOptionViewItem &option,
+               const QModelIndex &index) const override;
 
     static const quint8 TAGS_ICON = 1;
     static const quint8 NOTES_ICON = 2;

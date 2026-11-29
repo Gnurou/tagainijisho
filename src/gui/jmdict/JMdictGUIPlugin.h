@@ -48,15 +48,15 @@ class JMdictGUIPlugin : public QObject, public Plugin {
     static PreferenceItem<bool> furiganasForTraining;
 
     JMdictGUIPlugin();
-    virtual ~JMdictGUIPlugin();
-    bool onRegister();
-    bool onUnregister();
+    ~JMdictGUIPlugin() override;
+    bool onRegister() override;
+    bool onUnregister() override;
 };
 
 class JMdictLinkHandler : public DetailedViewLinkHandler {
   public:
     JMdictLinkHandler();
-    void handleUrl(const QUrl &url, DetailedView *view);
+    void handleUrl(const QUrl &url, DetailedView *view) override;
 };
 
 #endif // JMDICTGUIPLUGIN_H

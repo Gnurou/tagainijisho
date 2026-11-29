@@ -28,13 +28,13 @@ class JLPTFilterWidget : public SearchFilterWidget {
     QCheckBox *JLPTN5CheckBox, *JLPTN4CheckBox, *JLPTN3CheckBox, *JLPTN2CheckBox, *JLPTN1CheckBox;
 
   protected:
-    virtual void _reset();
+    void _reset() override;
 
   public:
     JLPTFilterWidget(QWidget *parent = 0);
-    virtual QString name() const { return "jlptoptions"; }
-    virtual QString currentTitle() const;
-    virtual QString currentCommand() const;
+    QString name() const override { return "jlptoptions"; }
+    QString currentTitle() const override;
+    QString currentCommand() const override;
 
     /**
      * Returns the list of currently checked levels. The returned

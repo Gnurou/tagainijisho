@@ -83,8 +83,8 @@ class GeneralPreferences : public PreferencesWindowCategory, private Ui::General
     static const QList<QPair<QString, QString>> langs;
 
   public slots:
-    void applySettings();
-    void refresh();
+    void applySettings() override;
+    void refresh() override;
 
     void onCheckUpdatesChecked(int checked);
     void updateNextCheckLabel();
@@ -145,8 +145,8 @@ class ResultsViewPreferences : public PreferencesWindowCategory,
     void onSmoothScrollingToggled(bool value) { _view->setSmoothScrolling(value); }
 
   public slots:
-    void applySettings();
-    void refresh();
+    void applySettings() override;
+    void refresh() override;
 
   public:
     ResultsViewPreferences(QWidget *parent = 0);
@@ -167,8 +167,8 @@ class ListsViewPreferences : public PreferencesWindowCategory, private Ui::Lists
     ListsViewPreferences(QWidget *parent = 0);
 
   public slots:
-    void applySettings();
-    void refresh();
+    void applySettings() override;
+    void refresh() override;
 };
 
 class PreferencesDetailedViewExample : public DetailedView {
@@ -202,9 +202,9 @@ class DetailedViewPreferences : public PreferencesWindowCategory,
     void onSmoothScrollingToggled(bool value) { this->detailedExample->setSmoothScrolling(value); }
 
   public slots:
-    void applySettings();
-    void refresh();
-    void updateUI();
+    void applySettings() override;
+    void refresh() override;
+    void updateUI() override;
 
   public:
     DetailedViewPreferences(QWidget *parent = 0);

@@ -141,7 +141,7 @@ struct SetTagsHandler : BatchHandler {
     const QStringList &_tags;
     SetTagsHandler(const QStringList &tags) : _tags(tags) {}
 
-    void apply(const EntryPointer &e) const { e->setTags(_tags); }
+    void apply(const EntryPointer &e) const override { e->setTags(_tags); }
 };
 
 bool TagsDialogs::setTagsDialog(const QList<EntryPointer> &entries, QWidget *parent) {
@@ -206,7 +206,7 @@ struct AddTagsHandler : BatchHandler {
     const QStringList &_tags;
     AddTagsHandler(const QStringList &tags) : _tags(tags) {}
 
-    void apply(const EntryPointer &e) const { e->addTags(_tags); }
+    void apply(const EntryPointer &e) const override { e->addTags(_tags); }
 };
 
 bool TagsDialogs::addTagsDialog(const QList<EntryPointer> &entries, QWidget *parent) {

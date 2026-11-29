@@ -37,17 +37,17 @@ class SmoothScroller : public QObject {
     int _dest, _steps;
 
   protected:
-    void timerEvent(QTimerEvent *event);
+    void timerEvent(QTimerEvent *event) override;
   protected slots:
     void scrollBarReleased();
     void scrollBarValueChanged(int value);
 
   public:
     SmoothScroller(QObject *parent = 0);
-    ~SmoothScroller();
+    ~SmoothScroller() override;
     void activateOn(QAbstractScrollArea *scrollArea);
     void deactivate();
-    bool eventFilter(QObject *src, QEvent *event);
+    bool eventFilter(QObject *src, QEvent *event) override;
 };
 
 #endif

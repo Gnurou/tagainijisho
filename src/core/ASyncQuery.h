@@ -47,7 +47,7 @@ class ASyncQuery : public QObject {
 
   public:
     ASyncQuery(DatabaseThread *dbConn);
-    virtual ~ASyncQuery();
+    ~ASyncQuery() override;
     /// Returns the last error raised by this query
     const SQLite::Error &lastError() { return _query.lastError(); }
 
@@ -162,7 +162,7 @@ class ThreadedDatabaseConnection : public QObject {
     ThreadedDatabaseConnection();
 
   public:
-    virtual ~ThreadedDatabaseConnection();
+    ~ThreadedDatabaseConnection() override;
 
     /**
      * Connect to the database file given as parameter. Returns true in case
@@ -197,11 +197,11 @@ class DatabaseThread : public QThread {
     ThreadedDatabaseConnection *_connection;
 
   protected:
-    virtual void run();
+    void run() override;
 
   public:
     DatabaseThread();
-    virtual ~DatabaseThread();
+    ~DatabaseThread() override;
     ThreadedDatabaseConnection *connection() { return _connection; }
 
     static const QSet<DatabaseThread *> &instances() { return _instances; }

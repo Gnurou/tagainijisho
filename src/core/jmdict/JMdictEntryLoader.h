@@ -29,9 +29,9 @@ class JMdictEntryLoader : public EntryLoader {
 
   public:
     JMdictEntryLoader();
-    virtual ~JMdictEntryLoader();
+    ~JMdictEntryLoader() override;
 
-    virtual Entry *loadEntry(EntryId id);
+    Entry *loadEntry(EntryId id) override;
 };
 
 #endif

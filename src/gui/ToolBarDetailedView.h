@@ -31,9 +31,9 @@ class EntryDragButton : public QToolButton {
     QPoint _dragPos;
 
   protected:
-    virtual void mousePressEvent(QMouseEvent *e);
-    virtual void mouseMoveEvent(QMouseEvent *e);
-    virtual void mouseReleaseEvent(QMouseEvent *e);
+    void mousePressEvent(QMouseEvent *e) override;
+    void mouseMoveEvent(QMouseEvent *e) override;
+    void mouseReleaseEvent(QMouseEvent *e) override;
 
   protected slots:
     void onViewEntryChanged(Entry *newEntry);

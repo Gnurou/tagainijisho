@@ -29,7 +29,7 @@ class JMdictYesNoTrainer : public YesNoTrainer {
 
   public:
     JMdictYesNoTrainer(QWidget *parent);
-    virtual void setTrainingMode(TrainingMode mode);
+    void setTrainingMode(TrainingMode mode) override;
 
   public slots:
     void onShowFuriganasChecked(bool checked);

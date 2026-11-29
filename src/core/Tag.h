@@ -37,9 +37,9 @@ class TagsListModel : public QAbstractListModel {
 
   public:
     TagsListModel(QObject *parent = 0) : QAbstractListModel(parent) {}
-    virtual ~TagsListModel() {}
-    int rowCount(const QModelIndex &parent = QModelIndex()) const { return _data.size(); }
-    QVariant data(const QModelIndex &index, int role) const;
+    ~TagsListModel() override {}
+    int rowCount(const QModelIndex &parent = QModelIndex()) const override { return _data.size(); }
+    QVariant data(const QModelIndex &index, int role) const override;
     bool contains(const QString &str) const { return _data.contains(str, Qt::CaseInsensitive); }
     bool containsMatch(const QString &str) const {
         return _data.indexOf(

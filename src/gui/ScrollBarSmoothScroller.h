@@ -22,7 +22,7 @@ class ScrollBarSmoothScroller : public QObject {
 
   protected:
     /// Used to process scroll events on the scrollbar
-    virtual bool eventFilter(QObject *watched, QEvent *event);
+    bool eventFilter(QObject *watched, QEvent *event) override;
 
   public:
     ScrollBarSmoothScroller(QObject *parent = 0);

@@ -32,15 +32,15 @@ class JMdictEntryFormatter : public EntryFormatter {
 
   protected:
     JMdictEntryFormatter(QObject *parent = 0);
-    virtual ~JMdictEntryFormatter() {}
+    ~JMdictEntryFormatter() override {}
 
   public:
     static JMdictEntryFormatter &instance();
 
-    virtual QString shortDesc(const ConstEntryPointer &entry) const;
+    QString shortDesc(const ConstEntryPointer &entry) const override;
 
-    virtual void draw(const ConstEntryPointer &entry, QPainter &painter, const QRectF &rectangle,
-                      QRectF &usedSpace, const QFont &textFont = QFont()) const {
+    void draw(const ConstEntryPointer &entry, QPainter &painter, const QRectF &rectangle,
+              QRectF &usedSpace, const QFont &textFont = QFont()) const override {
         drawCustom(entry, painter, rectangle, usedSpace, textFont);
     }
     void drawCustom(const ConstEntryPointer &entry, QPainter &painter, const QRectF &rectangle,
@@ -77,8 +77,8 @@ class JMdictEntryFormatter : public EntryFormatter {
     static PreferenceItem<QString> exampleSentencesService;
 
   public slots:
-    virtual QString formatHeadFurigana(const ConstEntryPointer &entry) const;
-    virtual QString formatHead(const ConstEntryPointer &entry) const;
+    QString formatHeadFurigana(const ConstEntryPointer &entry) const override;
+    QString formatHead(const ConstEntryPointer &entry) const override;
     virtual QString formatAltReadings(const ConstEntryPointer &entry) const;
     virtual QString formatAltWritings(const ConstEntryPointer &entry) const;
     virtual QString formatSenses(const ConstEntryPointer &entry) const;
@@ -110,8 +110,8 @@ class FindVerbBuddyJob : public DetailedViewJob {
   public:
     FindVerbBuddyJob(const ConstJMdictEntryPointer &verb, const QString &pos,
                      const QTextCursor &cursor);
-    virtual void result(EntryPointer entry);
-    virtual void completed();
+    void result(EntryPointer entry) override;
+    void completed() override;
 };
 
 class FindHomophonesJob : public DetailedViewJob {
@@ -122,8 +122,8 @@ class FindHomophonesJob : public DetailedViewJob {
   public:
     FindHomophonesJob(const ConstJMdictEntryPointer &entry, int maxToDisplay, bool studiedOnly,
                       const QTextCursor &cursor);
-    virtual void firstResult();
-    virtual void result(EntryPointer entry);
+    void firstResult() override;
+    void result(EntryPointer entry) override;
 };
 
 class FindHomographsJob : public DetailedViewJob {
@@ -134,8 +134,8 @@ class FindHomographsJob : public DetailedViewJob {
   public:
     FindHomographsJob(const ConstJMdictEntryPointer &entry, int maxToDisplay, bool studiedOnly,
                       const QTextCursor &cursor);
-    virtual void firstResult();
-    virtual void result(EntryPointer entry);
+    void firstResult() override;
+    void result(EntryPointer entry) override;
 };
 
 #endif

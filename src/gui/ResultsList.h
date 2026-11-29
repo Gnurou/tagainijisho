@@ -50,15 +50,16 @@ class ResultsList : public QAbstractListModel {
 
   public:
     ResultsList(QObject *parent = 0);
-    ~ResultsList();
+    ~ResultsList() override;
 
-    int rowCount(const QModelIndex &parent = QModelIndex()) const { return nbResults(); }
+    int rowCount(const QModelIndex &parent = QModelIndex()) const override { return nbResults(); }
     int nbResults() const { return entries.size(); }
-    QVariant data(const QModelIndex &index, int role) const;
-    QVariant headerData(int section, Qt::Orientation orientation, int role = Qt::DisplayRole) const;
+    QVariant data(const QModelIndex &index, int role) const override;
+    QVariant headerData(int section, Qt::Orientation orientation,
+                        int role = Qt::DisplayRole) const override;
 
-    Qt::ItemFlags flags(const QModelIndex &index) const;
-    virtual QMimeData *mimeData(const QModelIndexList &indexes) const;
+    Qt::ItemFlags flags(const QModelIndex &index) const override;
+    QMimeData *mimeData(const QModelIndexList &indexes) const override;
 
   public slots:
     void search(const QueryBuilder &qBuilder);

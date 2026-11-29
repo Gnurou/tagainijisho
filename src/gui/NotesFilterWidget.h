@@ -31,13 +31,13 @@ class NotesFilterWidget : public SearchFilterWidget {
     void onTextChanged(const QString &newText);
 
   protected:
-    virtual void _reset();
+    void _reset() override;
 
   public:
     NotesFilterWidget(QWidget *parent = 0);
-    virtual QString name() const { return "notessearch"; }
-    virtual QString currentTitle() const;
-    virtual QString currentCommand() const;
+    QString name() const override { return "notessearch"; }
+    QString currentTitle() const override;
+    QString currentCommand() const override;
 
     QString notes() const { return words->text(); }
     void setNotes(const QString &notes);

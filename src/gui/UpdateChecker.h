@@ -31,7 +31,7 @@ class UpdateChecker : public QObject {
   public:
     UpdateChecker(const QString &versionURL, QObject *parent = 0);
     void checkForUpdates(bool beta = false);
-    virtual ~UpdateChecker();
+    ~UpdateChecker() override;
 
   private slots:
     void finished(QNetworkReply *);

@@ -43,13 +43,13 @@ class TextFilterWidget : public SearchFilterWidget {
     void onRomajiChanged(bool state);
 
   protected:
-    virtual void _reset();
+    void _reset() override;
 
   public:
     TextFilterWidget(QWidget *parent = 0);
-    virtual QString name() const { return "searchtext"; }
-    virtual QString currentTitle() const;
-    virtual QString currentCommand() const { return text(); }
+    QString name() const override { return "searchtext"; }
+    QString currentTitle() const override;
+    QString currentCommand() const override { return text(); }
     QComboBox *searchField() { return _searchField; }
 
     QString text() const { return _searchField->lineEdit()->text(); }

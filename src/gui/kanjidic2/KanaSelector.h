@@ -31,7 +31,7 @@ class KanaSelector : public QWidget, private Ui::KanaSelector {
 
   public:
     explicit KanaSelector(QWidget *parent = 0);
-    ~KanaSelector();
+    ~KanaSelector() override;
 
     KanaView *kanaView() { return _kanaView; }
 };

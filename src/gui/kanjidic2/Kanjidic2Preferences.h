@@ -38,7 +38,7 @@ class Kanjidic2Preferences : public PreferencesWindowCategory, private Ui::Kanji
     KanaView *_kanaSelectorPreview;
 
   protected:
-    virtual bool eventFilter(QObject *obj, QEvent *event);
+    bool eventFilter(QObject *obj, QEvent *event) override;
 
   protected slots:
     void updatePrintPreview();
@@ -47,8 +47,8 @@ class Kanjidic2Preferences : public PreferencesWindowCategory, private Ui::Kanji
     void onSizeChanged(int newSize);
 
   public slots:
-    void applySettings();
-    void refresh();
+    void applySettings() override;
+    void refresh() override;
 
   public:
     Q_INVOKABLE Kanjidic2Preferences(QWidget *parent = 0);

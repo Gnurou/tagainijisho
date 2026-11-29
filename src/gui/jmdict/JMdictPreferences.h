@@ -31,15 +31,15 @@ class JMdictPreferences : public PreferencesWindowCategory, private Ui::JMdictPr
     ConstJMdictEntryPointer previewEntry;
 
   protected:
-    virtual bool eventFilter(QObject *obj, QEvent *event);
+    bool eventFilter(QObject *obj, QEvent *event) override;
 
   protected slots:
     void onFilterButtonClicked();
     void onUnFilterButtonClicked();
 
   public slots:
-    void applySettings();
-    void refresh();
+    void applySettings() override;
+    void refresh() override;
     void updatePrintPreview();
 
   public:

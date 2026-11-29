@@ -40,7 +40,7 @@ class ASyncEntryFinder : public ASyncQuery {
 
   public:
     ASyncEntryFinder(DatabaseThread *dbConn);
-    virtual ~ASyncEntryFinder();
+    ~ASyncEntryFinder() override;
 
   signals:
     void result(const EntryRef &result);

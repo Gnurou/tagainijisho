@@ -98,8 +98,8 @@ QMap<QString, SQLite::Query> insertMeaningTextQueries;
 class Kanjidic2DBParser : public Kanjidic2Parser {
   public:
     Kanjidic2DBParser(const QStringList &languages) : Kanjidic2Parser(languages) {}
-    virtual bool onItemParsed(Kanjidic2Item &kanji);
-    virtual bool onDTD(const QString &dtd);
+    bool onItemParsed(Kanjidic2Item &kanji) override;
+    bool onDTD(const QString &dtd) override;
     bool updateJLPTLevel(const QString &fName, int level);
     bool updateJLPTLevels();
 
@@ -266,7 +266,7 @@ bool Kanjidic2DBParser::updateJLPTLevels() {
 
 class KanjiVGDBParser : public KanjiVGParser {
   public:
-    virtual bool onItemParsed(KanjiVGItem &kanji);
+    bool onItemParsed(KanjiVGItem &kanji) override;
 
   private:
     QSet<int> parsedKanji;

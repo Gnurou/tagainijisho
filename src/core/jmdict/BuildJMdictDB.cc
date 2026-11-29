@@ -76,7 +76,7 @@ class JMdictDBParser : public JMdictParser {
         srcDir = sourceDirectory;
         dstDir = destinationDirectory;
     }
-    virtual bool onItemParsed(const JMdictItem &entry);
+    bool onItemParsed(const JMdictItem &entry) override;
     bool createMainDatabase();
     bool createMainTables();
     bool createMainIndexes();

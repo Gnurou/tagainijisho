@@ -142,7 +142,7 @@ class Kanjidic2Entry : public Entry {
                    const QString &dictionaries = "");
 
   public:
-    virtual ~Kanjidic2Entry() {}
+    ~Kanjidic2Entry() override {}
 
     /**
      * Returns whether this kanji was present in the database.
@@ -187,10 +187,10 @@ class Kanjidic2Entry : public Entry {
     int heisig() const { return _heisig; }
     QString meaningsString() const;
 
-    virtual QStringList writings() const;
-    virtual QStringList readings() const;
-    virtual QStringList meanings() const;
-    virtual QString name() const { return kanji(); }
+    QStringList writings() const override;
+    QStringList readings() const override;
+    QStringList meanings() const override;
+    QString name() const override { return kanji(); }
 
     QStringList onyomiReadings() const;
     QStringList kunyomiReadings() const;

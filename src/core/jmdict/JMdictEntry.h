@@ -125,7 +125,7 @@ class JMdictEntry : public Entry {
     JMdictEntry(EntryId id);
 
   public:
-    virtual ~JMdictEntry();
+    ~JMdictEntry() override;
 
     const QList<KanjiReading> &getKanjiReadings() const { return kanjis; }
     bool hasKanjiReadings() const { return (!kanjis.isEmpty()); }
@@ -142,11 +142,11 @@ class JMdictEntry : public Entry {
 
     qint8 jlpt() const { return _jlpt; }
 
-    QString mainRepr() const;
+    QString mainRepr() const override;
 
-    virtual QStringList writings() const;
-    virtual QStringList readings() const;
-    virtual QStringList meanings() const;
+    QStringList writings() const override;
+    QStringList readings() const override;
+    QStringList meanings() const override;
 
     /**
      * Returns true if the most significant meaning of this entry is usually

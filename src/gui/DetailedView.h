@@ -84,7 +84,7 @@ class DetailedViewJobRunner : public QObject {
 
   public:
     DetailedViewJobRunner(DetailedView *view, QObject *parent = 0);
-    virtual ~DetailedViewJobRunner();
+    ~DetailedViewJobRunner() override;
 
     void addJob(DetailedViewJob *job);
     void runAllJobs();
@@ -173,13 +173,13 @@ class DetailedViewLinkManager : public QObject {
 class EntryMenuHandler : public DetailedViewLinkHandler {
   public:
     EntryMenuHandler();
-    void handleUrl(const QUrl &url, DetailedView *view);
+    void handleUrl(const QUrl &url, DetailedView *view) override;
 };
 
 class ListLinkHandler : public DetailedViewLinkHandler {
   public:
     ListLinkHandler();
-    void handleUrl(const QUrl &url, DetailedView *view);
+    void handleUrl(const QUrl &url, DetailedView *view) override;
 };
 
 class SearchBar;
@@ -189,7 +189,7 @@ class SearchBar;
 class TagsLinkHandler : public DetailedViewLinkHandler {
   public:
     TagsLinkHandler();
-    void handleUrl(const QUrl &url, DetailedView *view);
+    void handleUrl(const QUrl &url, DetailedView *view) override;
 };
 
 /**
@@ -223,16 +223,16 @@ class DetailedView : public QTextBrowser {
     QAction *_historyPrevAction;
     QAction *_historyNextAction;
 
-    virtual void mousePressEvent(QMouseEvent *e);
-    virtual void mouseMoveEvent(QMouseEvent *e);
-    virtual void mouseReleaseEvent(QMouseEvent *e);
+    void mousePressEvent(QMouseEvent *e) override;
+    void mouseMoveEvent(QMouseEvent *e) override;
+    void mouseReleaseEvent(QMouseEvent *e) override;
 
   public:
     static void registerEventFilter(QObject *obj);
     static void removeEventFilter(QObject *obj);
 
     DetailedView(QWidget *parent = 0);
-    virtual ~DetailedView();
+    ~DetailedView() override;
     void setSmoothScrolling(bool value);
 
     bool kanjiClickable() const { return _kanjiClickable; }

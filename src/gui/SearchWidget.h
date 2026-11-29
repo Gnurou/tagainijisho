@@ -50,7 +50,7 @@ class SearchWidget : public QWidget, private Ui::SearchWidget {
     QueryBuilder _queryBuilder;
 
   protected:
-    virtual bool eventFilter(QObject *obj, QEvent *event);
+    bool eventFilter(QObject *obj, QEvent *event) override;
 
     /// Run the search without touching the history.
     void _search(const QString &commands);

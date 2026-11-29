@@ -28,7 +28,7 @@ class BookletPrinter : public QPrinter {
 
   public:
     BookletPrinter(QPrinter *printer, PrinterMode mode = ScreenResolution);
-    virtual ~BookletPrinter();
+    ~BookletPrinter() override;
 };
 
 #endif

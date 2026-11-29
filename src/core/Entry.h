@@ -108,7 +108,7 @@ class Entry : public QObject, public QSharedData {
     enum { EntryRole = Qt::UserRole, EntryRefRole };
 
     // Must be public or QSharedPointer won't work
-    virtual ~Entry();
+    ~Entry() override;
 
     EntryType type() const { return _type; }
     EntryId id() const { return _id; }

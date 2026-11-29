@@ -69,9 +69,9 @@ class Kanjidic2GUIPlugin : public QObject, public Plugin {
 
   public:
     Kanjidic2GUIPlugin();
-    virtual ~Kanjidic2GUIPlugin();
-    virtual bool onRegister();
-    virtual bool onUnregister();
+    ~Kanjidic2GUIPlugin() override;
+    bool onRegister() override;
+    bool onUnregister() override;
 
     static Kanjidic2GUIPlugin *instance() { return _instance; }
 
@@ -79,7 +79,7 @@ class Kanjidic2GUIPlugin : public QObject, public Plugin {
      * Used to filter the events of the detailed views and
      * handle mouse hover and clicks on kanjis.
      */
-    bool eventFilter(QObject *obj, QEvent *_event);
+    bool eventFilter(QObject *obj, QEvent *_event) override;
 
     KanaSelector *kanaSelector() { return _kanaSelector; }
 
@@ -93,19 +93,19 @@ class KanjiLinkHandler : public DetailedViewLinkHandler {
     Q_DECLARE_TR_FUNCTIONS(KanjiLinkHandler)
   public:
     KanjiLinkHandler();
-    void handleUrl(const QUrl &url, DetailedView *view);
+    void handleUrl(const QUrl &url, DetailedView *view) override;
 };
 
 class KanjiAllWordsHandler : public DetailedViewLinkHandler {
   public:
     KanjiAllWordsHandler();
-    void handleUrl(const QUrl &url, DetailedView *view);
+    void handleUrl(const QUrl &url, DetailedView *view) override;
 };
 
 class KanjiAllComponentsOfHandler : public DetailedViewLinkHandler {
   public:
     KanjiAllComponentsOfHandler();
-    void handleUrl(const QUrl &url, DetailedView *view);
+    void handleUrl(const QUrl &url, DetailedView *view) override;
 };
 
 #endif // KANJIDIC2GUIPLUGIN_H

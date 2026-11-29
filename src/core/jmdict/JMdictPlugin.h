@@ -53,12 +53,12 @@ class JMdictPlugin : public Plugin {
 
   public:
     JMdictPlugin();
-    virtual ~JMdictPlugin();
+    ~JMdictPlugin() override;
     static JMdictPlugin *instance() { return _instance; }
-    virtual bool onRegister();
-    virtual bool onUnregister();
+    bool onRegister() override;
+    bool onUnregister() override;
     const QString &dictVersion() const { return _dictVersion; }
-    virtual QString pluginInfo() const;
+    QString pluginInfo() const override;
     const QMap<QString, QString> &attachedDBs() const { return _attachedDBs; }
 
     // Maps the short string to long description and bitshift

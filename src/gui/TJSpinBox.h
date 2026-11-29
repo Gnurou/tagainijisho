@@ -27,9 +27,9 @@ class TJSpinBox : public QSpinBox {
     unsigned int _base;
 
   protected:
-    virtual QValidator::State validate(QString &input, int &pos) const;
-    virtual int valueFromText(const QString &text) const;
-    virtual QString textFromValue(int val) const;
+    QValidator::State validate(QString &input, int &pos) const override;
+    int valueFromText(const QString &text) const override;
+    QString textFromValue(int val) const override;
 
   public:
     TJSpinBox(QWidget *parent = 0, const QString &validRegExp = "[0-9]*", unsigned int base = 10);

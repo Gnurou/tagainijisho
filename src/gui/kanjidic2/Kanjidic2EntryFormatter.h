@@ -26,7 +26,7 @@ class Kanjidic2EntryFormatter : public EntryFormatter {
     Q_OBJECT
   protected:
     Kanjidic2EntryFormatter(QObject *parent = 0);
-    virtual ~Kanjidic2EntryFormatter() {}
+    ~Kanjidic2EntryFormatter() override {}
 
     /**
      * Some components have the shape of a kanji but are actually variations of
@@ -44,7 +44,7 @@ class Kanjidic2EntryFormatter : public EntryFormatter {
   public:
     static Kanjidic2EntryFormatter &instance();
 
-    virtual QString shortDesc(const ConstEntryPointer &entry) const;
+    QString shortDesc(const ConstEntryPointer &entry) const override;
     /**
      * Variant that takes kanji variations into account.
      */
@@ -60,8 +60,8 @@ class Kanjidic2EntryFormatter : public EntryFormatter {
     static QString getQueryUsedInKanjiSql(int kanji, int limit = maxCompoundsToDisplay.value(),
                                           bool onlyStudied = showOnlyStudiedCompounds.value());
 
-    virtual void draw(const ConstEntryPointer &entry, QPainter &painter, const QRectF &rectangle,
-                      QRectF &usedSpace, const QFont &textFont = QFont()) const;
+    void draw(const ConstEntryPointer &entry, QPainter &painter, const QRectF &rectangle,
+              QRectF &usedSpace, const QFont &textFont = QFont()) const override;
     void drawCustom(const ConstKanjidic2EntryPointer &entry, QPainter &painter,
                     const QRectF &rectangle, QRectF &usedSpace, const QFont &textFont = QFont(),
                     int _printSize = printSize.value(), bool _printWithFont = printWithFont.value(),
@@ -122,7 +122,7 @@ class Kanjidic2EntryFormatter : public EntryFormatter {
     static QMap<QString, const char *> initializeDictTypes();
 
   public slots:
-    virtual QString formatHead(const ConstEntryPointer &entry) const;
+    QString formatHead(const ConstEntryPointer &entry) const override;
     virtual QString formatMeanings(const ConstEntryPointer &entry) const;
     virtual QString formatOnReadings(const ConstEntryPointer &entry) const;
     virtual QString formatKunReadings(const ConstEntryPointer &entry) const;
@@ -155,9 +155,9 @@ class ShowUsedInKanjiJob : public DetailedViewJob {
 
   public:
     ShowUsedInKanjiJob(const QString &kanji, const QTextCursor &cursor);
-    virtual void firstResult();
-    virtual void result(EntryPointer entry);
-    virtual void completed();
+    void firstResult() override;
+    void result(EntryPointer entry) override;
+    void completed() override;
 };
 
 class ShowUsedInWordsJob : public DetailedViewJob {
@@ -168,9 +168,9 @@ class ShowUsedInWordsJob : public DetailedViewJob {
 
   public:
     ShowUsedInWordsJob(const QString &kanji, const QTextCursor &cursor);
-    virtual void firstResult();
-    virtual void result(EntryPointer entry);
-    virtual void completed();
+    void firstResult() override;
+    void result(EntryPointer entry) override;
+    void completed() override;
 };
 
 #endif

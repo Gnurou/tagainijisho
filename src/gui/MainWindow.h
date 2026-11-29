@@ -81,7 +81,7 @@ class MainWindow : public QMainWindow, private Ui::MainWindow {
     void enableClipboardInput(bool enable);
 
   protected:
-    virtual void closeEvent(QCloseEvent *event);
+    void closeEvent(QCloseEvent *event) override;
 
   protected slots:
     /// Display the latest selected result in the detailed view
@@ -120,7 +120,7 @@ class MainWindow : public QMainWindow, private Ui::MainWindow {
 
   public:
     MainWindow(QWidget *parent = 0);
-    ~MainWindow();
+    ~MainWindow() override;
     static MainWindow *instance() { return _instance; }
 
     QMenu *fileMenu() { return _fileMenu; }

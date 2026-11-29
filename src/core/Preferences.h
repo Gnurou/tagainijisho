@@ -49,7 +49,7 @@ class PreferenceRoot : public QObject {
   public:
     PreferenceRoot(const QString &group, const QString &name)
         : QObject(), _group(group), _name(name) {}
-    virtual ~PreferenceRoot() {}
+    ~PreferenceRoot() override {}
     const QString &group() const { return _group; }
     const QString &name() const { return _name; }
     virtual QVariant variantValue() const = 0;
@@ -86,7 +86,7 @@ template <class T> class PreferenceItem : public PreferenceRoot {
             set(value());
     }
     const T &value() const { return _value; }
-    QVariant variantValue() const { return _value; }
+    QVariant variantValue() const override { return _value; }
     const T &defaultValue() const { return _defaultValue; }
     /**
      * Reset the new value of the preference.
@@ -119,7 +119,7 @@ template <class T> class PreferenceItem : public PreferenceRoot {
             emit valueChanged(value());
     }
 
-    void setValue(QVariant newValue) { set(newValue.value<T>()); }
+    void setValue(QVariant newValue) override { set(newValue.value<T>()); }
 
     bool isDefault() { return _isDefault; }
 
