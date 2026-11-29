@@ -120,6 +120,10 @@ set(tagainijisho_sqlite_SRCS
 if(EMBED_SQLITE)
   set(tagainijisho_sqlite_SRCS ${tagainijisho_sqlite_SRCS}
                                ${CMAKE_SOURCE_DIR}/3rdparty/sqlite/sqlite3.c)
+  if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+    set_source_files_properties(${CMAKE_SOURCE_DIR}/3rdparty/sqlite/sqlite3.c
+                                PROPERTIES COMPILE_OPTIONS "-w")
+  endif()
 endif()
 
 if(SHARED_SQLITE_LIBRARY)
