@@ -145,7 +145,7 @@ void MainWindow::closeEvent(QCloseEvent *event) {
     windowGeometry.set(saveGeometry());
 }
 
-MainWindow::~MainWindow() {}
+MainWindow::~MainWindow() = default;
 
 void MainWindow::setupSearchWidget() {
     // Steal the tool bar and set it as our dock title bar widget

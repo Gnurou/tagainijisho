@@ -45,7 +45,7 @@ SavedSearchTreeItem::SavedSearchTreeItem(const SavedSearchTreeItem &other)
     _parentCopy = other.parent();
 }
 
-SavedSearchTreeItem::~SavedSearchTreeItem() {}
+SavedSearchTreeItem::~SavedSearchTreeItem() = default;
 
 void SavedSearchTreeItem::setData(int column, int role, const QVariant &value) {
     if (column == 0 && role == Qt::EditRole) {

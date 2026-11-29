@@ -22,7 +22,7 @@ ASyncEntryFinder::ASyncEntryFinder(DatabaseThread *dbConn) : ASyncQuery(dbConn) 
     connect(this, &ASyncQuery::result, this, &ASyncEntryFinder::_loadEntry);
 }
 
-ASyncEntryFinder::~ASyncEntryFinder() {}
+ASyncEntryFinder::~ASyncEntryFinder() = default;
 
 void ASyncEntryFinder::_loadEntry(const QList<QVariant> &record) {
     if (record.size() < 2)

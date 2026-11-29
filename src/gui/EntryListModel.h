@@ -26,7 +26,7 @@ class EntryListModel : public QAbstractItemModel {
     Q_OBJECT
   public:
     EntryListModel(QObject *parent = nullptr) : QAbstractItemModel(parent) {}
-    ~EntryListModel() override {}
+    ~EntryListModel() override = default;
 
     QModelIndex index(int row, int column,
                       const QModelIndex &parent = QModelIndex()) const override;

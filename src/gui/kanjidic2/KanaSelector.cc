@@ -35,4 +35,4 @@ KanaSelector::KanaSelector(QWidget *parent) : QWidget(parent) {
     _layout->insertWidget(0, _toolBar);
 }
 
-KanaSelector::~KanaSelector() {}
+KanaSelector::~KanaSelector() = default;

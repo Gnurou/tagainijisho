@@ -57,7 +57,7 @@ QString Sense::senseText() const {
 
 JMdictEntry::JMdictEntry(EntryId id) : Entry(JMDICTENTRY_GLOBALID, id), _jlpt(-1) {}
 
-JMdictEntry::~JMdictEntry() {}
+JMdictEntry::~JMdictEntry() = default;
 
 void JMdictEntry::addKanaReading(const KanaReading &reading) {
     kanas << reading;

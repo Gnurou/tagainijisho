@@ -43,7 +43,7 @@ class SearchCommand {
     static const QRegularExpression &commandMatch() { return _commandMatch; }
 
   public:
-    SearchCommand() {}
+    SearchCommand() = default;
     SearchCommand(const QString &command) : _command(command) {}
 
     void setCommand(const QString &command) { _command = command; }

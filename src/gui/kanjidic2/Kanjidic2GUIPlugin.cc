@@ -70,7 +70,7 @@ Kanjidic2GUIPlugin::Kanjidic2GUIPlugin()
     _instance = this;
 }
 
-Kanjidic2GUIPlugin::~Kanjidic2GUIPlugin() {}
+Kanjidic2GUIPlugin::~Kanjidic2GUIPlugin() = default;
 
 bool Kanjidic2GUIPlugin::onRegister() {
     // Check if the kanjidic plugin is loaded

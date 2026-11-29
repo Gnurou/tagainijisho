@@ -50,7 +50,7 @@ class PreferenceRoot : public QObject {
   public:
     PreferenceRoot(const QString &group, const QString &name)
         : QObject(), _group(group), _name(name) {}
-    ~PreferenceRoot() override {}
+    ~PreferenceRoot() override = default;
     const QString &group() const { return _group; }
     const QString &name() const { return _name; }
     virtual QVariant variantValue() const = 0;

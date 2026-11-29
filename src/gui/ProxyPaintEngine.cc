@@ -22,7 +22,7 @@
 ProxyPaintEngine::ProxyPaintEngine(QPaintDevice *target)
     : QPaintEngine(QPaintEngine::AllFeatures), _target(target) {}
 
-ProxyPaintEngine::~ProxyPaintEngine() {}
+ProxyPaintEngine::~ProxyPaintEngine() = default;
 
 bool ProxyPaintEngine::begin(QPaintDevice *pdev) {
     bool ret = _painter.begin(_target);

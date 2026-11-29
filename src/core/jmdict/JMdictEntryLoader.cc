@@ -55,7 +55,7 @@ JMdictEntryLoader::JMdictEntryLoader()
     }
 }
 
-JMdictEntryLoader::~JMdictEntryLoader() {}
+JMdictEntryLoader::~JMdictEntryLoader() = default;
 
 Entry *JMdictEntryLoader::loadEntry(EntryId id) {
     JMdictEntry *entry = new JMdictEntry(id);

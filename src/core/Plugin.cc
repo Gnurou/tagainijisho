@@ -41,7 +41,7 @@ bool Plugin::removePlugin(const QString &name) {
 
 Plugin::Plugin(const QString &name) : _name(name) {}
 
-Plugin::~Plugin() {}
+Plugin::~Plugin() = default;
 
 bool Plugin::onRegister() { return true; }
 

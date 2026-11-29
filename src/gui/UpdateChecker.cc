@@ -45,7 +45,7 @@ UpdateChecker::UpdateChecker(const QString &versionURL, QObject *parent)
     connect(_http, &QNetworkAccessManager::finished, this, &UpdateChecker::finished);
 }
 
-UpdateChecker::~UpdateChecker() {}
+UpdateChecker::~UpdateChecker() = default;
 
 void UpdateChecker::checkForUpdates(bool beta) {
     QNetworkRequest request(QUrl("http://www.tagaini.net" + _versionURL));

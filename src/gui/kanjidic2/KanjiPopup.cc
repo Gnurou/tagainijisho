@@ -145,7 +145,7 @@ KanjiPopup::KanjiPopup(QWidget *parent)
     componentsLabel->installEventFilter(this);
 }
 
-KanjiPopup::~KanjiPopup() {}
+KanjiPopup::~KanjiPopup() = default;
 
 void KanjiPopup::mousePressEvent(QMouseEvent *event) {
     event->accept();

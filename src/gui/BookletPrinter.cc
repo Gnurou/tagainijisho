@@ -24,4 +24,4 @@ BookletPrinter::BookletPrinter(QPrinter *printer, PrinterMode mode)
     setEngines(&_printEngine, &_printEngine);
 }
 
-BookletPrinter::~BookletPrinter() {}
+BookletPrinter::~BookletPrinter() = default;

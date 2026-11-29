@@ -26,7 +26,7 @@ class Kanjidic2EntryFormatter : public EntryFormatter {
     Q_OBJECT
   protected:
     Kanjidic2EntryFormatter(QObject *parent = nullptr);
-    ~Kanjidic2EntryFormatter() override {}
+    ~Kanjidic2EntryFormatter() override = default;
 
     /**
      * Some components have the shape of a kanji but are actually variations of

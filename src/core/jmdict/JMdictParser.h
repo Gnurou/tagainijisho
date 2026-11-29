@@ -56,7 +56,7 @@ class JMdictSenseItem {
     /// Maps a language to its glosses
     QMap<QString, QStringList> gloss;
 
-    JMdictSenseItem() {}
+    JMdictSenseItem() = default;
 };
 
 class JMdictItem {
@@ -100,7 +100,7 @@ class JMdictParser {
     QHash<QString, QString> reversedEntities;
 
     JMdictParser(const QStringList &langs);
-    virtual ~JMdictParser() {}
+    virtual ~JMdictParser() = default;
     bool parse(QXmlStreamReader &reader);
     const QString &dictVersion() const { return _dictVersion; }
 

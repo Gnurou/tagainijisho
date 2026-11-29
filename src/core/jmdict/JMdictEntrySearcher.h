@@ -44,7 +44,7 @@ class JMdictEntrySearcher : public QObject, public EntrySearcher {
     static QSet<QString> explicitlyRequestedMiscs() { return _explicitlyRequestedMiscs; }
 
     JMdictEntrySearcher();
-    ~JMdictEntrySearcher() override {}
+    ~JMdictEntrySearcher() override = default;
 
     QueryBuilder::Column entryId() const override {
         return QueryBuilder::Column("jmdict.entries", "id");

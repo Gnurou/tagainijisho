@@ -71,7 +71,7 @@ class Gloss {
 
   public:
     // Required for QMap
-    Gloss() {}
+    Gloss() = default;
     Gloss(const QString &lang, const QString &gloss);
     const QString &lang() const { return _lang; }
     const QString &gloss() const { return _gloss; }

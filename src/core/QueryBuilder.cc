@@ -253,7 +253,7 @@ void QueryBuilder::Statement::autoJoin() {
             }*/
 }
 
-QueryBuilder::QueryBuilder() {}
+QueryBuilder::QueryBuilder() = default;
 
 void QueryBuilder::clear() {
     _statements.clear();

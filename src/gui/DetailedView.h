@@ -53,7 +53,7 @@ class DetailedViewJob {
   public:
     DetailedViewJob(const QString &sql, const QTextCursor &cursor);
     DetailedViewJob(const QTextCursor &cursor);
-    virtual ~DetailedViewJob() {}
+    virtual ~DetailedViewJob() = default;
 
     QTextCursor &cursor() { return _cursor; }
     const QString &sql() const { return _sql; }
@@ -142,7 +142,7 @@ class DetailedViewLinkHandler {
 
   public:
     DetailedViewLinkHandler(const QString &scheme) : _scheme(scheme) {}
-    virtual ~DetailedViewLinkHandler() {}
+    virtual ~DetailedViewLinkHandler() = default;
 
     const QString &scheme() const { return _scheme; }
     virtual void handleUrl(const QUrl &url, DetailedView *view) = 0;

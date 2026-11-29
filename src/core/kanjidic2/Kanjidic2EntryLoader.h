@@ -32,7 +32,7 @@ class Kanjidic2EntryLoader : public EntryLoader {
 
   public:
     Kanjidic2EntryLoader();
-    ~Kanjidic2EntryLoader() override {}
+    ~Kanjidic2EntryLoader() override = default;
 
     Entry *loadEntry(EntryId id) override;
 };

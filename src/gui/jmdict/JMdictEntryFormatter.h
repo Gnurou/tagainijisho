@@ -32,7 +32,7 @@ class JMdictEntryFormatter : public EntryFormatter {
 
   protected:
     JMdictEntryFormatter(QObject *parent = nullptr);
-    ~JMdictEntryFormatter() override {}
+    ~JMdictEntryFormatter() override = default;
 
   public:
     static JMdictEntryFormatter &instance();

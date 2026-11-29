@@ -57,7 +57,7 @@ class Kanjidic2Parser {
 
   public:
     Kanjidic2Parser(const QStringList &langs) : languages(langs) {}
-    virtual ~Kanjidic2Parser() {}
+    virtual ~Kanjidic2Parser() = default;
     bool parse(QXmlStreamReader &reader);
     const QString &dateOfCreation() const { return _dateOfCreation; }
 

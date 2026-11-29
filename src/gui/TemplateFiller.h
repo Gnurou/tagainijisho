@@ -24,7 +24,7 @@
 
 class TemplateFiller {
   public:
-    TemplateFiller() {}
+    TemplateFiller() = default;
 
     /**
      * Fills in the template using the given formatter with the given entry.

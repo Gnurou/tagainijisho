@@ -34,7 +34,7 @@ EntrySearcher::EntrySearcher(EntryType entryType) : _entryType(entryType) {
                   << "untagged" << "score";
 }
 
-EntrySearcher::~EntrySearcher() {}
+EntrySearcher::~EntrySearcher() = default;
 
 SearchCommand EntrySearcher::commandFromWord(const QString &word) const {
     // We do not recognize any word in this class

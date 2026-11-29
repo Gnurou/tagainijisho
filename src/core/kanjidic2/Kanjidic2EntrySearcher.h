@@ -23,7 +23,7 @@
 class Kanjidic2EntrySearcher : public EntrySearcher {
   public:
     Kanjidic2EntrySearcher();
-    ~Kanjidic2EntrySearcher() override {}
+    ~Kanjidic2EntrySearcher() override = default;
 
     QueryBuilder::Column entryId() const override {
         return QueryBuilder::Column("kanjidic2.entries", "id");

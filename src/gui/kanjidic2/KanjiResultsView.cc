@@ -39,7 +39,7 @@ class KanjiGraphicsItem : public QGraphicsSimpleTextItem {
         setAcceptHoverEvents(true);
     }
 
-    ~KanjiGraphicsItem() override {}
+    ~KanjiGraphicsItem() override = default;
 
   protected:
     void hoverEnterEvent(QGraphicsSceneHoverEvent *event) override {

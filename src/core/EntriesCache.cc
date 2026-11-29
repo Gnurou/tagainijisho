@@ -37,7 +37,7 @@ QDataStream &operator>>(QDataStream &in, EntryRef &ref) {
     return in;
 }
 
-EntriesCache::EntriesCache() {}
+EntriesCache::EntriesCache() = default;
 
 EntriesCache::~EntriesCache() {
     // Clear the cache to (hopefully) remove all loaded entries

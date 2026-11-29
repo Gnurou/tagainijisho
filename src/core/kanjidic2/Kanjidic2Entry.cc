@@ -25,7 +25,7 @@
 KanjiComponent::KanjiComponent(const QString &element, const QString &original, bool isRoot)
     : _element(element), _original(original), _isRoot(isRoot) {}
 
-KanjiComponent::~KanjiComponent() {}
+KanjiComponent::~KanjiComponent() = default;
 
 const QString &KanjiComponent::repr(bool simplified) const {
     if (simplified && !original().isEmpty())
@@ -40,7 +40,7 @@ unsigned int KanjiComponent::unicode(bool simplified) const {
 
 KanjiStroke::KanjiStroke(const QChar &type, const QString &path) : _type(type), _path(path) {}
 
-KanjiStroke::~KanjiStroke() {}
+KanjiStroke::~KanjiStroke() = default;
 
 Kanjidic2Entry::Kanjidic2Entry(const QString &kanji, bool inDB, int grade, int strokeCount,
                                qint32 kanjiFrequency, int jlpt, int heisig,

@@ -142,7 +142,7 @@ class Kanjidic2Entry : public Entry {
                    const QString &dictionaries = "");
 
   public:
-    ~Kanjidic2Entry() override {}
+    ~Kanjidic2Entry() override = default;
 
     /**
      * Returns whether this kanji was present in the database.

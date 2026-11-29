@@ -22,7 +22,7 @@
 #include <QPainter>
 #include <QPainterPathStroker>
 
-KanjiRenderer::Stroke::Stroke() {}
+KanjiRenderer::Stroke::Stroke() = default;
 
 KanjiRenderer::Stroke::Stroke(const KanjiStroke *const stroke)
     : _stroke(stroke), _painterPath(pathFromSVG(stroke->path())) {}

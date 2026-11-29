@@ -37,7 +37,7 @@ class TagsListModel : public QAbstractListModel {
 
   public:
     TagsListModel(QObject *parent = nullptr) : QAbstractListModel(parent) {}
-    ~TagsListModel() override {}
+    ~TagsListModel() override = default;
     int rowCount(const QModelIndex &parent = QModelIndex()) const override { return _data.size(); }
     QVariant data(const QModelIndex &index, int role) const override;
     bool contains(const QString &str) const { return _data.contains(str, Qt::CaseInsensitive); }

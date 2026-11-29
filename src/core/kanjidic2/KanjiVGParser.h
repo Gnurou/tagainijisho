@@ -65,7 +65,7 @@ class KanjiVGParser {
 
   public:
     KanjiVGParser() : gotVersion(false) {}
-    virtual ~KanjiVGParser() {}
+    virtual ~KanjiVGParser() = default;
     bool parse(QXmlStreamReader &reader);
     const QString &version() const { return _version; }
 

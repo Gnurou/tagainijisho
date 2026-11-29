@@ -23,7 +23,7 @@ BookletPrintEngine::BookletPrintEngine(QPrinter *printer)
     : QPrintEngine(), ProxyPaintEngine(printer), _printer(printer), _engine(printer->printEngine()),
       _pageCpt(0) {}
 
-BookletPrintEngine::~BookletPrintEngine() {}
+BookletPrintEngine::~BookletPrintEngine() = default;
 
 bool BookletPrintEngine::abort() {
     bool res = _engine->abort();

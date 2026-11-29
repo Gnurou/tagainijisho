@@ -31,7 +31,7 @@
 SmoothScroller::SmoothScroller(QObject *parent)
     : QObject(parent), _timer(), _user(nullptr), _state(Stopped), _dest(0), _steps(0) {}
 
-SmoothScroller::~SmoothScroller() {}
+SmoothScroller::~SmoothScroller() = default;
 
 void SmoothScroller::timerEvent(QTimerEvent *event) {
     int sbValue(_user->verticalScrollBar()->value());

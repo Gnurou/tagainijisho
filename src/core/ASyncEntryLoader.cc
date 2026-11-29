@@ -24,4 +24,4 @@ ASyncEntryLoader::ASyncEntryLoader(DatabaseThread *dbConn) : ASyncEntryFinder(db
 
 void ASyncEntryLoader::_loadEntry(const EntryRef &ref) { emit result(ref.get()); }
 
-ASyncEntryLoader::~ASyncEntryLoader() {}
+ASyncEntryLoader::~ASyncEntryLoader() = default;

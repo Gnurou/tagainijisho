@@ -105,7 +105,7 @@ class KanjiSelector : public QFrame, protected Ui::KanjiSelector {
     void updateAssociateFromSelection(QSet<uint> selection);
 
   public:
-    ~KanjiSelector() override {}
+    ~KanjiSelector() override = default;
     virtual void reset() = 0;
     const QSet<QPair<uint, QString>> &currentComplements() const { return _currentComplements; }
     /**

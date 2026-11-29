@@ -41,7 +41,7 @@ JMdictGUIPlugin::JMdictGUIPlugin()
     : Plugin("JMdictGUI"), _flashJL(nullptr), _flashJS(nullptr), _flashTL(nullptr),
       _flashTS(nullptr), _linkhandler(nullptr), _filter(nullptr), _trainer(nullptr) {}
 
-JMdictGUIPlugin::~JMdictGUIPlugin() {}
+JMdictGUIPlugin::~JMdictGUIPlugin() = default;
 
 bool JMdictGUIPlugin::onRegister() {
     // Check if the JMdict plugin is loaded
