@@ -196,10 +196,8 @@ void KanjiRenderer::setKanji(ConstKanjidic2EntryPointer kanji) {
         }
         QPointF translatePoint(QPointF(KANJI_AREA_WIDTH, KANJI_AREA_HEIGHT) / 2.0 - bbox.center());
 
-        for (QList<Stroke>::iterator stroke = _strokes.begin(); stroke != _strokes.end();
-             ++stroke) {
-            stroke->_painterPath.translate(translatePoint.x(), 0);
-        }
+        for (Stroke &stroke : _strokes)
+            stroke._painterPath.translate(translatePoint.x(), 0);
     }
 }
 

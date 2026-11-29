@@ -354,9 +354,7 @@ bool EntryListModel::dropMimeData(const QMimeData *data, Qt::DropAction action, 
                 goto failure_2;
             }
 
-            QMutableListIterator<QModelIndex> it(pIdxs);
-            while (it.hasNext()) {
-                const QModelIndex &idx = it.next();
+            pIdxs.removeIf([&](const QModelIndex &idx) {
                 if (idx.internalId() == iRef.listId) {
                     // Persistent index after moved item, decrement its row
                     if (idx.row() > iRef.row)
@@ -367,14 +365,14 @@ bool EntryListModel::dropMimeData(const QMimeData *data, Qt::DropAction action, 
                         ListItemPos &pos = updatedPIndexes[idx];
                         pos.listId = list.listId();
                         pos.row = row + i;
-                        it.remove();
-                        continue;
+                        return true;
                     }
                 }
                 // Persistent index after destination, increment its row
                 if (idx.internalId() == list.listId() && idx.row() >= origRow)
                     updatedPIndexes[idx].row++;
-            }
+                return false;
+            });
         }
         // Update the persistent indexes that need to be
         for (const QModelIndex &idx : updatedPIndexes.keys()) {
