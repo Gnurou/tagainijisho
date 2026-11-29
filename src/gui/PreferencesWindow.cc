@@ -455,8 +455,8 @@ DetailedViewPreferences::DetailedViewPreferences(QWidget *parent)
         kanjifontChooser = new PreferencesFontChooser(tr("Kanji"), kFont, fontsBox);
         connect(kanjifontChooser, &PreferencesFontChooser::fontChanged, detailedExample,
                 &PreferencesDetailedViewExample::redrawKanjis);
-        connect(romajifontChooser, SIGNAL(fontChanged(const QFont &)), kanjifontChooser,
-                SLOT(checkDefaultState(const QFont &)));
+        connect(romajifontChooser, &PreferencesFontChooser::fontChanged, kanjifontChooser,
+                &PreferencesFontChooser::checkDefaultState);
         gridLayout->addWidget(kanjifontChooser, 1, 1);
 
         kFont = QFont();
@@ -464,8 +464,8 @@ DetailedViewPreferences::DetailedViewPreferences(QWidget *parent)
         kanafontChooser = new PreferencesFontChooser(tr("Kana"), kFont, fontsBox);
         connect(kanafontChooser, &PreferencesFontChooser::fontChanged, detailedExample,
                 &PreferencesDetailedViewExample::redrawKanas);
-        connect(romajifontChooser, SIGNAL(fontChanged(const QFont &)), kanafontChooser,
-                SLOT(checkDefaultState(const QFont &)));
+        connect(romajifontChooser, &PreferencesFontChooser::fontChanged, kanafontChooser,
+                &PreferencesFontChooser::checkDefaultState);
         gridLayout->addWidget(kanafontChooser, 2, 1);
     }
 }

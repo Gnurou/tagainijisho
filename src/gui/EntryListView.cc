@@ -58,7 +58,7 @@ EntryListView::EntryListView(QWidget *parent, EntryDelegateLayout *delegateLayou
         contextMenu->addAction(&_renameListAction);
         contextMenu->addAction(&_deleteSelectionAction);
     }
-    connect(&_newListAction, SIGNAL(triggered()), this, SLOT(newList()));
+    connect(&_newListAction, &QAction::triggered, this, [this]() { newList(); });
     connect(&_rightClickNewListAction, &QAction::triggered, this,
             &EntryListView::rightClickNewList);
     _deleteSelectionAction.setEnabled(false);
@@ -67,7 +67,7 @@ EntryListView::EntryListView(QWidget *parent, EntryDelegateLayout *delegateLayou
     _goUpAction.setEnabled(false);
     connect(&_renameListAction, &QAction::triggered, this, &EntryListView::editSelectedList);
     connect(&_goUpAction, &QAction::triggered, this, &EntryListView::goUp);
-    connect(this, SIGNAL(doubleClicked(QModelIndex)), this, SLOT(setRootIndex(QModelIndex)));
+    connect(this, &QAbstractItemView::doubleClicked, this, &EntryListView::setRootIndex);
 
     // If no delegate has been given, consider this view is ruled by the default
     // settings
@@ -81,8 +81,8 @@ EntryListView::EntryListView(QWidget *parent, EntryDelegateLayout *delegateLayou
     // Scrolling
     setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
     setSmoothScrolling(smoothScrollingSetting.value());
-    connect(&smoothScrollingSetting, SIGNAL(valueChanged(QVariant)), &_helper,
-            SLOT(updateConfig(QVariant)));
+    connect(&smoothScrollingSetting, &PreferenceRoot::valueChanged, &_helper,
+            &EntriesViewHelper::updateConfig);
 }
 
 void EntryListView::setModel(QAbstractItemModel *newModel) {

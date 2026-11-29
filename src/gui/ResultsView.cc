@@ -67,8 +67,8 @@ ResultsView::ResultsView(QWidget *parent, EntryDelegateLayout *delegateLayout, b
 
     // Scrolling
     setSmoothScrolling(smoothScrollingSetting.value());
-    connect(&smoothScrollingSetting, SIGNAL(valueChanged(QVariant)), &_helper,
-            SLOT(updateConfig(QVariant)));
+    connect(&smoothScrollingSetting, &PreferenceRoot::valueChanged, &_helper,
+            &EntriesViewHelper::updateConfig);
 }
 
 void ResultsView::setSmoothScrolling(bool value) {

@@ -231,6 +231,8 @@ class PreferencesFontChooser : public QWidget {
   private slots:
     void changeFont();
     void defaultChanged(bool checked);
+
+  public slots:
     void checkDefaultState(const QFont &font);
 
   public:
