@@ -325,19 +325,16 @@ void Kanjidic2EntryFormatter::drawCustom(const ConstKanjidic2EntryPointer &entry
     QRectF tempBox(rightArea);
     if (printOnyomi) {
         QStringList onRead = entry->onyomiReadings();
-        int onLength = 0;
         if (!onRead.isEmpty()) {
             painter.setFont(boldFont);
             str = "On:";
             textBB = painter.boundingRect(rightArea, Qt::AlignLeft, str);
-            onLength += (int)textBB.width();
             painter.drawText(textBB, Qt::AlignLeft, str);
             painter.setFont(textFont);
             tempBox.setLeft(textBB.right());
             str = " " + onRead.join(", ");
             str = QFontMetrics(painter.font(), painter.device())
                       .elidedText(str, Qt::ElideRight, (int)tempBox.width());
-            onLength += (int)(painter.boundingRect(tempBox, Qt::AlignLeft, str).width());
             painter.drawText(tempBox, Qt::AlignLeft, str);
             rightArea.setTop(textBB.bottom());
         }
