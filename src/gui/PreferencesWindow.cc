@@ -164,7 +164,7 @@ GeneralPreferences::GeneralPreferences(QWidget *parent)
     firstDayOfWeek->addItem(tr("Monday"), Qt::Monday);
     firstDayOfWeek->addItem(tr("Sunday"), Qt::Sunday);
 
-    connect(checkForUpdates, &QCheckBox::stateChanged, this,
+    connect(checkForUpdates, &QCheckBox::toggled, this,
             &GeneralPreferences::onCheckUpdatesChecked);
     connect(checkInterval, &QSpinBox::valueChanged, this,
             &GeneralPreferences::updateNextCheckLabel);
@@ -194,12 +194,8 @@ void GeneralPreferences::refresh() {
     checkInterval->setValue(MainWindow::updateCheckInterval.value());
 }
 
-void GeneralPreferences::onCheckUpdatesChecked(int checked) {
-    if (checked) {
-        checkInterval->setEnabled(true);
-    } else {
-        checkInterval->setEnabled(false);
-    }
+void GeneralPreferences::onCheckUpdatesChecked(bool checked) {
+    checkInterval->setEnabled(checked);
     updateNextCheckLabel();
 }
 
@@ -566,7 +562,7 @@ PreferencesFontChooser::PreferencesFontChooser(const QString &whatFor, const QFo
     layout->addWidget(new QLabel(QString(tr("%1:").arg(whatFor))));
     layout->addStretch();
     _default = new QCheckBox(tr("Default"), this);
-    connect(_default, &QCheckBox::stateChanged, this, &PreferencesFontChooser::defaultChanged);
+    connect(_default, &QCheckBox::toggled, this, &PreferencesFontChooser::defaultChanged);
     layout->addWidget(_default);
     _fontButton = new QPushButton(tr("Change..."), this);
     connect(_fontButton, &QAbstractButton::clicked, this, &PreferencesFontChooser::changeFont);
@@ -579,11 +575,9 @@ void PreferencesFontChooser::setFont(const QFont &f) {
     emit fontChanged(font());
 }
 
-void PreferencesFontChooser::defaultChanged(int state) {
-    if (state == Qt::Unchecked) {
-        _fontButton->setEnabled(true);
-    } else if (state == Qt::Checked) {
-        _fontButton->setEnabled(false);
+void PreferencesFontChooser::defaultChanged(bool checked) {
+    _fontButton->setEnabled(!checked);
+    if (checked) {
         _font = _defaultFont;
         emit fontChanged(font());
     }

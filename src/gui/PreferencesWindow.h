@@ -85,7 +85,7 @@ class GeneralPreferences : public PreferencesWindowCategory, private Ui::General
     void applySettings() override;
     void refresh() override;
 
-    void onCheckUpdatesChecked(int checked);
+    void onCheckUpdatesChecked(bool checked);
     void updateNextCheckLabel();
 
   public:
@@ -230,7 +230,7 @@ class PreferencesFontChooser : public QWidget {
 
   private slots:
     void changeFont();
-    void defaultChanged(int state);
+    void defaultChanged(bool checked);
     void checkDefaultState(const QFont &font);
 
   public:
