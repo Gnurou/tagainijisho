@@ -34,6 +34,7 @@
 #include "gui/kanjidic2/Kanjidic2GUIPlugin.h"
 
 // Required for exit()
+#include <memory>
 #include <stdlib.h>
 
 #include <QApplication>
@@ -306,49 +307,45 @@ int main(int argc, char *argv[]) {
     // Initialize tags
     Tag::init();
 
-    // Register core plugins
-    Plugin *kanjidic2Plugin = new Kanjidic2Plugin();
-    Plugin *jmdictPlugin = new JMdictPlugin();
-    if (!Plugin::registerPlugin(kanjidic2Plugin))
-        qFatal("Error registering kanjidic2 plugin!");
-    if (!Plugin::registerPlugin(jmdictPlugin))
-        qFatal("Error registering JMdict plugin!");
+    int ret = 0;
+    {
+        // Register core plugins
+        auto kanjidic2Plugin = std::make_unique<Kanjidic2Plugin>();
+        auto jmdictPlugin = std::make_unique<JMdictPlugin>();
+        if (!Plugin::registerPlugin(kanjidic2Plugin.get()))
+            qFatal("Error registering kanjidic2 plugin!");
+        if (!Plugin::registerPlugin(jmdictPlugin.get()))
+            qFatal("Error registering JMdict plugin!");
 
-    // Create the main window
-    MainWindow *mainWindow = new MainWindow();
+        // Create the main window
+        auto mainWindow = std::make_unique<MainWindow>();
 
-    // Register GUI plugins
-    Plugin *kanjidic2GUIPlugin = new Kanjidic2GUIPlugin();
-    Plugin *jmdictGUIPlugin = new JMdictGUIPlugin();
-    if (!Plugin::registerPlugin(jmdictGUIPlugin))
-        qFatal("Error registering JMdict GUI plugin!");
-    if (!Plugin::registerPlugin(kanjidic2GUIPlugin))
-        qFatal("Error registering kanjidic2 GUI plugin!");
+        // Register GUI plugins
+        auto kanjidic2GUIPlugin = std::make_unique<Kanjidic2GUIPlugin>();
+        auto jmdictGUIPlugin = std::make_unique<JMdictGUIPlugin>();
+        if (!Plugin::registerPlugin(jmdictGUIPlugin.get()))
+            qFatal("Error registering JMdict GUI plugin!");
+        if (!Plugin::registerPlugin(kanjidic2GUIPlugin.get()))
+            qFatal("Error registering kanjidic2 GUI plugin!");
 
-    mainWindow->restoreWholeState();
+        mainWindow->restoreWholeState();
 
-    // Show the main window and run the program
-    mainWindow->show();
-    int ret = app.exec();
+        // Show the main window and run the program
+        mainWindow->show();
+        ret = app.exec();
 
-    // Remove GUI plugins
-    Plugin::removePlugin("kanjidic2GUI");
-    Plugin::removePlugin("JMdictGUI");
+        // Remove GUI plugins
+        Plugin::removePlugin("kanjidic2GUI");
+        Plugin::removePlugin("JMdictGUI");
 
-    // Deleting the main window ensures there is no other DB query running in
-    // the GUI thread
-    delete mainWindow;
+        // Deleting the main window ensures there is no other DB query running in
+        // the GUI thread
+        mainWindow.reset();
 
-    // Remove core plugins
-    Plugin::removePlugin("JMdict");
-    Plugin::removePlugin("kanjidic2");
-
-    // Plugins must be deleted after the main window in case the latter still
-    // uses them in a background thread
-    delete jmdictGUIPlugin;
-    delete kanjidic2GUIPlugin;
-    delete jmdictPlugin;
-    delete kanjidic2Plugin;
+        // Remove core plugins
+        Plugin::removePlugin("JMdict");
+        Plugin::removePlugin("kanjidic2");
+    }
 
     Tag::cleanup();
     EntryListCache::cleanup();
