@@ -23,7 +23,7 @@ EntryTypeFilterWidget::EntryTypeFilterWidget(QWidget *parent) : SearchFilterWidg
     _propsToSave << "type";
 
     _comboBox = new QComboBox(this);
-#ifndef Q_OS_OSX
+#ifndef Q_OS_MACOS
     QFont fnt(font());
     fnt.setPointSize(fnt.pointSize() - 1);
     setFont(fnt);

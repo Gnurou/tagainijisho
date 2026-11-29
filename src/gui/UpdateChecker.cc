@@ -30,7 +30,7 @@
 #define PLATFORM "Linux"
 #elif defined(Q_OS_WIN)
 #define PLATFORM "Windows"
-#elif defined(Q_OS_OSX)
+#elif defined(Q_OS_MACOS)
 #define PLATFORM "Mac OS X"
 #elif defined(Q_OS_ANDROID)
 #define PLATFORM "Android"
