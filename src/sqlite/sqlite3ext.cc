@@ -23,6 +23,7 @@
 #include <QRegularExpression>
 #include <QSet>
 #include <QtDebug>
+#include <algorithm>
 #include <qrandom.h>
 
 static QSet<QString> ignoredWords;
@@ -49,7 +50,7 @@ static void biased_random(sqlite3_context *context, int nParams, sqlite3_value *
         sqlite3_result_error(context, "Invalid number of arguments!", -1);
         return;
     }
-    int score = sqlite3_value_int(values[0]);
+    int score = std::clamp(sqlite3_value_int(values[0]), 0, 100);
     quint32 rand_num = QRandomGenerator::global()->generate();
     int res = rand_num % (101 - score);
     sqlite3_result_int(context, res);
