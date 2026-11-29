@@ -58,7 +58,8 @@ elseif(UNIX)
     COMPONENT Runtime)
   install(
     FILES ${CMAKE_SOURCE_DIR}/tagainijisho.appdata.xml
-    DESTINATION share/applications
+    DESTINATION share/metainfo
+    RENAME net.tagaini.TagainiJisho.metainfo.xml
     PERMISSIONS OWNER_READ GROUP_READ WORLD_READ
     COMPONENT Runtime)
   foreach(SIZE 16 22 32 48 64 128)

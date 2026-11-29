@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Copyright 2015 Alexandre Courbot <gnurou@gmail.com> -->
-<component type="desktop">
- <id>tagainijisho.desktop</id>
+<component type="desktop-application">
+ <id>net.tagaini.TagainiJisho</id>
+ <launchable type="desktop-id">tagainijisho.desktop</launchable>
  <metadata_license>CC0-1.0</metadata_license>
- <project_license>GPL-3.0</project_license>
+ <project_license>GPL-3.0-or-later</project_license>
  <name>Tagaini Jisho</name>
  <summary>A free Japanese dictionary and study assistant</summary>
  <description>
   <p>
-    Tagaini Jisho is a free, open-source Japanese dictionary and kanji lookup tool that is available for Windows, MacOS X and Linux and aims at becoming your Japanese study assistant. It allows you to quickly search for entries and mark those that you wish to study, along with tags and personal notes. It also let you train entries you are studying and follows your progression in remembering them. Finally, it makes it easy to review entries you did not remember by listing them on screen or printing them on a small booklet.
+    Tagaini Jisho is a free, open-source Japanese dictionary and kanji lookup tool that is available for Windows, macOS and Linux and aims at becoming your Japanese study assistant. It allows you to quickly search for entries and mark those that you wish to study, along with tags and personal notes. It also lets you train entries you are studying and follows your progression in remembering them. Finally, it makes it easy to review entries you did not remember by listing them on screen or printing them on a small booklet.
   </p>
   <p>
     Tagaini Jisho also features complete stroke order animations for more than 6000 kanji.
@@ -16,11 +17,11 @@
  </description>
  <screenshots>
   <screenshot type="default">
-   <image>http://www.tagaini.net/images/gui.png</image>
+   <image>https://www.tagaini.net/images/gui.png</image>
    <caption>Main Window showing the result of a search as well as the stroke order animation</caption>
   </screenshot>
  </screenshots>
- <url type="homepage">http://www.tagaini.net</url>
+ <url type="homepage">https://www.tagaini.net</url>
  <update_contact>gnurou@gmail.com</update_contact>
  <keywords>
    <keyword>Japanese</keyword>
