@@ -36,4 +36,3 @@ endif(APPLE)
 # Add rules for sub-components
 add_subdirectory(jmdict)
 add_subdirectory(kanjidic2)
-# add_subdirectory(tatoeba)
