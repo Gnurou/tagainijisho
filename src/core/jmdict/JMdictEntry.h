@@ -118,8 +118,8 @@ class JMdictEntry : public Entry {
 
     void addKanaReading(const KanaReading &reading);
 
-    // No copy, ever!
-    JMdictEntry operator=(const JMdictEntry &);
+    JMdictEntry(const JMdictEntry &) = delete;
+    JMdictEntry &operator=(const JMdictEntry &) = delete;
 
   protected:
     JMdictEntry(EntryId id);

@@ -96,8 +96,8 @@ class Entry : public QObject, public QSharedData {
     void setNbTrained(unsigned int nb) { _nbTrained = nb; }
     void setNbSuccess(unsigned int nb) { _nbSuccess = nb; }
 
-    // No copy, ever!
-    Entry(const Entry &);
+    Entry(const Entry &) = delete;
+    Entry &operator=(const Entry &) = delete;
 
   protected:
     qint32 _frequency;

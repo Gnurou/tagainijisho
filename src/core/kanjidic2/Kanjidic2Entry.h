@@ -127,8 +127,8 @@ class Kanjidic2Entry : public Entry {
      */
     QList<KanjiStroke> _strokes;
 
-    // No copy, ever!
-    Kanjidic2Entry operator=(const Kanjidic2Entry &);
+    Kanjidic2Entry(const Kanjidic2Entry &) = delete;
+    Kanjidic2Entry &operator=(const Kanjidic2Entry &) = delete;
 
   protected:
     KanjiComponent *addComponent(const QString &element, const QString &original,
