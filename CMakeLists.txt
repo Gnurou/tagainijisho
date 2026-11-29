@@ -25,7 +25,8 @@ find_package(Qt6 6.4 REQUIRED COMPONENTS Core Widgets PrintSupport Network Lingu
 
 # Global compiler options - applied to all targets via add_compile_options
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
-  add_compile_options(-Wall -Wextra -Wnon-virtual-dtor -Wno-unused-parameter)
+  add_compile_options(-Wall -Wextra $<$<COMPILE_LANGUAGE:CXX>:-Wnon-virtual-dtor>
+                      -Wno-unused-parameter)
 endif()
 
 # Add the default database lookup data path for Linux if not defined
