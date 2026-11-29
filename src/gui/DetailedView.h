@@ -66,8 +66,8 @@ class DetailedViewJobRunner : public QObject {
     Q_OBJECT
   protected:
     DetailedView *_view;
-    DatabaseThread *_dbThread;
-    ASyncEntryLoader *_aQuery;
+    DatabaseThread _dbThread;
+    ASyncEntryLoader _aQuery;
 
     QQueue<DetailedViewJob *> _jobs;
     DetailedViewJob *_currentJob;

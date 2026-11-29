@@ -332,23 +332,16 @@ void DetailedView::mouseReleaseEvent(QMouseEvent *e) {
 }
 
 DetailedViewJobRunner::DetailedViewJobRunner(DetailedView *view, QObject *parent)
-    : QObject(parent), _view(view), _currentJob(nullptr), _ignoreJobs(false) {
-    _dbThread = new DatabaseThread();
-
-    _aQuery = new ASyncEntryLoader(_dbThread);
-
-    connect(_aQuery, &ASyncQuery::firstResult, this, &DetailedViewJobRunner::onFirstResult);
-    connect(_aQuery, &ASyncEntryLoader::result, this, &DetailedViewJobRunner::onResult);
-    connect(_aQuery, &ASyncQuery::completed, this, &DetailedViewJobRunner::onCompleted);
-    connect(_aQuery, &ASyncQuery::aborted, this, &DetailedViewJobRunner::onAborted);
-    connect(_aQuery, &ASyncQuery::error, this, &DetailedViewJobRunner::onError);
+    : QObject(parent), _view(view), _dbThread(), _aQuery(&_dbThread), _currentJob(nullptr),
+      _ignoreJobs(false) {
+    connect(&_aQuery, &ASyncQuery::firstResult, this, &DetailedViewJobRunner::onFirstResult);
+    connect(&_aQuery, &ASyncEntryLoader::result, this, &DetailedViewJobRunner::onResult);
+    connect(&_aQuery, &ASyncQuery::completed, this, &DetailedViewJobRunner::onCompleted);
+    connect(&_aQuery, &ASyncQuery::aborted, this, &DetailedViewJobRunner::onAborted);
+    connect(&_aQuery, &ASyncQuery::error, this, &DetailedViewJobRunner::onError);
 }
 
-DetailedViewJobRunner::~DetailedViewJobRunner() {
-    abortAllJobs();
-    delete _aQuery;
-    delete _dbThread;
-}
+DetailedViewJobRunner::~DetailedViewJobRunner() { abortAllJobs(); }
 
 void DetailedViewJobRunner::addJob(DetailedViewJob *job) { _jobs << job; }
 
@@ -367,7 +360,7 @@ void DetailedViewJobRunner::runNextJob() {
     if (_currentJob->sql().isEmpty())
         runNextJob();
     else {
-        if (!_aQuery->exec(_currentJob->sql()))
+        if (!_aQuery.exec(_currentJob->sql()))
             qWarning("%s %d: %s", __FILE__, __LINE__, "Unable to start background job");
     }
 }
@@ -383,7 +376,7 @@ void DetailedViewJobRunner::abortCurrentJob() {
     // Do we have a job running?
     if (_currentJob) {
         // Then stop its execution
-        _aQuery->abort();
+        _aQuery.abort();
         // Flush events that may have been posted by the DB thread
         _ignoreJobs = true;
         QCoreApplication::processEvents(QEventLoop::ExcludeUserInputEvents |
