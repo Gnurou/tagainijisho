@@ -77,9 +77,6 @@ add_subdirectory(i18n)
 # Source code
 add_subdirectory(src)
 
-# Docs
-add_subdirectory(doc)
-
 # Packaging stuff
 add_subdirectory(pack)
 

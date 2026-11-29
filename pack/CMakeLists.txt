@@ -59,7 +59,6 @@ if(UNIX AND APPLE)
   set(EXE_DIR "${ROOT_DIR}/MacOS")
   set(DB_DIR ${EXE_DIR})
   set(I18N_DIR "${EXE_DIR}/i18n")
-  set(DOC_DIR "${EXE_DIR}/doc")
   set(SYS_QT_I18N_DIR "/Developer/Applications/Qt/translations")
 
   # Other UNIX?
@@ -68,7 +67,6 @@ elseif(UNIX)
   set(ROOT_DIR share/tagainijisho)
   set(DB_DIR ${ROOT_DIR})
   set(I18N_DIR ${ROOT_DIR}/i18n)
-  set(DOC_DIR ${ROOT_DIR}/doc)
   set(RESOURCES_DIR ${ROOT_DIR})
 
   # Desktop and icon files
@@ -132,7 +130,6 @@ elseif(WIN32)
 
   set(DB_DIR ".")
   set(I18N_DIR "./i18n")
-  set(DOC_DIR "./doc")
   # TODO this is probably incorrect...
   set(SYS_QT_I18N_DIR "${CMAKE_INSTALL_PREFIX}/share/qt/translations")
 
@@ -196,20 +193,6 @@ if(EXISTS ${SYS_QT_I18N_DIR})
   endforeach(LANG ${UI_LANG})
 endif(EXISTS ${SYS_QT_I18N_DIR})
 
-# Documentation
-if(EXISTS ${CMAKE_SOURCE_DIR}/doc/manual.html)
-  install(
-    FILES ${CMAKE_SOURCE_DIR}/doc/manual.html
-    DESTINATION ${DOC_DIR}
-    COMPONENT Docs)
-  install(
-    DIRECTORY ${CMAKE_SOURCE_DIR}/doc/images
-    DESTINATION ${DOC_DIR}
-    COMPONENT Docs)
-else(EXISTS ${CMAKE_SOURCE_DIR}/doc/manual.html)
-  message(STATUS "Warning, docs were not generated")
-endif()
-
 # Custom install targets
 add_custom_target(install_runtime ${CMAKE_COMMAND} -D "COMPONENT=Runtime" -P
                                   "${CMAKE_BINARY_DIR}/cmake_install.cmake")
@@ -223,11 +206,7 @@ add_custom_target(install_i18n ${CMAKE_COMMAND} -D "COMPONENT=I18n" -P
 add_dependencies(install_i18n i18n)
 add_custom_target(install_icons ${CMAKE_COMMAND} -D "COMPONENT=Icons" -P
                                 "${CMAKE_BINARY_DIR}/cmake_install.cmake")
-add_custom_target(install_docs ${CMAKE_COMMAND} -D "COMPONENT=Docs" -P
-                               "${CMAKE_BINARY_DIR}/cmake_install.cmake")
-add_dependencies(install_docs docs)
 add_custom_target(install_nonarch)
-add_dependencies(install_nonarch install_databases install_i18n install_icons
-                 install_docs)
+add_dependencies(install_nonarch install_databases install_i18n install_icons)
 
 include(CPack)

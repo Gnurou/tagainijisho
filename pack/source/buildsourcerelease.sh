@@ -11,7 +11,6 @@ cd $BASEDIR
 mkdir -p build_src
 cd build_src
 cmake -G "Unix Makefiles" ../gitexport
-make docs
 make package_source
 mv tagainijisho-${VERSION}.tar.gz $curpath
 cd ..
