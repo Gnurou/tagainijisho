@@ -64,11 +64,9 @@ void messageHandler(QtMsgType type, const QMessageLogContext &context, const QSt
     case QtDebugMsg:
         fprintf(stderr, "Debug: %s\n", str);
         break;
-#if QT_VERSION >= 0x050500
     case QtInfoMsg:
         fprintf(stderr, "Info: %s\n", str);
         break;
-#endif
     case QtWarningMsg:
         fprintf(stderr, "Warning: %s\n", str);
         break;
