@@ -52,7 +52,7 @@ class EntriesPrinter : public QObject {
     void prepareAndPrintBookletJob(QPrinter *printer);
 
   public:
-    EntriesPrinter(QWidget *parent = 0);
+    EntriesPrinter(QWidget *parent = nullptr);
 
     void print(const QModelIndexList &entries, QPrinter *printer);
     void printPreview(const QModelIndexList &entries, QPrinter *printer);

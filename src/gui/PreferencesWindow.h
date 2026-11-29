@@ -53,7 +53,7 @@ class PreferencesWindowCategory : public QWidget {
     virtual void updateUI() {}
 
   public:
-    PreferencesWindowCategory(const QString &name, QWidget *parent = 0);
+    PreferencesWindowCategory(const QString &name, QWidget *parent = nullptr);
     const QString &name() const { return _name; }
 };
 
@@ -66,7 +66,7 @@ class PreferencesWindow : public QDialog, private Ui::PreferencesWindow {
     void applySettings();
 
   public:
-    PreferencesWindow(QWidget *parent = 0, Qt::WindowFlags f = Qt::WindowFlags());
+    PreferencesWindow(QWidget *parent = nullptr, Qt::WindowFlags f = Qt::WindowFlags());
     void addCategory(PreferencesWindowCategory *category);
 
     static void addPanel(const QMetaObject *panel) { _pluginPanels << panel; }
@@ -90,7 +90,7 @@ class GeneralPreferences : public PreferencesWindowCategory, private Ui::General
     void updateNextCheckLabel();
 
   public:
-    GeneralPreferences(QWidget *parent = 0);
+    GeneralPreferences(QWidget *parent = nullptr);
 };
 
 class EntryDelegatePreferences : public QWidget, private Ui::EntryDelegatePreferences {
@@ -116,7 +116,7 @@ class EntryDelegatePreferences : public QWidget, private Ui::EntryDelegatePrefer
     void setTwoLinesDisplay();
 
   public:
-    EntryDelegatePreferences(QWidget *parent = 0);
+    EntryDelegatePreferences(QWidget *parent = nullptr);
     /**
      * Sets which preferences are changed by this preferences instance. This
      * method MUST be called before any call to refresh or whatever else
@@ -149,7 +149,7 @@ class ResultsViewPreferences : public PreferencesWindowCategory,
     void refresh() override;
 
   public:
-    ResultsViewPreferences(QWidget *parent = 0);
+    ResultsViewPreferences(QWidget *parent = nullptr);
 };
 
 #include "gui/ui_ListsViewPreferences.h"
@@ -164,7 +164,7 @@ class ListsViewPreferences : public PreferencesWindowCategory, private Ui::Lists
     void onSmoothScrollingToggled(bool value) { _view->setSmoothScrolling(value); }
 
   public:
-    ListsViewPreferences(QWidget *parent = 0);
+    ListsViewPreferences(QWidget *parent = nullptr);
 
   public slots:
     void applySettings() override;
@@ -174,7 +174,7 @@ class ListsViewPreferences : public PreferencesWindowCategory, private Ui::Lists
 class PreferencesDetailedViewExample : public DetailedView {
     Q_OBJECT
   public:
-    PreferencesDetailedViewExample(QWidget *parent = 0);
+    PreferencesDetailedViewExample(QWidget *parent = nullptr);
 
   public slots:
     void redrawKanasHeader(const QFont &font);
@@ -207,7 +207,7 @@ class DetailedViewPreferences : public PreferencesWindowCategory,
     void updateUI() override;
 
   public:
-    DetailedViewPreferences(QWidget *parent = 0);
+    DetailedViewPreferences(QWidget *parent = nullptr);
 };
 
 #include "gui/ui_DataPreferences.h"
@@ -217,7 +217,7 @@ class DataPreferences : public PreferencesWindowCategory, private Ui::DataPrefer
     void onWipeUserDataButtonPushed();
 
   public:
-    DataPreferences(QWidget *parent = 0);
+    DataPreferences(QWidget *parent = nullptr);
 };
 
 class QGridLayout;
@@ -236,7 +236,7 @@ class PreferencesFontChooser : public QWidget {
 
   public:
     PreferencesFontChooser(const QString &whatFor, const QFont &defaultFont = QFont(),
-                           QWidget *parent = 0);
+                           QWidget *parent = nullptr);
     const QFont &font() const { return _font; }
     void setFont(const QFont &f);
     void setDefault(bool def) { _default->setChecked(def); }

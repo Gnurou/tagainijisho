@@ -45,7 +45,7 @@
 #include <QUrl>
 #include <QUrlQuery>
 
-DetailedViewFonts *DetailedViewFonts::_instance = 0;
+DetailedViewFonts *DetailedViewFonts::_instance = nullptr;
 PreferenceItem<QString> DetailedViewFonts::textFont("mainWindow/detailedView", "textFont", "");
 PreferenceItem<QString> DetailedViewFonts::kanjiFont("mainWindow/detailedView", "kanjiFont", "");
 PreferenceItem<QString> DetailedViewFonts::kanaFont("mainWindow/detailedView", "kanaFont", "");
@@ -78,7 +78,7 @@ void DetailedView::removeEventFilter(QObject *obj) {
 
 DetailedView::DetailedView(QWidget *parent)
     : QTextBrowser(parent), _kanjiClickable(true), _historyEnabled(true), _dragEntryRef(0, 0),
-      _dragStarted(false), _history(historySize.value()), _entryView(0), _jobsRunner(this) {
+      _dragStarted(false), _history(historySize.value()), _entryView(nullptr), _jobsRunner(this) {
     // Add the default handlers if not already done (first instanciation)
     if (!DetailedViewLinkManager::getHandler(_entryHandler.scheme()))
         DetailedViewLinkManager::registerHandler(&_entryHandler);
@@ -199,7 +199,7 @@ void DetailedView::setSmoothScrolling(bool value) {
     if (value) {
         _scroller.setScrollBar(this->verticalScrollBar());
     } else {
-        _scroller.setScrollBar(0);
+        _scroller.setScrollBar(nullptr);
     }
 }
 
@@ -332,7 +332,7 @@ void DetailedView::mouseReleaseEvent(QMouseEvent *e) {
 }
 
 DetailedViewJobRunner::DetailedViewJobRunner(DetailedView *view, QObject *parent)
-    : QObject(parent), _view(view), _currentJob(0), _ignoreJobs(false) {
+    : QObject(parent), _view(view), _currentJob(nullptr), _ignoreJobs(false) {
     _dbThread = new DatabaseThread();
 
     _aQuery = new ASyncEntryLoader(_dbThread);
@@ -358,7 +358,7 @@ void DetailedViewJobRunner::runNextJob() {
         delete _currentJob;
     // No more job to run?
     if (_jobs.isEmpty()) {
-        _currentJob = 0;
+        _currentJob = nullptr;
         return;
     }
     _currentJob = _jobs.dequeue();
@@ -400,7 +400,7 @@ void DetailedViewJobRunner::abortCurrentJob() {
         //		QCoreApplication::removePostedEvents(this);
         // Delete the job
         delete _currentJob;
-        _currentJob = 0;
+        _currentJob = nullptr;
     }
 }
 
@@ -418,7 +418,7 @@ void DetailedViewJobRunner::onFirstResult() {
     if (_ignoreJobs)
         return;
 
-    Q_ASSERT(_currentJob != 0);
+    Q_ASSERT(_currentJob != nullptr);
     _currentJob->firstResult();
 }
 
@@ -427,7 +427,7 @@ void DetailedViewJobRunner::onResult(EntryPointer entry) {
     if (_ignoreJobs)
         return;
 
-    Q_ASSERT(_currentJob != 0);
+    Q_ASSERT(_currentJob != nullptr);
     _currentJob->result(entry);
     _view->addWatchEntry(entry);
     // Workaround for the fact QTextEdit does not seem to like when we change
@@ -442,14 +442,14 @@ void DetailedViewJobRunner::onCompleted() {
     if (_ignoreJobs)
         return;
 
-    Q_ASSERT(_currentJob != 0);
+    Q_ASSERT(_currentJob != nullptr);
     _currentJob->completed();
 
     runNextJob();
 }
 
 void DetailedViewJobRunner::onAborted() {
-    Q_ASSERT(_currentJob != 0);
+    Q_ASSERT(_currentJob != nullptr);
     runNextJob();
 }
 
@@ -608,7 +608,7 @@ bool DetailedViewLinkManager::registerHandler(DetailedViewLinkHandler *handler) 
 
 DetailedViewLinkHandler *DetailedViewLinkManager::getHandler(const QString &scheme) {
     if (!_handlers.contains(scheme))
-        return 0;
+        return nullptr;
     return _handlers[scheme];
 }
 

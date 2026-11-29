@@ -69,7 +69,7 @@ void messageHandler(QtMsgType type, const QMessageLogContext &context, const QSt
         break;
     case QtCriticalMsg:
         fprintf(stderr, "Critical: %s\n", str);
-        QMessageBox::critical(0, "Critical", str);
+        QMessageBox::critical(nullptr, "Critical", str);
         break;
     case QtFatalMsg:
         // TODO here a message should be emitted and caught by the main thread
@@ -78,7 +78,7 @@ void messageHandler(QtMsgType type, const QMessageLogContext &context, const QSt
         // Jisho fatal error", msg);
         fprintf(stderr, "Fatal: %s\n", str);
         QMessageBox::critical(
-            0, "Fatal error",
+            nullptr, "Fatal error",
             QString("%1\n\nUnrecoverable error, the program will now exit.").arg(msg));
         exit(1);
     }
@@ -170,7 +170,7 @@ static void copyLegacyUserDB() {
     if (legacyDataFile.exists()) {
         legacyDataFile.copy(Database::defaultDBFile());
         QMessageBox::information(
-            0, QCoreApplication::translate("main.cc", "Data migrated"),
+            nullptr, QCoreApplication::translate("main.cc", "Data migrated"),
             QCoreApplication::translate(
                 "main.cc", "Welcome to Tagaini Jisho %1! Your user data has successfully "
                            "been "
@@ -297,10 +297,10 @@ int main(int argc, char *argv[]) {
     }
     QStringList dbErrors;
     if (!Database::init(userDBFile, temporaryDB, dbErrors)) {
-        QMessageBox::critical(0, "Tagaini Jisho fatal error", dbErrors.join("<p>"));
+        QMessageBox::critical(nullptr, "Tagaini Jisho fatal error", dbErrors.join("<p>"));
         qFatal("All database fallbacks failed, exiting...");
     } else if (!dbErrors.empty()) {
-        QMessageBox::warning(0, "Tagaini Jisho warning", dbErrors.join("<p>"));
+        QMessageBox::warning(nullptr, "Tagaini Jisho warning", dbErrors.join("<p>"));
     }
 
     // Initialize tags

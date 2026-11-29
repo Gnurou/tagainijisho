@@ -30,7 +30,7 @@ class KanaSelector : public QWidget, private Ui::KanaSelector {
     Q_OBJECT
 
   public:
-    explicit KanaSelector(QWidget *parent = 0);
+    explicit KanaSelector(QWidget *parent = nullptr);
     ~KanaSelector() override;
 
     KanaView *kanaView() { return _kanaView; }

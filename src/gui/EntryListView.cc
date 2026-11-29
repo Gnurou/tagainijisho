@@ -38,11 +38,11 @@ PreferenceItem<int> EntryListView::displayModeSetting("mainWindow/lists", "displ
 
 EntryListView::EntryListView(QWidget *parent, EntryDelegateLayout *delegateLayout, bool viewOnly)
     : QTreeView(parent), _helper(this, delegateLayout, true, viewOnly),
-      _newListAction(QIcon(":/images/icons/document-new.png"), tr("New list..."), 0),
-      _rightClickNewListAction(_newListAction.icon(), _newListAction.text(), 0),
-      _deleteSelectionAction(QIcon(":/images/icons/delete.png"), tr("Delete"), 0),
-      _renameListAction(QIcon(), tr("Rename list..."), 0),
-      _goUpAction(QIcon(":/images/icons/go-up.png"), tr("Go up"), 0) {
+      _newListAction(QIcon(":/images/icons/document-new.png"), tr("New list..."), nullptr),
+      _rightClickNewListAction(_newListAction.icon(), _newListAction.text(), nullptr),
+      _deleteSelectionAction(QIcon(":/images/icons/delete.png"), tr("Delete"), nullptr),
+      _renameListAction(QIcon(), tr("Rename list..."), nullptr),
+      _goUpAction(QIcon(":/images/icons/go-up.png"), tr("Go up"), nullptr) {
     setHeaderHidden(true);
     setEditTriggers(QAbstractItemView::NoEditTriggers);
     EntryDelegate *delegate = new EntryDelegate(helper()->delegateLayout(), this);
@@ -95,7 +95,7 @@ void EntryListView::setSmoothScrolling(bool value) {
         setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
         scroller.setScrollBar(verticalScrollBar());
     } else {
-        scroller.setScrollBar(0);
+        scroller.setScrollBar(nullptr);
         setVerticalScrollMode(QAbstractItemView::ScrollPerItem);
     }
 }

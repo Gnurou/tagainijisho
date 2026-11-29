@@ -61,7 +61,7 @@ class SavedSearchesTreeWidget : public QTreeWidget {
     QList<SavedSearchTreeItem *> childsOf(SavedSearchTreeItem *parent);
 
   public:
-    SavedSearchesTreeWidget(QWidget *parent = 0);
+    SavedSearchesTreeWidget(QWidget *parent = nullptr);
 
   protected:
     void dropEvent(QDropEvent *event) override;
@@ -85,7 +85,7 @@ class SavedSearchesTreeWidget : public QTreeWidget {
 class SavedSearchesOrganizer : public QDialog, private Ui::SavedSearchesOrganizer {
     Q_OBJECT
   public:
-    SavedSearchesOrganizer(QWidget *parent = 0);
+    SavedSearchesOrganizer(QWidget *parent = nullptr);
 };
 
 #endif

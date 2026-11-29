@@ -25,7 +25,7 @@
 
 using namespace SQLite;
 
-Connection::Connection() : _handler(0) {
+Connection::Connection() : _handler(nullptr) {
 #ifdef DEBUG_TRANSACTIONS
     _tr_count = 0;
 #endif
@@ -56,7 +56,7 @@ bool Connection::connect(const QString &dbFile, OpenFlags flags) {
     sqlite3_enable_shared_cache(1);
 
     int res = sqlite3_open_v2(dbFile.toUtf8().data(), &_handler,
-                              SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, 0);
+                              SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nullptr);
     updateError();
     if (res != SQLITE_OK)
         goto err;
@@ -80,7 +80,7 @@ bool Connection::connect(const QString &dbFile, OpenFlags flags) {
 err:
     if (_handler) {
         sqlite3_free(_handler);
-        _handler = 0;
+        _handler = nullptr;
     }
     return false;
 }
@@ -103,7 +103,7 @@ bool Connection::close() {
     }
     // Handle is invalid, so we cannot use updateError to get the error
     _lastError = Error();
-    _handler = 0;
+    _handler = nullptr;
     _dbFile.clear();
     return true;
 }
@@ -120,7 +120,7 @@ const Error &Connection::lastError() const { return _lastError; }
 
 bool Connection::exec(const QString &statement) {
     sqlite3_stmt *stmt;
-    int res = sqlite3_prepare_v2(_handler, statement.toUtf8().data(), -1, &stmt, 0);
+    int res = sqlite3_prepare_v2(_handler, statement.toUtf8().data(), -1, &stmt, nullptr);
     if (res != SQLITE_OK) {
         updateError();
 #ifdef DEBUG_QUERIES

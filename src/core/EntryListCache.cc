@@ -18,7 +18,7 @@
 #include "EntryListCache.h"
 #include "Database.h"
 
-EntryListCache *EntryListCache::_instance = 0;
+EntryListCache *EntryListCache::_instance = nullptr;
 
 EntryListCache::EntryListCache() : _dbAccess(LISTS_DB_TABLES_PREFIX) {
     if (!_connection.connect(Database::userDBFile())) {
@@ -50,7 +50,7 @@ EntryListCache &EntryListCache::instance() {
 
 void EntryListCache::cleanup() {
     delete _instance;
-    _instance = 0;
+    _instance = nullptr;
 }
 
 EntryList *EntryListCache::_get(quint64 id) {

@@ -26,16 +26,16 @@
 #include <QModelIndexList>
 
 EntryMenu::EntryMenu(QObject *parent)
-    : QObject(parent), copyWritingAction(0), copyReadingAction(0),
-      addToStudyAction(QIcon(":/images/icons/flag-blue.png"), tr("Add to &study list"), 0),
+    : QObject(parent), copyWritingAction(nullptr), copyReadingAction(nullptr),
+      addToStudyAction(QIcon(":/images/icons/flag-blue.png"), tr("Add to &study list"), nullptr),
       removeFromStudyAction(QIcon(":/images/icons/flag-black.png"), tr("Remove from &study list"),
-                            0),
-      alreadyKnownAction(QIcon(":/images/icons/flag-green.png"), tr("Already &known"), 0),
-      resetTrainingAction(QIcon(":/images/icons/flag-red.png"), tr("&Reset score"), 0),
-      setTagsAction(QIcon(":/images/icons/tags.png"), tr("Set &tags..."), 0),
-      addTagsAction(QIcon(":/images/icons/tags-add.png"), tr("&Add tags..."), 0),
-      setNotesAction(QIcon(":/images/icons/notes.png"), tr("Edit &notes..."), 0),
-      lastTagsMenu(tr("Recently added tags..."), 0) {
+                            nullptr),
+      alreadyKnownAction(QIcon(":/images/icons/flag-green.png"), tr("Already &known"), nullptr),
+      resetTrainingAction(QIcon(":/images/icons/flag-red.png"), tr("&Reset score"), nullptr),
+      setTagsAction(QIcon(":/images/icons/tags.png"), tr("Set &tags..."), nullptr),
+      addTagsAction(QIcon(":/images/icons/tags-add.png"), tr("&Add tags..."), nullptr),
+      setNotesAction(QIcon(":/images/icons/notes.png"), tr("Edit &notes..."), nullptr),
+      lastTagsMenu(tr("Recently added tags..."), nullptr) {
     lastTagsMenu.setIcon(QIcon(":/images/icons/tags-add.png"));
     setEnabledAll(false);
     connect(&lastTagsMenu, &QMenu::aboutToShow, this, &EntryMenu::makeLastTagsMenu);

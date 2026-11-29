@@ -49,7 +49,7 @@ template <> void DBListEntry<EntryListData>::readDataValues(SQLite::Query &query
 typedef DBListEntry<EntryListData> EntryListEntry;
 class EntryListDBAccess : public DBList<EntryListData> {
   public:
-    EntryListDBAccess(const QString &tableName, SQLite::Connection *connection = 0);
+    EntryListDBAccess(const QString &tableName, SQLite::Connection *connection = nullptr);
     /**
      * Create the database index that makes looking from data fast.
      */

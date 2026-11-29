@@ -81,7 +81,7 @@ QSize EditEntryNotesDialogEntryDelegate::sizeHint(const QStyleOptionViewItem &op
 }
 
 EditEntryNotesDialog::EditEntryNotesDialog(Entry &entry, QWidget *parent)
-    : QDialog(parent), currentNote(0) {
+    : QDialog(parent), currentNote(nullptr) {
     restoreGeometry(windowGeometry.value());
 
     setWindowTitle(tr("Notes for %1").arg(entry.name()));
@@ -126,10 +126,10 @@ EditEntryNotesDialog::~EditEntryNotesDialog() { windowGeometry.set(saveGeometry(
 void EditEntryNotesDialog::displayNote(const QItemSelection &selected,
                                        const QItemSelection &deselected) {
     // Update current note if changed
-    if (currentNote != 0 && currentNote->note() != textEdit->toPlainText())
+    if (currentNote != nullptr && currentNote->note() != textEdit->toPlainText())
         model->setData(deselected.indexes()[0], textEdit->toPlainText());
 
-    currentNote = 0;
+    currentNote = nullptr;
     textEdit->clear();
     textEdit->setEnabled(false);
     deleteButton->setEnabled(false);
@@ -153,7 +153,7 @@ void EditEntryNotesDialog::newNote() {
 
 void EditEntryNotesDialog::deleteNote() {
     textEdit->clear();
-    currentNote = 0;
+    currentNote = nullptr;
     deleteButton->setEnabled(false);
     textEdit->setEnabled(false);
     model->removeRow(view->selectionModel()->selectedIndexes()[0].row());
@@ -161,6 +161,6 @@ void EditEntryNotesDialog::deleteNote() {
 
 void EditEntryNotesDialog::closeEvent(QCloseEvent *event) {
     // Update current note if changed
-    if (currentNote != 0 && currentNote->note() != textEdit->toPlainText())
+    if (currentNote != nullptr && currentNote->note() != textEdit->toPlainText())
         model->setData(view->selectionModel()->selectedIndexes()[0], textEdit->toPlainText());
 }

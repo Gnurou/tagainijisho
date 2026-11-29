@@ -23,14 +23,14 @@
 #include <QWheelEvent>
 
 ScrollBarSmoothScroller::ScrollBarSmoothScroller(QObject *parent)
-    : QObject(parent), _scrollee(0), _delta(0) {
+    : QObject(parent), _scrollee(nullptr), _delta(0) {
     _timer.setInterval(20);
     _timer.setSingleShot(false);
     connect(&_timer, &QTimer::timeout, this, &ScrollBarSmoothScroller::updateAnimationState);
 }
 
 ScrollBarSmoothScroller::ScrollBarSmoothScroller(QScrollBar *bar, QObject *parent)
-    : QObject(parent), _scrollee(0), _delta(0) {
+    : QObject(parent), _scrollee(nullptr), _delta(0) {
     _timer.setInterval(20);
     _timer.setSingleShot(false);
     connect(&_timer, &QTimer::timeout, this, &ScrollBarSmoothScroller::updateAnimationState);

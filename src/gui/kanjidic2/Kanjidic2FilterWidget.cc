@@ -80,7 +80,7 @@ Kanjidic2FilterWidget::Kanjidic2FilterWidget(QWidget *parent)
         _radicals = new TJLineEdit(componentsGroupBox);
         connect(_radicals, &QLineEdit::textChanged, this, &Kanjidic2FilterWidget::commandUpdate);
         // _radKSelector will be allocated the first time it is used
-        _radKSelector = 0;
+        _radKSelector = nullptr;
         _radicals->installEventFilter(this);
         vLayout->addWidget(_radicals);
         label = new QLabel(tr("Components"), componentsGroupBox);
@@ -91,7 +91,7 @@ Kanjidic2FilterWidget::Kanjidic2FilterWidget(QWidget *parent)
         _components->setValidator(kanjiValidator);
         connect(_components, &QLineEdit::textChanged, this, &Kanjidic2FilterWidget::commandUpdate);
         // _compKSelector will be allocated the first time it is used
-        _compKSelector = 0;
+        _compKSelector = nullptr;
         _components->installEventFilter(this);
         vLayout->addWidget(_components);
     }
@@ -219,7 +219,7 @@ bool Kanjidic2FilterWidget::eventFilter(QObject *watched, QEvent *event) {
         switch (event->type()) {
         // Automatically popup the selector on focus
         case QEvent::FocusIn: {
-            KanjiSelector *selector = 0;
+            KanjiSelector *selector = nullptr;
             bool justCreated = false;
             // Create the selector if this is the first time we use it
             if (focusWidget == _radicals && !_radKSelector) {

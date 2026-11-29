@@ -22,7 +22,7 @@
 #include "gui/SingleEntryView.h"
 #include "gui/TagsDialogs.h"
 
-SingleEntryView::SingleEntryView(QObject *parent) : EntryMenu(parent), _entry(0) {
+SingleEntryView::SingleEntryView(QObject *parent) : EntryMenu(parent), _entry(nullptr) {
     connect(&copyWritingAction, &QAction::triggered, this, &SingleEntryView::copyWriting);
     connect(&copyReadingAction, &QAction::triggered, this, &SingleEntryView::copyReading);
     connect(&addToStudyAction, &QAction::triggered, this, &SingleEntryView::addToStudy);

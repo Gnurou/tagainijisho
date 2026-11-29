@@ -31,7 +31,7 @@ class JMdictEntryFormatter : public EntryFormatter {
     QMap<QString, QString> _exampleSentencesServices;
 
   protected:
-    JMdictEntryFormatter(QObject *parent = 0);
+    JMdictEntryFormatter(QObject *parent = nullptr);
     ~JMdictEntryFormatter() override {}
 
   public:

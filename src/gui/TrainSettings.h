@@ -30,7 +30,7 @@ class TrainSettings : public QDialog, private Ui::TrainSettings {
     static PreferenceItem<int> biasPref;
 
     enum { BIAS_RANDOM = 0, BIAS_SCORE = 1 };
-    TrainSettings(QWidget *parent = 0);
+    TrainSettings(QWidget *parent = nullptr);
 
     static const QString MINDATE_DEFAULT;
     static const QString MAXDATE_DEFAULT;

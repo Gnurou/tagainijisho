@@ -37,7 +37,7 @@ class EntryTypeFilterWidget : public SearchFilterWidget {
     void _reset() override;
 
   public:
-    EntryTypeFilterWidget(QWidget *parent = 0);
+    EntryTypeFilterWidget(QWidget *parent = nullptr);
     QString name() const override { return "entrytypeselector"; }
     QString currentTitle() const override { return tr("Entry type filter"); }
     QString currentCommand() const override;

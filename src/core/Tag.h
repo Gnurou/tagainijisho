@@ -36,7 +36,7 @@ class TagsListModel : public QAbstractListModel {
     QStringList _data;
 
   public:
-    TagsListModel(QObject *parent = 0) : QAbstractListModel(parent) {}
+    TagsListModel(QObject *parent = nullptr) : QAbstractListModel(parent) {}
     ~TagsListModel() override {}
     int rowCount(const QModelIndex &parent = QModelIndex()) const override { return _data.size(); }
     QVariant data(const QModelIndex &index, int role) const override;

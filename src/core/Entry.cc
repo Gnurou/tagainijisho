@@ -23,7 +23,7 @@
 #include <QDebug>
 
 Entry::Entry(EntryType type, EntryId id)
-    : QObject(0), _type(type), _id(id), _dateAdded(), _dateLastTrain(), _dateLastMistake(),
+    : QObject(nullptr), _type(type), _id(id), _dateAdded(), _dateLastTrain(), _dateLastMistake(),
       _nbTrained(0), _nbSuccess(0), _score(0), _frequency(-1) {}
 
 Entry::~Entry() {}

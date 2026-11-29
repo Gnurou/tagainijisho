@@ -86,7 +86,7 @@ void KanjiResultsView::onSelectionChanged() {
 void KanjiResultsView::startReceive() { clear(); }
 
 void KanjiResultsView::addItem(const QString &kanji) {
-    QGraphicsSimpleTextItem *item = new KanjiGraphicsItem(kanji, 0);
+    QGraphicsSimpleTextItem *item = new KanjiGraphicsItem(kanji, nullptr);
     item->setFont(kanjiFont);
     item->setBrush(QGuiApplication::palette().brush(QPalette::ColorRole::WindowText));
     _scene.addItem(item);

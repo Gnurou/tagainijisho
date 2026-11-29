@@ -26,7 +26,7 @@
 class KanjiValidator : public QValidator {
     Q_OBJECT
   public:
-    KanjiValidator(QObject *parent = 0);
+    KanjiValidator(QObject *parent = nullptr);
 
     State validate(QString &input, int &pos) const override;
 };

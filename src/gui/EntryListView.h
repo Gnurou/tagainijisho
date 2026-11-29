@@ -50,7 +50,7 @@ class EntryListView : public QTreeView {
                           const QItemSelection &deselected) override;
 
   public:
-    EntryListView(QWidget *parent = 0, EntryDelegateLayout *delegateLayout = 0,
+    EntryListView(QWidget *parent = nullptr, EntryDelegateLayout *delegateLayout = nullptr,
                   bool viewOnly = false);
     EntriesViewHelper *helper() { return &_helper; }
 

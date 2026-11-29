@@ -27,7 +27,7 @@ class EntryListWidget : public SearchFilterWidget, private Ui::EntryListWidget {
     void _reset() override {}
 
   public:
-    EntryListWidget(QWidget *parent = 0);
+    EntryListWidget(QWidget *parent = nullptr);
     QString name() const override { return "lists"; }
     QString currentTitle() const override { return tr("Lists"); }
     QString currentCommand() const override { return ""; }

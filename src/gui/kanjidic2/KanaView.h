@@ -38,7 +38,7 @@ class KanaModel : public QAbstractTableModel {
     TextTools::KanaTable *_kanaTable;
 
   public:
-    KanaModel(QObject *parent = 0);
+    KanaModel(QObject *parent = nullptr);
     int rowCount(const QModelIndex &parent = QModelIndex()) const override;
     int columnCount(const QModelIndex &parent = QModelIndex()) const override;
     QVariant headerData(int section, Qt::Orientation orientation,
@@ -69,7 +69,7 @@ class KanaView : public QTableView {
     void updateLayout();
 
   public:
-    KanaView(QWidget *parent = 0, bool viewOnly = false);
+    KanaView(QWidget *parent = nullptr, bool viewOnly = false);
     EntriesViewHelper *helper() { return &_helper; }
 
     bool showObsolete() const { return _model.showObsolete(); }

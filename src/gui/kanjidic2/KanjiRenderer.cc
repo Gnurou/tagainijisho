@@ -171,7 +171,7 @@ void KanjiRenderer::Stroke::render(QPainter *painter, qreal dLength, qreal start
     }
 }
 
-KanjiRenderer::KanjiRenderer() : _kanji(0) {}
+KanjiRenderer::KanjiRenderer() : _kanji(nullptr) {}
 
 KanjiRenderer::KanjiRenderer(ConstKanjidic2EntryPointer kanji) { setKanji(kanji); }
 
@@ -267,7 +267,7 @@ void KanjiRenderer::renderGrid(QPainter *painter) {
 
 const KanjiRenderer::Stroke *KanjiRenderer::strokeFor(const KanjiStroke &stroke) const {
     if (!_strokesMap.contains(&stroke))
-        return 0;
+        return nullptr;
     else
         return _strokesMap[&stroke];
 }

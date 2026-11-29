@@ -137,7 +137,7 @@ void SearchWidget::addSearchFilter(SearchFilterWidget *sWidget) {
 
 SearchFilterWidget *SearchWidget::getSearchFilter(const QString &name) {
     if (!_searchFilterWidgets.contains(name))
-        return 0;
+        return nullptr;
     return _searchFilterWidgets[name];
 }
 

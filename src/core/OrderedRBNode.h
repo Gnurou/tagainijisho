@@ -387,7 +387,7 @@ template <class TreeBase> void OrderedRBTree<TreeBase>::insertCase2(Node *insert
 template <class TreeBase> void OrderedRBTree<TreeBase>::insertCase3(Node *inserted) {
     Node *_uncle = uncle(inserted);
     // Parent and uncle red? Recolor them.
-    if (_uncle != 0 && _uncle->color() == Color::Red) {
+    if (_uncle != nullptr && _uncle->color() == Color::Red) {
         Node *_grandParent = grandParent(inserted);
         inserted->parent()->setColor(Color::Black);
         _uncle->setColor(Color::Black);

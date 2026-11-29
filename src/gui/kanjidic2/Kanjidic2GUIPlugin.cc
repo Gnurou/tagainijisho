@@ -56,16 +56,17 @@ const QString Kanjidic2GUIPlugin::kanjiGrades[] = {
     QT_TRANSLATE_NOOP("Kanjidic2GUIPlugin", "Used for names (2)"),
 };
 
-Kanjidic2GUIPlugin *Kanjidic2GUIPlugin::_instance = 0;
+Kanjidic2GUIPlugin *Kanjidic2GUIPlugin::_instance = nullptr;
 
 PreferenceItem<bool> Kanjidic2GUIPlugin::kanjiTooltipEnabled("kanjidic", "kanjiTooltipEnabled",
                                                              true);
 
 Kanjidic2GUIPlugin::Kanjidic2GUIPlugin()
-    : Plugin("kanjidic2GUI"), _flashKL(0), _flashKS(0), _flashML(0), _flashMS(0),
-      _readingPractice(0), _showKanjiPopup(0), _linkHandler(0), _wordsLinkHandler(0),
-      _componentsLinkHandler(0), _filter(0), _trainer(0), _readingTrainer(0), _cAction(0),
-      _kAction(0), _dragStarted(false), _dragEntryRef(0) {
+    : Plugin("kanjidic2GUI"), _flashKL(nullptr), _flashKS(nullptr), _flashML(nullptr),
+      _flashMS(nullptr), _readingPractice(nullptr), _showKanjiPopup(nullptr), _linkHandler(nullptr),
+      _wordsLinkHandler(nullptr), _componentsLinkHandler(nullptr), _filter(nullptr),
+      _trainer(nullptr), _readingTrainer(nullptr), _cAction(nullptr), _kAction(nullptr),
+      _dragStarted(false), _dragEntryRef(0) {
     _instance = this;
 }
 
@@ -149,7 +150,7 @@ bool Kanjidic2GUIPlugin::onRegister() {
     MainWindow::instance()->addAction(_showKanjiPopup);
 
     // Register the searchbar extender
-    _filter = new Kanjidic2FilterWidget(0);
+    _filter = new Kanjidic2FilterWidget(nullptr);
     mainWindow->searchWidget()->addSearchFilter(_filter);
 
     // Register the detailed view event filter
@@ -172,42 +173,42 @@ bool Kanjidic2GUIPlugin::onUnregister() {
 
     mainWindow->removeAction(_showKanjiPopup);
     delete _showKanjiPopup;
-    _showKanjiPopup = 0;
+    _showKanjiPopup = nullptr;
 
     // Remove the search extender
     mainWindow->searchWidget()->removeSearchFilterWidget(_filter->name());
     delete _filter;
-    _filter = 0;
+    _filter = nullptr;
     // Remove the components searchers
     delete _cAction;
-    _cAction = 0;
+    _cAction = nullptr;
     delete _kAction;
-    _kAction = 0;
+    _kAction = nullptr;
 
     // Remove the kana dock widget
     delete _kanaDockWidget;
 
     // Remove the main window entries
     delete _flashKL;
-    _flashKL = 0;
+    _flashKL = nullptr;
     delete _flashKS;
-    _flashKS = 0;
+    _flashKS = nullptr;
     delete _flashML;
-    _flashML = 0;
+    _flashML = nullptr;
     delete _flashMS;
-    _flashMS = 0;
+    _flashMS = nullptr;
     delete _readingPractice;
-    _readingPractice = 0;
+    _readingPractice = nullptr;
     // Remove the link handlers
     DetailedViewLinkManager::removeHandler(_linkHandler);
     delete _linkHandler;
-    _linkHandler = 0;
+    _linkHandler = nullptr;
     DetailedViewLinkManager::removeHandler(_wordsLinkHandler);
     delete _wordsLinkHandler;
-    _wordsLinkHandler = 0;
+    _wordsLinkHandler = nullptr;
     DetailedViewLinkManager::removeHandler(_componentsLinkHandler);
     delete _componentsLinkHandler;
-    _componentsLinkHandler = 0;
+    _componentsLinkHandler = nullptr;
     // Remove the formatter
     EntryFormatter::removeFormatter(KANJIDIC2ENTRY_GLOBALID);
     return true;
@@ -275,7 +276,7 @@ void Kanjidic2GUIPlugin::trainingMeaningSet() {
     training(YesNoTrainer::Translation, queryString);
 }
 
-void Kanjidic2GUIPlugin::trainerDeleted() { _trainer = 0; }
+void Kanjidic2GUIPlugin::trainerDeleted() { _trainer = nullptr; }
 
 void Kanjidic2GUIPlugin::readingPractice() {
     bool restart = false;
@@ -313,7 +314,7 @@ void Kanjidic2GUIPlugin::popupDetailedViewKanjiEntry() {
     }
 }
 
-void Kanjidic2GUIPlugin::readingTrainerDeleted() { _readingTrainer = 0; }
+void Kanjidic2GUIPlugin::readingTrainerDeleted() { _readingTrainer = nullptr; }
 
 bool Kanjidic2GUIPlugin::eventFilter(QObject *obj, QEvent *_event) {
     DetailedView *view(qobject_cast<DetailedView *>(obj->parent()));
@@ -426,7 +427,7 @@ bool Kanjidic2GUIPlugin::eventFilter(QObject *obj, QEvent *_event) {
     }
     case QEvent::ContextMenu: {
         QContextMenuEvent *event(static_cast<QContextMenuEvent *>(_event));
-        QMenu *menu = 0;
+        QMenu *menu = nullptr;
         SingleEntryView tview;
 
         // Are we on an entry link or a kanji character?
@@ -453,7 +454,7 @@ bool Kanjidic2GUIPlugin::eventFilter(QObject *obj, QEvent *_event) {
             }
         }
 
-        QAction *openAction(0);
+        QAction *openAction(nullptr);
         if (tview.entry()) {
             menu = new QMenu();
             openAction =

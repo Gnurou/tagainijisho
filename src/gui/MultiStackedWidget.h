@@ -40,7 +40,7 @@ class MultiStackedWidgetButton : public ElidedPushButton<QToolButton> {
     void onResetActionChanged();
 
   public:
-    MultiStackedWidgetButton(QAction *action, QAction *resetAction, QWidget *parent = 0);
+    MultiStackedWidgetButton(QAction *action, QAction *resetAction, QWidget *parent = nullptr);
     QWidget *altWidget() { return _altWidget; }
     void setAltWidget(QWidget *widget) { _altWidget = widget; }
 
@@ -64,7 +64,7 @@ class ToolBarWidget : public QWidgetAction {
     }
 
   public:
-    ToolBarWidget(QPair<QAction *, QAction *> actions, QObject *parent = 0)
+    ToolBarWidget(QPair<QAction *, QAction *> actions, QObject *parent = nullptr)
         : QWidgetAction(parent), _actions(actions) {}
 };
 
@@ -85,7 +85,7 @@ class MultiStackedWidget : public QWidget {
     bool eventFilter(QObject *watched, QEvent *event) override;
 
   public:
-    MultiStackedWidget(QWidget *parent = 0);
+    MultiStackedWidget(QWidget *parent = nullptr);
 
     QPair<QAction *, QAction *> addWidget(const QString &label, QWidget *widget);
     void removeWidget(QWidget *widget);

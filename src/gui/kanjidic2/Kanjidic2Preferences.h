@@ -51,7 +51,7 @@ class Kanjidic2Preferences : public PreferencesWindowCategory, private Ui::Kanji
     void refresh() override;
 
   public:
-    Q_INVOKABLE Kanjidic2Preferences(QWidget *parent = 0);
+    Q_INVOKABLE Kanjidic2Preferences(QWidget *parent = nullptr);
 };
 
 #endif

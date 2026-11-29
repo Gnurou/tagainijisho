@@ -24,7 +24,7 @@
 #include <QWeakPointer>
 #include <QtDebug>
 
-EntriesCache *EntriesCache::_instance = 0;
+EntriesCache *EntriesCache::_instance = nullptr;
 PreferenceItem<int> EntriesCache::cacheSize("", "entriesCacheSize", 1000);
 
 QDataStream &operator<<(QDataStream &out, const EntryRef &ref) {
@@ -51,7 +51,7 @@ void EntriesCache::init() {
 
 void EntriesCache::cleanup() {
     delete _instance;
-    _instance = 0;
+    _instance = nullptr;
 }
 
 bool EntriesCache::addLoader(EntryType type, EntryLoader *loader) {
@@ -70,7 +70,7 @@ bool EntriesCache::removeLoader(EntryType type) {
 
 EntryLoader *EntriesCache::loaderFor(EntryType type) {
     if (!_loaders.contains(type))
-        return 0;
+        return nullptr;
     return _loaders[type];
 }
 
@@ -87,7 +87,7 @@ EntryPointer EntriesCache::_get(EntryType type, EntryId id) {
 
     // Nope, we must load it from the database
     EntryLoader *loader = loaderFor(type);
-    Entry *entry = loader ? loader->loadEntry(id) : 0;
+    Entry *entry = loader ? loader->loadEntry(id) : nullptr;
     // If the entry is not found, do not add anything to the cache and return
     // a null pointer
     if (!entry) {

@@ -31,7 +31,7 @@ class JLPTFilterWidget : public SearchFilterWidget {
     void _reset() override;
 
   public:
-    JLPTFilterWidget(QWidget *parent = 0);
+    JLPTFilterWidget(QWidget *parent = nullptr);
     QString name() const override { return "jlptoptions"; }
     QString currentTitle() const override;
     QString currentCommand() const override;

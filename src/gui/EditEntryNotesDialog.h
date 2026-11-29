@@ -35,7 +35,7 @@ class EntryNotesModel : public QAbstractListModel {
 
   public:
     enum { NoteRole = Qt::UserRole };
-    EntryNotesModel(Entry &entry, QObject *parent = 0)
+    EntryNotesModel(Entry &entry, QObject *parent = nullptr)
         : QAbstractListModel(parent), _entry(entry) {}
 
     int rowCount(const QModelIndex &parent = QModelIndex()) const override {
@@ -54,7 +54,7 @@ class EntryNotesModel : public QAbstractListModel {
 class EditEntryNotesDialogEntryDelegate : public QStyledItemDelegate {
     Q_OBJECT
   public:
-    EditEntryNotesDialogEntryDelegate(QObject *parent = 0) : QStyledItemDelegate(parent) {}
+    EditEntryNotesDialogEntryDelegate(QObject *parent = nullptr) : QStyledItemDelegate(parent) {}
     QString displayText(const QVariant &value, const QLocale &locale) const override;
     QSize sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const override;
 };
@@ -77,7 +77,7 @@ class EditEntryNotesDialog : public QDialog {
     void deleteNote();
 
   public:
-    EditEntryNotesDialog(Entry &entry, QWidget *parent = 0);
+    EditEntryNotesDialog(Entry &entry, QWidget *parent = nullptr);
     ~EditEntryNotesDialog() override;
 
     void closeEvent(QCloseEvent *event) override;

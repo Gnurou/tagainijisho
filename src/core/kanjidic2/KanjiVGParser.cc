@@ -127,7 +127,7 @@ bool KanjiVGParser::parse(QXmlStreamReader &reader) {
     TAG_PRE(TAG_KANJI)
     KanjiVGItem kanji;
     quint8 strokeCounter(0);
-    int id(ATTR(ATTR_ID).mid(QString("kvg:kanji_").size()).toInt(0, 16));
+    int id(ATTR(ATTR_ID).mid(QString("kvg:kanji_").size()).toInt(nullptr, 16));
     bool shallInsert(TextTools::isJapaneseChar(TextTools::unicodeToSingleChar(id)));
     kanji.id = id;
     TAG_BEGIN(TAG_KANJI)

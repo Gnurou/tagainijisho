@@ -38,7 +38,7 @@
     return false
 
 QString Database::_userDBFile;
-Database *Database::_instance = 0;
+Database *Database::_instance = nullptr;
 QMap<QString, QString> Database::_attachedDBs;
 
 /**
@@ -443,10 +443,10 @@ void Database::stop() {
     // Close the database
     _instance->_connection.close();
     delete _instance;
-    _instance = 0;
+    _instance = nullptr;
 }
 
-Database::Database() : _tFile(0) { sqlite3ext_init(); }
+Database::Database() : _tFile(nullptr) { sqlite3ext_init(); }
 
 Database::~Database() {
     if (_tFile)

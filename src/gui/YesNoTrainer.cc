@@ -32,7 +32,8 @@
 PreferenceItem<QByteArray> YesNoTrainer::windowGeometry("trainWindow", "geometry", "");
 
 YesNoTrainer::YesNoTrainer(QWidget *parent)
-    : QWidget(parent), _trainingMode(Japanese), currentEntry(0), _query(Database::connection()) {
+    : QWidget(parent), _trainingMode(Japanese), currentEntry(nullptr),
+      _query(Database::connection()) {
     frontParts << "front";
     backParts << "back";
 

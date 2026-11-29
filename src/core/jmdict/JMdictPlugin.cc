@@ -33,7 +33,7 @@
 #define dictFileConfigString "jmdict/database"
 #define dictFileConfigDefault "jmdict.db"
 
-JMdictPlugin *JMdictPlugin::_instance = 0;
+JMdictPlugin *JMdictPlugin::_instance = nullptr;
 
 QMap<QString, QPair<QString, quint16>> JMdictPlugin::_posMap;
 QVector<QString> JMdictPlugin::_posShift;
@@ -46,7 +46,7 @@ QVector<QString> JMdictPlugin::_fieldShift;
 
 JMdictPlugin::JMdictPlugin() : Plugin("JMdict") { _instance = this; }
 
-JMdictPlugin::~JMdictPlugin() { _instance = 0; }
+JMdictPlugin::~JMdictPlugin() { _instance = nullptr; }
 
 QString JMdictPlugin::pluginInfo() const {
     return QString("<p><a "

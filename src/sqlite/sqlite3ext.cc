@@ -107,7 +107,7 @@ int register_tokenizer(sqlite3 *db, const char *zName, const sqlite3_tokenizer_m
     sqlite3_db_config(db, SQLITE_DBCONFIG_ENABLE_FTS3_TOKENIZER, 1, NULL);
 #endif
 
-    rc = sqlite3_prepare_v2(db, zSql, -1, &pStmt, 0);
+    rc = sqlite3_prepare_v2(db, zSql, -1, &pStmt, nullptr);
     if (rc != SQLITE_OK) {
         return rc;
     }
@@ -155,7 +155,7 @@ static int katakanaCreate(int argc, const char *const *argv, sqlite3_tokenizer *
     katakana_tokenizer *t;
 
     t = (katakana_tokenizer *)sqlite3_malloc(sizeof(*t));
-    if (t == NULL)
+    if (t == nullptr)
         return SQLITE_NOMEM;
     memset(t, 0, sizeof(*t));
 
@@ -210,12 +210,12 @@ static int katakanaOpen(sqlite3_tokenizer *pTokenizer,      /* The tokenizer */
     katakana_tokenizer_cursor *c;
 
     c = (katakana_tokenizer_cursor *)sqlite3_malloc(sizeof(*c));
-    if (c == NULL)
+    if (c == nullptr)
         return SQLITE_NOMEM;
 
     memset(c, 0, sizeof(*c));
     c->pInput = pInput;
-    if (pInput == 0) {
+    if (pInput == nullptr) {
         c->nBytes = 0;
     } else if (nBytes < 0) {
         c->nBytes = (int)strlen(pInput);
@@ -224,7 +224,7 @@ static int katakanaOpen(sqlite3_tokenizer *pTokenizer,      /* The tokenizer */
     }
     c->iOffset = 0; /* start tokenizing at the beginning */
     c->iToken = 0;
-    c->pToken = NULL; /* no space allocated, yet. */
+    c->pToken = nullptr; /* no space allocated, yet. */
     c->nTokenAllocated = 0;
 
     *ppCursor = &c->base;
@@ -265,12 +265,12 @@ static int katakanaNext(sqlite3_tokenizer_cursor *pCursor, /* Cursor returned by
         if (c->nTokenAllocated <= strlen(c->replayToken + 1)) {
             c->nTokenAllocated = strlen(c->replayToken + 21);
             c->pToken = (char *)sqlite3_realloc(c->pToken, c->nTokenAllocated);
-            if (c->pToken == NULL)
+            if (c->pToken == nullptr)
                 return SQLITE_NOMEM;
         }
         strcpy(c->pToken, c->replayToken);
         free(c->replayToken);
-        c->replayToken = 0;
+        c->replayToken = nullptr;
         *ppToken = c->pToken;
         *pnBytes = strlen(c->pToken);
         *piStartOffset = c->replayStart;
@@ -298,7 +298,7 @@ static int katakanaNext(sqlite3_tokenizer_cursor *pCursor, /* Cursor returned by
             if (n + 1 > c->nTokenAllocated) {
                 c->nTokenAllocated = n + 21;
                 c->pToken = (char *)sqlite3_realloc(c->pToken, c->nTokenAllocated);
-                if (c->pToken == NULL)
+                if (c->pToken == nullptr)
                     return SQLITE_NOMEM;
             }
             for (i = 0; i < n; i++) {
@@ -355,12 +355,16 @@ void sqlite3ext_init() { sqlite3_auto_extension((void (*)())load_extensions); }
 
 int sqlite3ext_register_functions(sqlite3 *handler) {
     // Attach custom functions
-    sqlite3_create_function(handler, "regexp", 2, SQLITE_UTF8, 0, regexpFunc, 0, 0);
-    sqlite3_create_function(handler, "biased_random", 1, SQLITE_UTF8, 0, biased_random, 0, 0);
-    sqlite3_create_function(handler, "uniquecount", -1, SQLITE_UTF8, 0, 0, uniquecount_aggr_step,
-                            uniquecount_aggr_finalize);
-    sqlite3_create_function(handler, "ftscompress", 1, SQLITE_UTF8, 0, fts_compress, 0, 0);
-    sqlite3_create_function(handler, "ftsuncompress", 1, SQLITE_UTF8, 0, fts_uncompress, 0, 0);
+    sqlite3_create_function(handler, "regexp", 2, SQLITE_UTF8, nullptr, regexpFunc, nullptr,
+                            nullptr);
+    sqlite3_create_function(handler, "biased_random", 1, SQLITE_UTF8, nullptr, biased_random,
+                            nullptr, nullptr);
+    sqlite3_create_function(handler, "uniquecount", -1, SQLITE_UTF8, nullptr, nullptr,
+                            uniquecount_aggr_step, uniquecount_aggr_finalize);
+    sqlite3_create_function(handler, "ftscompress", 1, SQLITE_UTF8, nullptr, fts_compress, nullptr,
+                            nullptr);
+    sqlite3_create_function(handler, "ftsuncompress", 1, SQLITE_UTF8, nullptr, fts_uncompress,
+                            nullptr, nullptr);
 
     return SQLITE_OK;
 }

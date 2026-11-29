@@ -60,7 +60,7 @@ class SearchFilterWidget : public QWidget {
     virtual void _reset() = 0;
 
   public:
-    SearchFilterWidget(QWidget *parent = 0, const QString &feature = "");
+    SearchFilterWidget(QWidget *parent = nullptr, const QString &feature = "");
 
     /**
      * Returns the particular exclusive feature implemented by

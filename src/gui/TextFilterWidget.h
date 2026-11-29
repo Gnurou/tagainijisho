@@ -46,7 +46,7 @@ class TextFilterWidget : public SearchFilterWidget {
     void _reset() override;
 
   public:
-    TextFilterWidget(QWidget *parent = 0);
+    TextFilterWidget(QWidget *parent = nullptr);
     QString name() const override { return "searchtext"; }
     QString currentTitle() const override;
     QString currentCommand() const override { return text(); }

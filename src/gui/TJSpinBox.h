@@ -32,7 +32,8 @@ class TJSpinBox : public QSpinBox {
     QString textFromValue(int val) const override;
 
   public:
-    TJSpinBox(QWidget *parent = 0, const QString &validRegExp = "[0-9]*", unsigned int base = 10);
+    TJSpinBox(QWidget *parent = nullptr, const QString &validRegExp = "[0-9]*",
+              unsigned int base = 10);
     unsigned int base() const { return _base; }
 };
 

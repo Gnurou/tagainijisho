@@ -35,7 +35,8 @@ class EntryDelegateLayout : public QObject {
     QFont _defaultFont(FontRole role) const;
 
   public:
-    EntryDelegateLayout(QObject *parent = 0, EntryDelegateLayout::DisplayMode displayMode = OneLine,
+    EntryDelegateLayout(QObject *parent = nullptr,
+                        EntryDelegateLayout::DisplayMode displayMode = OneLine,
                         const QString &textFont = "", const QString &kanjiFont = "",
                         const QString &kanaFont = "");
     const QFont &font(FontRole role) const { return _font[role]; }
@@ -92,7 +93,7 @@ class EntryDelegate : public QStyledItemDelegate {
     quint8 _hiddenIcons;
 
   public:
-    EntryDelegate(EntryDelegateLayout *dLayout, QObject *parent = 0);
+    EntryDelegate(EntryDelegateLayout *dLayout, QObject *parent = nullptr);
     QSize sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const override;
     void paint(QPainter *painter, const QStyleOptionViewItem &option,
                const QModelIndex &index) const override;

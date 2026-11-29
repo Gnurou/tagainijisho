@@ -17,7 +17,7 @@
 
 #include "gui/ResultsViewWidget.h"
 
-ResultsViewWidget::ResultsViewWidget(QWidget *parent) : QWidget(parent), _results(0) {
+ResultsViewWidget::ResultsViewWidget(QWidget *parent) : QWidget(parent), _results(nullptr) {
     setupUi(this);
 }
 

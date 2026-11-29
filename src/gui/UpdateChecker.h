@@ -29,7 +29,7 @@ class UpdateChecker : public QObject {
     QNetworkAccessManager *_http;
 
   public:
-    UpdateChecker(const QString &versionURL, QObject *parent = 0);
+    UpdateChecker(const QString &versionURL, QObject *parent = nullptr);
     void checkForUpdates(bool beta = false);
     ~UpdateChecker() override;
 

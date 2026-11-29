@@ -46,9 +46,9 @@ static QList<QColor> colList(QList<QColor>()
                              << Qt::cyan << Qt::magenta << Qt::yellow);
 
 KanjiPlayer::KanjiPlayer(QWidget *parent)
-    : QWidget(parent), _timer(), _kanji(0), renderer(), _picture(), _state(STATE_STROKE),
+    : QWidget(parent), _timer(), _kanji(nullptr), renderer(), _picture(), _state(STATE_STROKE),
       _showGrid(showGridPref.value()), _showStrokesNumbers(showStrokesNumbersPref.value()),
-      _strokesNumbersSize(strokesNumbersSizePref.value()), _highlightedComponent(0) {
+      _strokesNumbersSize(strokesNumbersSizePref.value()), _highlightedComponent(nullptr) {
     setAnimationSpeed(animationSpeed.value());
     setDelayBetweenStrokes(delayBetweenStrokes.value());
     setAnimationLoopDelay(animationLoopDelay.value());
@@ -151,7 +151,7 @@ KanjiPlayer::KanjiPlayer(QWidget *parent)
 
 void KanjiPlayer::setKanji(const ConstKanjidic2EntryPointer &entry) {
     _kanji = entry;
-    _highlightedComponent = 0;
+    _highlightedComponent = nullptr;
     strokeCountLabel->setText("");
     playButton->setEnabled(true);
     renderer.setKanji(_kanji);
@@ -221,7 +221,7 @@ void KanjiPlayer::highlightComponent(const KanjiComponent *component) {
     update();
 }
 
-void KanjiPlayer::unHighlightComponent() { highlightComponent(0); }
+void KanjiPlayer::unHighlightComponent() { highlightComponent(nullptr); }
 
 void KanjiPlayer::renderCurrentState() {
     static const int strokes_size = 4;
@@ -274,7 +274,7 @@ void KanjiPlayer::renderCurrentState() {
     static const uchar HIGHLIGHT_RATIO = 135;
     // Render full strokes
     for (int i = 0; i < _strokesCpt; i++) {
-        const KanjiComponent *parent(0);
+        const KanjiComponent *parent(nullptr);
         if (highlightedComponent() && highlightedComponent()->strokes().contains(&kStrokes[i]))
             parent = highlightedComponent();
         else
@@ -296,7 +296,7 @@ void KanjiPlayer::renderCurrentState() {
     // Render partial stroke
     if (_state == STATE_STROKE && _strokesCpt < renderer.strokes().size()) {
         const KanjiRenderer::Stroke &currentStroke(renderer.strokes()[_strokesCpt]);
-        const KanjiComponent *parent(0);
+        const KanjiComponent *parent(nullptr);
         if (highlightedComponent() &&
             highlightedComponent()->strokes().contains(currentStroke.stroke()))
             parent = highlightedComponent();
@@ -348,7 +348,7 @@ bool KanjiPlayer::eventFilter(QObject *obj, QEvent *event) {
         QPainterPathStroker stroker;
         stroker.setWidth(20);
 
-        const KanjiComponent *comp(0);
+        const KanjiComponent *comp(nullptr);
         const QList<const KanjiComponent *> &kComponents(_kanji->rootComponents());
         for (const KanjiRenderer::Stroke &stroke : strokes) {
             QPainterPath nPath(stroker.createStroke(stroke.painterPath()));

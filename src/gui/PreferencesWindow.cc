@@ -71,7 +71,7 @@ PreferencesWindow::PreferencesWindow(QWidget *parent, Qt::WindowFlags f) : QDial
 }
 
 void PreferencesWindow::addCategory(PreferencesWindowCategory *category) {
-    Q_ASSERT(category != 0);
+    Q_ASSERT(category != nullptr);
 
     categories->addItem(category->name());
     stackedWidget->addWidget(category);

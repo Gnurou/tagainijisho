@@ -30,7 +30,7 @@ class BatchHandler {
     virtual ~BatchHandler() {}
     virtual void apply(const EntryPointer &e) const = 0;
     static void applyOnEntries(const BatchHandler &handler, const QList<EntryPointer> &entries,
-                               QWidget *parent = 0);
+                               QWidget *parent = nullptr);
 };
 
 #endif

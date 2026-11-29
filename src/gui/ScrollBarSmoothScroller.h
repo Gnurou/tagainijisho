@@ -25,8 +25,8 @@ class ScrollBarSmoothScroller : public QObject {
     bool eventFilter(QObject *watched, QEvent *event) override;
 
   public:
-    ScrollBarSmoothScroller(QObject *parent = 0);
-    ScrollBarSmoothScroller(QScrollBar *bar, QObject *parent = 0);
+    ScrollBarSmoothScroller(QObject *parent = nullptr);
+    ScrollBarSmoothScroller(QScrollBar *bar, QObject *parent = nullptr);
     void setScrollBar(QScrollBar *bar);
     QScrollBar *scrollBar() const { return _scrollee; }
 };

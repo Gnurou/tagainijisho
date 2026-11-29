@@ -40,7 +40,7 @@ class SearchBuilder : public QObject {
     void onFeatureDisabled(const QString &feature);
 
   public:
-    SearchBuilder(QObject *parent = 0);
+    SearchBuilder(QObject *parent = nullptr);
 
     /**
      * Asks this SearchBuilder to manage a filter widget.

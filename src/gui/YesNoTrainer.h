@@ -54,7 +54,7 @@ class YesNoTrainer : public QWidget {
     QString _queryString;
 
   public:
-    YesNoTrainer(QWidget *parent = 0);
+    YesNoTrainer(QWidget *parent = nullptr);
     ~YesNoTrainer() override;
 
     const QString &query() const { return _queryString; }

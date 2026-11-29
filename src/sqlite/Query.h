@@ -58,7 +58,7 @@ class Query {
 
     void useWith(Connection *connection);
 
-    bool isValid() const { return _connection != 0; }
+    bool isValid() const { return _connection != nullptr; }
     bool active() const { return _state == RUN || _state == FIRSTRES; }
     Connection *connection() { return _connection; }
 

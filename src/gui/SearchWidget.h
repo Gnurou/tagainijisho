@@ -60,7 +60,7 @@ class SearchWidget : public QWidget, private Ui::SearchWidget {
     void search(const QString &commands);
 
   public:
-    SearchWidget(QWidget *parent = 0);
+    SearchWidget(QWidget *parent = nullptr);
 
     SearchBuilder *searchBuilder() { return &_searchBuilder; }
     ResultsList *resultsList() { return _results; }

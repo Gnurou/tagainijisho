@@ -83,7 +83,7 @@ class DetailedViewJobRunner : public QObject {
     void runNextJob();
 
   public:
-    DetailedViewJobRunner(DetailedView *view, QObject *parent = 0);
+    DetailedViewJobRunner(DetailedView *view, QObject *parent = nullptr);
     ~DetailedViewJobRunner() override;
 
     void addJob(DetailedViewJob *job);
@@ -116,7 +116,7 @@ class DetailedViewFonts : public QObject {
     QString _HTML(FontRole role) const;
 
   public:
-    DetailedViewFonts(QWidget *parent = 0);
+    DetailedViewFonts(QWidget *parent = nullptr);
 
     static void setFont(FontRole role, const QFont &font) { _instance->_setFont(role, font); }
     static void fontsChanged() { _instance->_fontsChanged(); }
@@ -153,7 +153,7 @@ class DetailedViewLinkManager : public QObject {
   private:
     static DetailedViewLinkManager _instance;
     static QMap<QString, DetailedViewLinkHandler *> _handlers;
-    DetailedViewLinkManager() : QObject(0) {}
+    DetailedViewLinkManager() : QObject(nullptr) {}
 
   public:
     static DetailedViewLinkManager *instance() { return &_instance; }
@@ -231,7 +231,7 @@ class DetailedView : public QTextBrowser {
     static void registerEventFilter(QObject *obj);
     static void removeEventFilter(QObject *obj);
 
-    DetailedView(QWidget *parent = 0);
+    DetailedView(QWidget *parent = nullptr);
     ~DetailedView() override;
     void setSmoothScrolling(bool value);
 

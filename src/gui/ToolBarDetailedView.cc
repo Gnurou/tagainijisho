@@ -31,7 +31,7 @@ EntryDragButton::EntryDragButton(const SingleEntryView *view, QWidget *parent)
     onViewEntryChanged(_view->entry().data());
 }
 
-void EntryDragButton::onViewEntryChanged(Entry *newEntry) { setEnabled(newEntry != 0); }
+void EntryDragButton::onViewEntryChanged(Entry *newEntry) { setEnabled(newEntry != nullptr); }
 
 void EntryDragButton::mousePressEvent(QMouseEvent *e) {
     if (e->button() == Qt::LeftButton) {

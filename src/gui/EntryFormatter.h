@@ -42,7 +42,7 @@ class EntryFormatter : public QObject {
                   const QFont &textFont = QFont()) const;
 
     EntryFormatter(const QString &_cssFile = "", const QString &_htmlFile = "",
-                   QObject *parent = 0);
+                   QObject *parent = nullptr);
     ~EntryFormatter() override {}
 
     typedef enum { Romaji, Kanji, Kana } formatType;

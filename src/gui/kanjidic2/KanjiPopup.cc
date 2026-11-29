@@ -34,7 +34,7 @@
 #include <QToolTip>
 #include <QUrl>
 
-KanjiComponentWidget::KanjiComponentWidget(QWidget *parent) : QWidget(parent), _component(0) {
+KanjiComponentWidget::KanjiComponentWidget(QWidget *parent) : QWidget(parent), _component(nullptr) {
     QFontMetrics metrics(font());
     setSizePolicy(QSizePolicy::MinimumExpanding, QSizePolicy::Fixed);
 }
@@ -202,7 +202,7 @@ void KanjiPopup::showKanji(const Kanjidic2EntryPointer &entry) {
 
     updateInfo();
 
-    componentWidget->setComponent(0);
+    componentWidget->setComponent(nullptr);
 
     stroke->stop();
     stroke->setKanji(entry);
@@ -321,7 +321,7 @@ void KanjiPopup::onComponentUnHighlighted() {
     setComponentsLabelText();
     stroke->unHighlightComponent();
 
-    componentWidget->setComponent(0);
+    componentWidget->setComponent(nullptr);
 }
 
 void KanjiPopup::onComponentClicked(const KanjiComponent *component) {

@@ -88,7 +88,7 @@ void ComplementsList::onItemEntered(QListWidgetItem *item) {
 }
 
 KanjiSelector::KanjiSelector(QWidget *parent)
-    : QFrame(parent), _associate(0), _outOfSyncWithAssociate(false),
+    : QFrame(parent), _associate(nullptr), _outOfSyncWithAssociate(false),
       _ignoreAssociateSignals(false) {
     setupUi(this);
     connect(_complementsList, &QListWidget::itemSelectionChanged, this,
@@ -440,7 +440,7 @@ void KanjiInputter::reset() {
 
 KanjiInputPopupAction::KanjiInputPopupAction(KanjiInputter *popup, const QString &title,
                                              QWidget *parent)
-    : QAction(title, parent), _popup(popup), focusWidget(0) {
+    : QAction(title, parent), _popup(popup), focusWidget(nullptr) {
     setIcon(QIcon(":/images/icons/component-selector.png"));
     setToolTip(tr("Triggers the kanji input panel"));
     setCheckable(true);
@@ -472,7 +472,7 @@ void KanjiInputPopupAction::togglePopup(bool status) {
             _popup->setFocus();
         }
     } else {
-        focusWidget = 0;
+        focusWidget = nullptr;
         _popup->hide();
     }
 }
@@ -480,7 +480,7 @@ void KanjiInputPopupAction::togglePopup(bool status) {
 void KanjiInputPopupAction::onComponentSearchKanjiSelected(const QString &kString) {
     if (focusWidget) {
         int kanji(TextTools::singleCharToUnicode(kString));
-        QLineEdit *target = 0;
+        QLineEdit *target = nullptr;
         QLineEdit *lEdit = qobject_cast<QLineEdit *>(focusWidget);
         QComboBox *cBox = qobject_cast<QComboBox *>(focusWidget);
         if (lEdit)

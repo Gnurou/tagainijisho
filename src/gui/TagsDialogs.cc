@@ -189,7 +189,7 @@ bool TagsDialogs::setTagsDialog(const QList<EntryPointer> &entries, QWidget *par
             return false;
 
         if (!splitTagsString(tags, split, invalidTags))
-            QMessageBox::warning(0, tr("Invalid tags"),
+            QMessageBox::warning(nullptr, tr("Invalid tags"),
                                  tr("<p>These tags have invalid characters: ") +
                                      invalidTags.join(", ") +
                                      tr("</p><p>Accepted characters are letters, "
@@ -230,7 +230,7 @@ bool TagsDialogs::addTagsDialog(const QList<EntryPointer> &entries, QWidget *par
             return false;
 
         if (!splitTagsString(tags, split, invalidTags))
-            QMessageBox::warning(0, tr("Invalid tags"),
+            QMessageBox::warning(nullptr, tr("Invalid tags"),
                                  tr("<p>These tags have invalid characters: ") +
                                      invalidTags.join(", ") +
                                      tr("</p><p>Accepted characters are letters, "

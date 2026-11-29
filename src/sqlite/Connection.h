@@ -56,7 +56,7 @@ class Connection {
      */
     bool connect(const QString &dbFile, OpenFlags flags = None);
 
-    bool connected() const { return _handler != 0; }
+    bool connected() const { return _handler != nullptr; }
 
     const QString &dbFileName() const { return _dbFile; }
 

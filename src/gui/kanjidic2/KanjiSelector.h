@@ -41,7 +41,7 @@ class ComplementsList : public QListWidget {
     void onItemEntered(QListWidgetItem *item);
 
   public:
-    ComplementsList(QWidget *parent = 0);
+    ComplementsList(QWidget *parent = nullptr);
     QSet<uint> currentSelection() const;
 
   public slots:
@@ -74,7 +74,7 @@ class KanjiSelector : public QFrame, protected Ui::KanjiSelector {
     QSet<uint> associateComplements() const;
 
   protected:
-    KanjiSelector(QWidget *parent = 0);
+    KanjiSelector(QWidget *parent = nullptr);
     /// Returns the string representation suitable for the given complement
     /// kanji. The default is to return the string corresponding to the unicode
     /// of the given character.
@@ -142,7 +142,7 @@ class KanjiSelectorValidator : public QValidator {
     KanjiSelector *_filter;
 
   public:
-    KanjiSelectorValidator(KanjiSelector *filter, QObject *parent = 0);
+    KanjiSelectorValidator(KanjiSelector *filter, QObject *parent = nullptr);
     KanjiSelector *filter() { return _filter; }
     State validate(QString &input, int &pos) const override;
 };
@@ -161,7 +161,7 @@ class RadicalKanjiSelector : public KanjiSelector {
     uint complementCode(const QString &repr) const override;
 
   public:
-    RadicalKanjiSelector(QWidget *parent = 0) : KanjiSelector(parent) {}
+    RadicalKanjiSelector(QWidget *parent = nullptr) : KanjiSelector(parent) {}
     void reset() override;
 };
 
@@ -176,7 +176,7 @@ class ComponentKanjiSelector : public KanjiSelector {
                                 const QSet<uint> &candidates) const override;
 
   public:
-    ComponentKanjiSelector(QWidget *parent = 0);
+    ComponentKanjiSelector(QWidget *parent = nullptr);
     void reset() override;
 };
 
@@ -197,7 +197,7 @@ class KanjiInputter : public QFrame {
      * If useLineEdit is true, a line edit will be associated with the selector
      * in order to allow the user to directly input kanji.
      */
-    KanjiInputter(KanjiSelector *selector, bool useLineEdit = false, QWidget *parent = 0);
+    KanjiInputter(KanjiSelector *selector, bool useLineEdit = false, QWidget *parent = nullptr);
     KanjiSelector *selector() { return _selector; }
     void reset();
 
@@ -223,7 +223,7 @@ class KanjiInputPopupAction : public QAction {
     void onFocusChanged(QWidget *old, QWidget *now);
 
   public:
-    KanjiInputPopupAction(KanjiInputter *popup, const QString &title, QWidget *parent = 0);
+    KanjiInputPopupAction(KanjiInputter *popup, const QString &title, QWidget *parent = nullptr);
 };
 
 #endif

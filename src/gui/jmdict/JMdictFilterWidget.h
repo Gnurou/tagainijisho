@@ -55,7 +55,7 @@ class JMdictFilterWidget : public SearchFilterWidget {
     void updateMiscFilteredProperties();
 
   public:
-    JMdictFilterWidget(QWidget *parent = 0);
+    JMdictFilterWidget(QWidget *parent = nullptr);
     QString name() const override { return "jmdictoptions"; }
     QString currentTitle() const override;
     QString currentCommand() const override;

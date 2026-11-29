@@ -163,7 +163,7 @@ void QueryBuilder::Where::addWhere(const Where &where, int pos) {
 QString QueryBuilder::Statement::sqlStatementRightPart() const {
     QString res;
 
-    const Join *leftJoin = 0;
+    const Join *leftJoin = nullptr;
     QList<Join> jList(joins());
     int previousTablePriority = 0;
     if (!firstTable().isEmpty()) {
@@ -305,5 +305,5 @@ const QueryBuilder::Statement *QueryBuilder::getStatementForEntryType(int entryT
         if (statement.columns()[0].toString().toInt() == entryType)
             return &statement;
     }
-    return 0;
+    return nullptr;
 }

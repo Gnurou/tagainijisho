@@ -34,7 +34,7 @@ class TagsLineInput : public TJLineEdit {
     QCompleter *tagsCompleter;
 
   public:
-    TagsLineInput(QWidget *parent = 0);
+    TagsLineInput(QWidget *parent = nullptr);
 
   public slots:
     void checkCompletion();
@@ -54,7 +54,7 @@ class TagsInputDialog : public QDialog {
   public:
     TagsInputDialog(const QString &title, const QString &message,
                     const QStringList &initialTags = QStringList(), bool selectAll = false,
-                    QWidget *parent = 0);
+                    QWidget *parent = nullptr);
     QString getText() { return lineEdit->text(); }
 };
 
@@ -76,9 +76,9 @@ class TagsDialogs {
      * Invokes the dialog to set tags for the list of entries given as
      * parameter. Returns true if the tags have changed, false otherwise.
      */
-    static bool setTagsDialog(const QList<EntryPointer> &entries, QWidget *parent = 0);
+    static bool setTagsDialog(const QList<EntryPointer> &entries, QWidget *parent = nullptr);
 
-    static bool addTagsDialog(const QList<EntryPointer> &entries, QWidget *parent = 0);
+    static bool addTagsDialog(const QList<EntryPointer> &entries, QWidget *parent = nullptr);
 };
 
 #endif

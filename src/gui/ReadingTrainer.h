@@ -40,7 +40,7 @@ class ReadingTrainer : public QFrame {
     void updateStatusLabel();
 
   public:
-    ReadingTrainer(QWidget *parent = 0);
+    ReadingTrainer(QWidget *parent = nullptr);
     ~ReadingTrainer() override;
 
     void newSession();

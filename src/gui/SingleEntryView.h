@@ -46,7 +46,7 @@ class SingleEntryView : public EntryMenu {
     virtual void setTagsFromHistory(const QStringList &tags);
 
   public:
-    SingleEntryView(QObject *parent = 0);
+    SingleEntryView(QObject *parent = nullptr);
 
     const EntryPointer &entry() const { return _entry; }
     void setEntry(const EntryPointer &entry);

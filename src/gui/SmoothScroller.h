@@ -43,7 +43,7 @@ class SmoothScroller : public QObject {
     void scrollBarValueChanged(int value);
 
   public:
-    SmoothScroller(QObject *parent = 0);
+    SmoothScroller(QObject *parent = nullptr);
     ~SmoothScroller() override;
     void activateOn(QAbstractScrollArea *scrollArea);
     void deactivate();

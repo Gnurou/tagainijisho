@@ -29,7 +29,7 @@
 SavedSearchTreeItem::SavedSearchTreeItem(int setId, int position, bool isFolder,
                                          const QString &label)
     : QTreeWidgetItem(isFolder ? FolderType : SavedSearchType), _setId(setId), _position(position),
-      _parentCopy(0) {
+      _parentCopy(nullptr) {
     setFlags(Qt::ItemIsSelectable | Qt::ItemIsEnabled | Qt::ItemIsEditable | Qt::ItemIsDragEnabled);
     if (type() == FolderType) {
         setFlags(flags() | Qt::ItemIsDropEnabled);

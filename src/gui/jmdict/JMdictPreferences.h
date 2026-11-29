@@ -43,7 +43,7 @@ class JMdictPreferences : public PreferencesWindowCategory, private Ui::JMdictPr
     void updatePrintPreview();
 
   public:
-    Q_INVOKABLE JMdictPreferences(QWidget *parent = 0);
+    Q_INVOKABLE JMdictPreferences(QWidget *parent = nullptr);
 };
 
 #endif

@@ -57,9 +57,9 @@
 /// or statusbars change
 #define MAINWINDOW_STATE_VERSION 0
 
-MainWindow *MainWindow::_instance = 0;
-UpdateChecker *_updateChecker = 0;
-UpdateChecker *_betaUpdateChecker = 0;
+MainWindow *MainWindow::_instance = nullptr;
+UpdateChecker *_updateChecker = nullptr;
+UpdateChecker *_betaUpdateChecker = nullptr;
 
 PreferenceItem<QString> MainWindow::applicationFont("mainWindow", "defaultFont", "");
 PreferenceItem<bool> MainWindow::autoCheckUpdates("mainWindow", "autoCheckUpdates", true);

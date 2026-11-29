@@ -155,7 +155,7 @@ bool ASyncQuery::abort() {
 bool ASyncQuery::active() { return _active; }
 
 ThreadedDatabaseConnection::ThreadedDatabaseConnection()
-    : _waitingQueue(), _waitingQueueMutex(), _activeQuery(0), _queryInProgressMutex(),
+    : _waitingQueue(), _waitingQueueMutex(), _activeQuery(nullptr), _queryInProgressMutex(),
       _abortCurrentQuery(false) {}
 
 ThreadedDatabaseConnection::~ThreadedDatabaseConnection() {
@@ -206,11 +206,11 @@ void ThreadedDatabaseConnection::processQueries() {
     // Only set _activeQuery when queryInProgressMutex is acquired
     _activeQuery = _waitingQueue.dequeue();
     queueLocker.unlock();
-    Q_ASSERT(_activeQuery != 0);
+    Q_ASSERT(_activeQuery != nullptr);
     Q_ASSERT(_activeQuery->active() == true);
 
     _activeQuery->process();
-    _activeQuery = 0;
+    _activeQuery = nullptr;
 }
 
 void ThreadedDatabaseConnection::_abortRunningQuery(ASyncQuery *query) {
@@ -218,7 +218,7 @@ void ThreadedDatabaseConnection::_abortRunningQuery(ASyncQuery *query) {
     // current one
     QMutexLocker waitingQueueLocker(&_waitingQueueMutex);
     // The running query is not the one we want to stop, never mind!
-    if (query == 0 || _activeQuery != query)
+    if (query == nullptr || _activeQuery != query)
         return;
     // The running query is stopped when we can lock _queryInProgress
     if (!_queryInProgressMutex.tryLock()) {
@@ -232,7 +232,7 @@ void ThreadedDatabaseConnection::_abortRunningQuery(ASyncQuery *query) {
     // The current query is now stopped
     _abortCurrentQuery = false;
     // At this point the DB thread is done and we should be back to ready.
-    Q_ASSERT(_activeQuery == 0);
+    Q_ASSERT(_activeQuery == nullptr);
     _queryInProgressMutex.unlock();
 }
 

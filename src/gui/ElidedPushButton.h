@@ -37,7 +37,7 @@ template <class T> class ElidedPushButton : public T {
     }
 
   public:
-    ElidedPushButton(QWidget *parent = 0) : T(parent), _maxTextWidth(-1) {}
+    ElidedPushButton(QWidget *parent = nullptr) : T(parent), _maxTextWidth(-1) {}
 
     int maxTextWidth() const { return _maxTextWidth; }
     void setMaxTextWidth(int width) { _maxTextWidth = width; }

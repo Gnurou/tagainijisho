@@ -19,7 +19,7 @@
 #include "core/Preferences.h"
 #include <qregularexpression.h>
 
-EntrySearcherManager *EntrySearcherManager::_instance = 0;
+EntrySearcherManager *EntrySearcherManager::_instance = nullptr;
 PreferenceItem<bool> EntrySearcherManager::studiedEntriesFirst("mainWindow/resultsView",
                                                                "studiedEntriesFirst", true);
 
@@ -138,5 +138,5 @@ EntrySearcher *EntrySearcherManager::getEntrySearcher(EntryType entryType) {
     for (EntrySearcher *searcher : _instances)
         if (searcher->entryType() == entryType)
             return searcher;
-    return 0;
+    return nullptr;
 }

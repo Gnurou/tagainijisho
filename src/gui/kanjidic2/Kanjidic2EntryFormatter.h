@@ -25,7 +25,7 @@
 class Kanjidic2EntryFormatter : public EntryFormatter {
     Q_OBJECT
   protected:
-    Kanjidic2EntryFormatter(QObject *parent = 0);
+    Kanjidic2EntryFormatter(QObject *parent = nullptr);
     ~Kanjidic2EntryFormatter() override {}
 
     /**

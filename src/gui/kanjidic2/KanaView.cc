@@ -148,7 +148,7 @@ QMimeData *KanaModel::mimeData(const QModelIndexList &indexes) const {
 }
 
 KanaView::KanaView(QWidget *parent, bool viewOnly)
-    : QTableView(parent), _helper(this, 0, true, viewOnly) {
+    : QTableView(parent), _helper(this, nullptr, true, viewOnly) {
     setModel(&_model);
 
     horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);

@@ -189,7 +189,7 @@ void MultiStackedWidget::hideWidget(QWidget *widget) {
 }
 
 QWidget *MultiStackedWidget::getWidgetByLabel(const QString &label) {
-    QWidget *widget = 0;
+    QWidget *widget = nullptr;
     for (QWidget *key : _buttonMap.keys()) {
         if (_buttonMap[key].label == label) {
             widget = key;
@@ -201,7 +201,7 @@ QWidget *MultiStackedWidget::getWidgetByLabel(const QString &label) {
 
 void MultiStackedWidget::onButtonToggled() {
     QObject *signalSender = sender();
-    QWidget *widget = 0;
+    QWidget *widget = nullptr;
     for (QWidget *key : _buttonMap.keys()) {
         if (_buttonMap[key].actions.first == signalSender) {
             widget = key;

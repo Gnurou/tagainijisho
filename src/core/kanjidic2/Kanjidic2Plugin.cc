@@ -32,11 +32,11 @@
 #define dictFileConfigString "kanjidic/database"
 #define dictFileConfigDefault "kanjidic2.db"
 
-Kanjidic2Plugin *Kanjidic2Plugin::_instance = 0;
+Kanjidic2Plugin *Kanjidic2Plugin::_instance = nullptr;
 
 Kanjidic2Plugin::Kanjidic2Plugin() : Plugin("kanjidic2") { _instance = this; }
 
-Kanjidic2Plugin::~Kanjidic2Plugin() { _instance = 0; }
+Kanjidic2Plugin::~Kanjidic2Plugin() { _instance = nullptr; }
 
 QString Kanjidic2Plugin::pluginInfo() const {
     return QString::fromUtf8("<p><a "

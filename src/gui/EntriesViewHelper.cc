@@ -42,12 +42,15 @@
 EntriesViewHelper::EntriesViewHelper(QAbstractItemView *client, EntryDelegateLayout *delegateLayout,
                                      bool workOnSelection, bool viewOnly)
     : EntryMenu(client), _client(client), _entriesMenu(), _workOnSelection(workOnSelection),
-      _actionPrint(QIcon(":/images/icons/print.png"), tr("&Print..."), 0),
-      _actionPrintPreview(QIcon(":/images/icons/print.png"), tr("Print p&review..."), 0),
-      _actionPrintBooklet(QIcon(":/images/icons/print.png"), tr("Print &booklet..."), 0),
-      _actionPrintBookletPreview(QIcon(":/images/icons/print.png"), tr("Booklet pre&view..."), 0),
-      _actionExportTab(QIcon(":/images/icons/document-export.png"), tr("Export as &TSV..."), 0),
-      _actionExportJs(QIcon(":/images/icons/document-export.png"), tr("Export as &HTML..."), 0),
+      _actionPrint(QIcon(":/images/icons/print.png"), tr("&Print..."), nullptr),
+      _actionPrintPreview(QIcon(":/images/icons/print.png"), tr("Print p&review..."), nullptr),
+      _actionPrintBooklet(QIcon(":/images/icons/print.png"), tr("Print &booklet..."), nullptr),
+      _actionPrintBookletPreview(QIcon(":/images/icons/print.png"), tr("Booklet pre&view..."),
+                                 nullptr),
+      _actionExportTab(QIcon(":/images/icons/document-export.png"), tr("Export as &TSV..."),
+                       nullptr),
+      _actionExportJs(QIcon(":/images/icons/document-export.png"), tr("Export as &HTML..."),
+                      nullptr),
       prefRefs(MAX_PREF), _contextMenu() {
     client->installEventFilter(this);
     client->viewport()->installEventFilter(this);
@@ -109,7 +112,8 @@ void EntriesViewHelper::setPreferenceHandler(Preference pref, PreferenceRoot *re
 
 QList<EntryPointer> EntriesViewHelper::selectedEntries() const {
     QModelIndexList selection = client()->selectionModel()->selectedIndexes();
-    QProgressDialog progressDialog(tr("Selecting entries..."), tr("Abort"), 0, selection.size(), 0);
+    QProgressDialog progressDialog(tr("Selecting entries..."), tr("Abort"), 0, selection.size(),
+                                   nullptr);
     progressDialog.setMinimumDuration(1000);
     progressDialog.setWindowTitle(tr("Please wait..."));
     progressDialog.setWindowModality(Qt::WindowModal);
@@ -375,12 +379,12 @@ void EntriesViewHelper::printBookletPreview() {
 
 void EntriesViewHelper::tabExport() {
     QString exportFile =
-        QFileDialog::getSaveFileName(0, tr("Export to tab-separated file..."), "export.tsv");
+        QFileDialog::getSaveFileName(nullptr, tr("Export to tab-separated file..."), "export.tsv");
     if (exportFile.isEmpty())
         return;
     QFile outFile(exportFile);
     if (!outFile.open(QIODevice::WriteOnly)) {
-        QMessageBox::warning(0, tr("Cannot write file"),
+        QMessageBox::warning(nullptr, tr("Cannot write file"),
                              QString(tr("Unable to write file %1.")).arg(exportFile));
         return;
     }
@@ -416,7 +420,7 @@ void EntriesViewHelper::tabExport() {
                               .arg(readings.join(", "))
                               .arg(meanings.join(", "))
                               .toUtf8()) == -1) {
-            QMessageBox::warning(0, tr("Error writing file"),
+            QMessageBox::warning(nullptr, tr("Error writing file"),
                                  QString(tr("Error while writing file %1.")).arg(exportFile));
             return;
         }
@@ -431,13 +435,13 @@ static QString escapeQuotes(const QString &str) {
 }
 
 void EntriesViewHelper::jsExport() {
-    QString exportFile =
-        QFileDialog::getSaveFileName(0, tr("Export to HTML flashcard file..."), "flashcard.html");
+    QString exportFile = QFileDialog::getSaveFileName(
+        nullptr, tr("Export to HTML flashcard file..."), "flashcard.html");
     if (exportFile.isEmpty())
         return;
     QFile outFile(exportFile);
     if (!outFile.open(QIODevice::WriteOnly)) {
-        QMessageBox::warning(0, tr("Cannot write file"),
+        QMessageBox::warning(nullptr, tr("Cannot write file"),
                              QString(tr("Unable to write file %1!")).arg(exportFile));
         return;
     }
@@ -455,7 +459,7 @@ void EntriesViewHelper::jsExport() {
 
     QFile tmplFile(lookForFile("export_template.html"));
     if (!tmplFile.open(QIODevice::ReadOnly)) {
-        QMessageBox::warning(0, tr("Cannot open template file"),
+        QMessageBox::warning(nullptr, tr("Cannot open template file"),
                              QString(tr("Unable to open template file!")).arg(exportFile));
         return;
     }
@@ -551,7 +555,7 @@ bool EntriesViewHelper::eventFilter(QObject *obj, QEvent *ev) {
 void EntriesViewHelper::updateLayout() {
     // This is needed to force a redraw - but we loose the selection.
     QAbstractItemModel *m = client()->model();
-    client()->setModel(0);
+    client()->setModel(nullptr);
     client()->setModel(m);
 }
 

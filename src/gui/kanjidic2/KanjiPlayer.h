@@ -76,7 +76,7 @@ class KanjiPlayer : public QWidget {
     void onPlayButtonPushed();
 
   public:
-    KanjiPlayer(QWidget *parent = 0);
+    KanjiPlayer(QWidget *parent = nullptr);
 
     const KanjiComponent *highlightedComponent() const { return _highlightedComponent; }
     int pictureSize() const { return _pictureSize; }

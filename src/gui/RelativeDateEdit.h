@@ -42,7 +42,7 @@ class RelativeDatePopup : public QFrame {
     RelativeDate &_date;
 
   public:
-    RelativeDatePopup(RelativeDate &date, QWidget *parent = 0);
+    RelativeDatePopup(RelativeDate &date, QWidget *parent = nullptr);
     void show();
 
   private slots:
@@ -67,7 +67,7 @@ class RelativeDateEdit : public ElidedPushButton<QPushButton> {
     RelativeDatePopup _popup;
 
   public:
-    RelativeDateEdit(QWidget *parent = 0);
+    RelativeDateEdit(QWidget *parent = nullptr);
 
     QString dateString() const { return _date.dateString(); }
     void setDateString(const QString &string) {

@@ -54,7 +54,7 @@ class EntryMenu : public QObject {
     void onLastTagsActionTriggered();
 
   public:
-    EntryMenu(QObject *parent = 0);
+    EntryMenu(QObject *parent = nullptr);
 
     /**
      * Populates the given menu with the entry-related options

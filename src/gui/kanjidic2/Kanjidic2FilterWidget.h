@@ -51,7 +51,7 @@ class Kanjidic2FilterWidget : public SearchFilterWidget {
     bool eventFilter(QObject *watched, QEvent *event) override;
 
   public:
-    Kanjidic2FilterWidget(QWidget *parent = 0);
+    Kanjidic2FilterWidget(QWidget *parent = nullptr);
 
     QString name() const override { return "kanjidicoptions"; }
     QString currentTitle() const override;

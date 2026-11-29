@@ -39,7 +39,7 @@ class TagsFilterWidget : public SearchFilterWidget {
     void _reset() override;
 
   public:
-    TagsFilterWidget(QWidget *parent = 0);
+    TagsFilterWidget(QWidget *parent = nullptr);
     QString name() const override { return "tagssearch"; }
     QString currentTitle() const override;
     QString currentCommand() const override;

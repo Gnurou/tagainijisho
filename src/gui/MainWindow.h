@@ -49,7 +49,7 @@ class DockTitleBar : public QWidget {
     Q_OBJECT
   private:
   public:
-    DockTitleBar(QWidget *widget, QDockWidget *parent = 0);
+    DockTitleBar(QWidget *widget, QDockWidget *parent = nullptr);
 };
 
 class MainWindow : public QMainWindow, private Ui::MainWindow {
@@ -119,7 +119,7 @@ class MainWindow : public QMainWindow, private Ui::MainWindow {
     void openUrl(const QUrl &url);
 
   public:
-    MainWindow(QWidget *parent = 0);
+    MainWindow(QWidget *parent = nullptr);
     ~MainWindow() override;
     static MainWindow *instance() { return _instance; }
 

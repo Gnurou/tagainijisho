@@ -49,7 +49,7 @@ class StudyFilterWidget : public SearchFilterWidget {
     RelativeDateEdit *_mistakenMinDate, *_mistakenMaxDate;
 
   public:
-    StudyFilterWidget(QWidget *parent = 0);
+    StudyFilterWidget(QWidget *parent = nullptr);
     QString name() const override { return "studyoptions"; }
     QString currentTitle() const override;
     QString currentCommand() const override;

@@ -31,7 +31,7 @@ void BatchHandler::applyOnEntries(const BatchHandler &handler, const QList<Entry
 
     int i = 0;
     if (!Database::connection()->transaction()) {
-        QMessageBox::warning(0, tr("Cannot start transaction"),
+        QMessageBox::warning(nullptr, tr("Cannot start transaction"),
                              QString(tr("Error while trying to start database transaction.")));
         return;
     }
@@ -50,7 +50,7 @@ void BatchHandler::applyOnEntries(const BatchHandler &handler, const QList<Entry
         Database::connection()->rollback();
     } else if (!Database::connection()->commit()) {
         Database::connection()->rollback();
-        QMessageBox::warning(0, tr("Cannot commit transaction"),
+        QMessageBox::warning(nullptr, tr("Cannot commit transaction"),
                              QString(tr("Error while trying to commit database transaction.")));
         return;
     }

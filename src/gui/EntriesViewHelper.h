@@ -100,7 +100,7 @@ class EntriesViewHelper : public EntryMenu {
      * @arg viewOnly sets whether the view this helper acts on is not editable.
      * If so, options that let the displayed entries be modified will be omited.
      */
-    EntriesViewHelper(QAbstractItemView *client, EntryDelegateLayout *delegateLayout = 0,
+    EntriesViewHelper(QAbstractItemView *client, EntryDelegateLayout *delegateLayout = nullptr,
                       bool workOnSelection = false, bool viewOnly = false);
 
     QAbstractItemView *client() const { return _client; }
@@ -118,13 +118,13 @@ class EntriesViewHelper : public EntryMenu {
      * Returns a QAction with the entries menu set. The receiver
      * becomes the owner of the action.
      */
-    QAction *entriesActions(QObject *parent = 0);
+    QAction *entriesActions(QObject *parent = nullptr);
 
     /**
      * Returns a toolbar with the entries actions already set.
      * The receiver becomes the owner of the toolbar.
      */
-    QToolBar *defaultToolBar(QWidget *parent = 0);
+    QToolBar *defaultToolBar(QWidget *parent = nullptr);
 
     void setPreferenceHandler(Preference pref, PreferenceRoot *ref);
     EntryDelegateLayout *delegateLayout() { return _delegateLayout; }

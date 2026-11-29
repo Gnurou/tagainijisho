@@ -24,11 +24,11 @@
 
 using namespace SQLite;
 
-Query::Query() : _stmt(0), _connection(0), _state(INVALID), _bindIndex(0) {}
+Query::Query() : _stmt(nullptr), _connection(nullptr), _state(INVALID), _bindIndex(0) {}
 
-Query::Query(Connection *connection) : _stmt(0) { useWith(connection); }
+Query::Query(Connection *connection) : _stmt(nullptr) { useWith(connection); }
 
-Query::~Query() { useWith(0); }
+Query::~Query() { useWith(nullptr); }
 
 void Query::useWith(Connection *connection) {
     clear();
@@ -54,7 +54,7 @@ bool Query::prepare(const QString &statement) {
     int res;
     // Busy loop while the shared cache is locked. This is ugly.
     while ((res = sqlite3_prepare_v2(_connection->_handler, statement.toUtf8().data(), -1, &_stmt,
-                                     0)) == SQLITE_LOCKED_SHAREDCACHE) {
+                                     nullptr)) == SQLITE_LOCKED_SHAREDCACHE) {
     };
     _lastError = _connection->updateError();
     checkQueryError(*this, statement);
@@ -259,7 +259,7 @@ void Query::clear() {
         sqlite3_finalize(_stmt);
         _lastError = _connection->updateError();
         checkQueryError(*this, qtext);
-        _stmt = 0;
+        _stmt = nullptr;
     }
     _state = INVALID;
     _bindIndex = 0;

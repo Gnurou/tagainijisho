@@ -38,7 +38,7 @@ class TJLineEdit : public QLineEdit {
     void resizeEvent(QResizeEvent *event) override;
 
   public:
-    TJLineEdit(QWidget *parent = 0);
+    TJLineEdit(QWidget *parent = nullptr);
 
   private slots:
     void updateResetButton(const QString &text);

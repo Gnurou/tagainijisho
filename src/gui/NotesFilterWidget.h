@@ -34,7 +34,7 @@ class NotesFilterWidget : public SearchFilterWidget {
     void _reset() override;
 
   public:
-    NotesFilterWidget(QWidget *parent = 0);
+    NotesFilterWidget(QWidget *parent = nullptr);
     QString name() const override { return "notessearch"; }
     QString currentTitle() const override;
     QString currentCommand() const override;

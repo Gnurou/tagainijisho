@@ -43,7 +43,7 @@ class KanjiResultsView : public QGraphicsView {
     void wheelEvent(QWheelEvent *event) override;
 
   public:
-    KanjiResultsView(QWidget *parent = 0);
+    KanjiResultsView(QWidget *parent = nullptr);
     QSize sizeHint() const override;
     void clear();
     QGraphicsScene *scene() { return &_scene; }

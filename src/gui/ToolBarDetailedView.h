@@ -39,7 +39,7 @@ class EntryDragButton : public QToolButton {
     void onViewEntryChanged(Entry *newEntry);
 
   public:
-    EntryDragButton(const SingleEntryView *view, QWidget *parent = 0);
+    EntryDragButton(const SingleEntryView *view, QWidget *parent = nullptr);
 };
 
 /// TODO remove and layout things manually?
@@ -51,7 +51,7 @@ class ToolBarDetailedView : public QWidget {
     EntryDragButton *dragButton;
 
   public:
-    ToolBarDetailedView(QWidget *parent = 0);
+    ToolBarDetailedView(QWidget *parent = nullptr);
     DetailedView *detailedView() { return _detailedView; }
     QToolBar *toolBar() { return _toolBar; }
 };

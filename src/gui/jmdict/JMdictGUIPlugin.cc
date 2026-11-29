@@ -38,8 +38,8 @@
 PreferenceItem<bool> JMdictGUIPlugin::furiganasForTraining("jmdict", "furiganasForTraining", true);
 
 JMdictGUIPlugin::JMdictGUIPlugin()
-    : Plugin("JMdictGUI"), _flashJL(0), _flashJS(0), _flashTL(0), _flashTS(0), _linkhandler(0),
-      _filter(0), _trainer(0) {}
+    : Plugin("JMdictGUI"), _flashJL(nullptr), _flashJS(nullptr), _flashTL(nullptr),
+      _flashTS(nullptr), _linkhandler(nullptr), _filter(nullptr), _trainer(nullptr) {}
 
 JMdictGUIPlugin::~JMdictGUIPlugin() {}
 
@@ -70,7 +70,7 @@ bool JMdictGUIPlugin::onRegister() {
     connect(_flashTS, &QAction::triggered, this, &JMdictGUIPlugin::trainingTranslationSet);
 
     // Add the search extender
-    _filter = new JMdictFilterWidget(0);
+    _filter = new JMdictFilterWidget(nullptr);
     mainWindow->searchWidget()->addSearchFilter(_filter);
 
     // Add the preference panel
@@ -87,20 +87,20 @@ bool JMdictGUIPlugin::onUnregister() {
     // Remove the search extender
     mainWindow->searchWidget()->removeSearchFilterWidget(_filter->name());
     delete _filter;
-    _filter = 0;
+    _filter = nullptr;
     // Remove the main window entries
     delete _flashJS;
-    _flashJS = 0;
+    _flashJS = nullptr;
     delete _flashJL;
-    _flashJL = 0;
+    _flashJL = nullptr;
     delete _flashTL;
-    _flashTL = 0;
+    _flashTL = nullptr;
     delete _flashTS;
-    _flashTS = 0;
+    _flashTS = nullptr;
     // Remove the link handler
     DetailedViewLinkManager::removeHandler(_linkhandler);
     delete _linkhandler;
-    _linkhandler = 0;
+    _linkhandler = nullptr;
     // Remove the formatter
     EntryFormatter::removeFormatter(JMDICTENTRY_GLOBALID);
     return true;
@@ -124,7 +124,7 @@ void JMdictLinkHandler::handleUrl(const QUrl &url, DetailedView *view) {
             "JMdictLongDescs", JMdictPlugin::fieldMap()[url.fragment()].first.toLatin1());
     } else
         return;
-    QToolTip::showText(QCursor::pos(), translated.replace(0, 1, translated[0].toUpper()), 0,
+    QToolTip::showText(QCursor::pos(), translated.replace(0, 1, translated[0].toUpper()), nullptr,
                        QRect());
 }
 
@@ -200,4 +200,4 @@ void JMdictGUIPlugin::trainingTranslationSet() {
     training(YesNoTrainer::Translation, queryString);
 }
 
-void JMdictGUIPlugin::trainerDeleted() { _trainer = 0; }
+void JMdictGUIPlugin::trainerDeleted() { _trainer = nullptr; }

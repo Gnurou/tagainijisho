@@ -85,7 +85,7 @@ template <class T> class DBList {
     SQLite::Query removeListQuery;
 
   public:
-    DBList(const QString &tableName, SQLite::Connection *connection = 0);
+    DBList(const QString &tableName, SQLite::Connection *connection = nullptr);
     const QString &tableName() const { return _tableName; }
 
     /**
@@ -233,7 +233,7 @@ template <class T> bool DBList<T>::removeEntry(quint32 rowid) {
 }
 
 template <class T> DBListInfo DBList<T>::newList() {
-    DBListInfo ret = {0, 0, 0};
+    DBListInfo ret = {0, 0, nullptr};
 
     if (!newListQuery.exec()) {
         newListQuery.reset();
@@ -245,7 +245,7 @@ template <class T> DBListInfo DBList<T>::newList() {
 }
 
 template <class T> DBListInfo DBList<T>::getList(quint32 listId) {
-    DBListInfo ret = {0, 0, 0};
+    DBListInfo ret = {0, 0, nullptr};
     getListQuery.bindValue(listId);
 
     if (!getListQuery.exec() || !getListQuery.next()) {

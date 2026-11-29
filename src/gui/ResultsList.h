@@ -49,7 +49,7 @@ class ResultsList : public QAbstractListModel {
     void onEntryChanged(const EntryPointer &entry);
 
   public:
-    ResultsList(QObject *parent = 0);
+    ResultsList(QObject *parent = nullptr);
     ~ResultsList() override;
 
     int rowCount(const QModelIndex &parent = QModelIndex()) const override { return nbResults(); }

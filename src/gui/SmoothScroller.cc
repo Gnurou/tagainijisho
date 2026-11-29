@@ -29,7 +29,7 @@
 #define STEP_SIZE 120
 
 SmoothScroller::SmoothScroller(QObject *parent)
-    : QObject(parent), _timer(), _user(0), _state(Stopped), _dest(0), _steps(0) {}
+    : QObject(parent), _timer(), _user(nullptr), _state(Stopped), _dest(0), _steps(0) {}
 
 SmoothScroller::~SmoothScroller() {}
 
@@ -74,7 +74,7 @@ void SmoothScroller::deactivate() {
     disconnect(_user->verticalScrollBar(), &QAbstractSlider::valueChanged, this,
                &SmoothScroller::scrollBarValueChanged);
     _user->viewport()->removeEventFilter(this);
-    _user = 0;
+    _user = nullptr;
     _dest = 0;
 }
 

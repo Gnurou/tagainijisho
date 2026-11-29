@@ -28,7 +28,7 @@ QValidator::State TJSpinBox::validate(QString &input, int &pos) const {
     QValidator::State valid = _validator->validate(cleanInput, pos);
     if (valid == QValidator::Invalid)
         return QValidator::Invalid;
-    int value = cleanInput.toInt(0, base());
+    int value = cleanInput.toInt(nullptr, base());
     if (value < minimum() || value > maximum())
         return QValidator::Invalid;
     return valid;
@@ -37,7 +37,7 @@ QValidator::State TJSpinBox::validate(QString &input, int &pos) const {
 int TJSpinBox::valueFromText(const QString &text) const {
     if (text.isEmpty())
         return 0;
-    return text.toInt(0, base());
+    return text.toInt(nullptr, base());
 }
 
 QString TJSpinBox::textFromValue(int val) const {

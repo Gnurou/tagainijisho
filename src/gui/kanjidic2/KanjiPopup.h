@@ -42,7 +42,7 @@ class KanjiComponentWidget : public QWidget {
     void paintEvent(QPaintEvent *event) override;
 
   public:
-    KanjiComponentWidget(QWidget *parent = 0);
+    KanjiComponentWidget(QWidget *parent = nullptr);
     QSize sizeHint() const override;
     void setComponent(const KanjiComponent *component);
     const KanjiComponent *component() const { return _component; }
@@ -78,7 +78,7 @@ class KanjiPopup : public QFrame, public Ui::KanjiPopup {
     void onComponentLinkActivated(const QString &link);
 
   public:
-    KanjiPopup(QWidget *parent = 0);
+    KanjiPopup(QWidget *parent = nullptr);
     ~KanjiPopup() override;
 
     void display(const Kanjidic2EntryPointer &entry);

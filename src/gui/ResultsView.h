@@ -53,7 +53,7 @@ class ResultsView : public QListView {
                           const QItemSelection &deselected) override;
 
   public:
-    ResultsView(QWidget *parent = 0, EntryDelegateLayout *delegateLayout = 0,
+    ResultsView(QWidget *parent = nullptr, EntryDelegateLayout *delegateLayout = nullptr,
                 bool viewOnly = false);
     EntriesViewHelper *helper() { return &_helper; }
 
