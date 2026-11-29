@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_KANJI_RESULTS_VIEW_H
-#define __GUI_KANJI_RESULTS_VIEW_H
+#pragma once
 
 #include "gui/ScrollBarSmoothScroller.h"
 
@@ -56,5 +55,3 @@ class KanjiResultsView : public QGraphicsView {
   signals:
     void kanjiSelected(const QString &kanji);
 };
-
-#endif

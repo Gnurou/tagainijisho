@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_JMDICTGUIPLUGIN_H
-#define __GUI_JMDICTGUIPLUGIN_H
+#pragma once
 
 #include "core/Plugin.h"
 #include "gui/jmdict/JMdictFilterWidget.h"
@@ -58,5 +57,3 @@ class JMdictLinkHandler : public DetailedViewLinkHandler {
     JMdictLinkHandler();
     void handleUrl(const QUrl &url, DetailedView *view) override;
 };
-
-#endif // JMDICTGUIPLUGIN_H

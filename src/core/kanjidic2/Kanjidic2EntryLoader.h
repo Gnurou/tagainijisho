@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __CORE_KANJIDIC2_ENTRY_LOADER
-#define __CORE_KANJIDIC2_ENTRY_LOADER
+#pragma once
 
 #include "core/EntryLoader.h"
 #include "core/kanjidic2/Kanjidic2Entry.h"
@@ -36,5 +35,3 @@ class Kanjidic2EntryLoader : public EntryLoader {
 
     Entry *loadEntry(EntryId id) override;
 };
-
-#endif

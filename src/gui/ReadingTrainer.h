@@ -14,8 +14,7 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-#ifndef _GUI__READINGTRAINER_H
-#define _GUI__READINGTRAINER_H
+#pragma once
 
 #include "core/Preferences.h"
 #include "gui/ui_ReadingTrainer.h"
@@ -53,5 +52,3 @@ class ReadingTrainer : public QFrame {
   public slots:
     void train();
 };
-
-#endif

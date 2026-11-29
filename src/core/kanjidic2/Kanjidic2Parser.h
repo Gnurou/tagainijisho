@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __CORE_KANJIDIC2PARSER_H
-#define __CORE_KANJIDIC2PARSER_H
+#pragma once
 
 #include "core/XmlParserHelper.h"
 
@@ -71,5 +70,3 @@ class Kanjidic2Parser {
     // Returns true if the processing completed successfully, false otherwise
     virtual bool onDTD(const QString &dtd) { return true; }
 };
-
-#endif

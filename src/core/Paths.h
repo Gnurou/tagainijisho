@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __CORE_PATHS_H
-#define __CORE_PATHS_H
+#pragma once
 
 #include <QString>
 
@@ -38,5 +37,3 @@ inline const QString &userProfile() { return __userProfile; }
  * This routine should be used whenever external data files are needed.
  */
 QString lookForFile(const QString &name);
-
-#endif

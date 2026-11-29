@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_KANJI_SELECTOR_H
-#define __GUI_KANJI_SELECTOR_H
+#pragma once
 
 #include "gui/ScrollBarSmoothScroller.h"
 #include "gui/kanjidic2/KanjiResultsView.h"
@@ -225,5 +224,3 @@ class KanjiInputPopupAction : public QAction {
   public:
     KanjiInputPopupAction(KanjiInputter *popup, const QString &title, QWidget *parent = nullptr);
 };
-
-#endif

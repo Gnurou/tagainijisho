@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_BOOKLETPRINTER_H_
-#define __GUI_BOOKLETPRINTER_H_
+#pragma once
 
 #include <QPrinter>
 
@@ -30,5 +29,3 @@ class BookletPrinter : public QPrinter {
     BookletPrinter(QPrinter *printer, PrinterMode mode = ScreenResolution);
     ~BookletPrinter() override;
 };
-
-#endif

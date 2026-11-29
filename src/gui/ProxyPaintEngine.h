@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_PROXYPAINTENGINE_H_
-#define __GUI_PROXYPAINTENGINE_H_
+#pragma once
 
 #include <QPaintEngine>
 #include <QPainter>
@@ -52,5 +51,3 @@ class ProxyPaintEngine : public QPaintEngine {
     Type type() const override;
     void updateState(const QPaintEngineState &state) override;
 };
-
-#endif

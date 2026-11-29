@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_SEARCHFILTERWIDGET_H
-#define __GUI_SEARCHFILTERWIDGET_H
+#pragma once
 
 #include <QMap>
 #include <QString>
@@ -169,5 +168,3 @@ class SearchFilterWidget : public QWidget {
      */
     void disableFeature(const QString &feature);
 };
-
-#endif

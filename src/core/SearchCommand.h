@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __CORE_SEARCHCOMMAND_H
-#define __CORE_SEARCHCOMMAND_H
+#pragma once
 
 #include <QRegularExpression>
 #include <QStringList>
@@ -68,5 +67,3 @@ class SearchCommand {
 
     bool operator==(const SearchCommand &c) const;
 };
-
-#endif

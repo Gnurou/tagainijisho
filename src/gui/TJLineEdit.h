@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_TJLINEEDIT_H
-#define __GUI_TJLINEEDIT_H
+#pragma once
 
 #include <QLineEdit>
 
@@ -43,5 +42,3 @@ class TJLineEdit : public QLineEdit {
   private slots:
     void updateResetButton(const QString &text);
 };
-
-#endif

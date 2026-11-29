@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __CORE_JMDICT_ENTRY_LOADER_H_
-#define __CORE_JMDICT_ENTRY_LOADER_H_
+#pragma once
 
 #include "core/EntryLoader.h"
 #include "core/jmdict/JMdictEntry.h"
@@ -33,5 +32,3 @@ class JMdictEntryLoader : public EntryLoader {
 
     Entry *loadEntry(EntryId id) override;
 };
-
-#endif

@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_DETAILED_VIEW_H
-#define __GUI_DETAILED_VIEW_H
+#pragma once
 
 #include "core/ASyncEntryLoader.h"
 #include "core/EntriesCache.h"
@@ -292,5 +291,3 @@ class DetailedView : public QTextBrowser {
   signals:
     void entryDisplayed(const ConstEntryPointer &entry);
 };
-
-#endif

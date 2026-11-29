@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_KANJIRENDERING_H
-#define __GUI_KANJIRENDERING_H
+#pragma once
 
 #include <QList>
 #include <QMap>
@@ -108,5 +107,3 @@ class KanjiRenderer {
     const QList<Stroke> &strokes() const { return _strokes; }
     const Stroke *strokeFor(const KanjiStroke &stroke) const;
 };
-
-#endif

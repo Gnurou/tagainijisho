@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_MAIN_WINDOW_H_
-#define __GUI_MAIN_WINDOW_H_
+#pragma once
 
 #include "core/Preferences.h"
 #include "gui/EntryListModel.h"
@@ -153,5 +152,3 @@ class MainWindow : public QMainWindow, private Ui::MainWindow {
 
     void restoreWholeState();
 };
-
-#endif

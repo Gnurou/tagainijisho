@@ -14,8 +14,7 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-#ifndef __GUI_ENTRYFORMATTER_H
-#define __GUI_ENTRYFORMATTER_H
+#pragma once
 
 #include "core/EntriesCache.h"
 #include "core/Preferences.h"
@@ -115,5 +114,3 @@ class EntryFormatter : public QObject {
         return _formatters[entry->type()];
     }
 };
-
-#endif

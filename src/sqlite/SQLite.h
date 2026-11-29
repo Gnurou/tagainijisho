@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __SQLITE_SQLITE_H
-#define __SQLITE_SQLITE_H
+#pragma once
 
 #include "sqlite3.h"
 
@@ -34,6 +33,4 @@ int sqlite3ext_register_tokenizers(sqlite3 *db);
 
 #ifdef __cplusplus
 }
-#endif
-
 #endif

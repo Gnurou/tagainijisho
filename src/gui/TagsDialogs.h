@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_TAGSDIALOGS_H
-#define __GUI_TAGSDIALOGS_H
+#pragma once
 
 #include "core/EntriesCache.h"
 #include "core/Tag.h"
@@ -80,5 +79,3 @@ class TagsDialogs {
 
     static bool addTagsDialog(const QList<EntryPointer> &entries, QWidget *parent = nullptr);
 };
-
-#endif

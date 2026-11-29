@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __CORE_KANJIDIC2_ENTRYSEARCHER
-#define __CORE_KANJIDIC2_ENTRYSEARCHER
+#pragma once
 
 #include "core/EntrySearcher.h"
 
@@ -36,5 +35,3 @@ class Kanjidic2EntrySearcher : public EntrySearcher {
     QueryBuilder::Column canSort(const QString &sort,
                                  const QueryBuilder::Statement &statement) override;
 };
-
-#endif

@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __CORE_JMDICT_PLUGIN_H
-#define __CORE_JMDICT_PLUGIN_H
+#pragma once
 
 #include "core/Plugin.h"
 
@@ -78,5 +77,3 @@ class JMdictPlugin : public Plugin {
     static QString dbColumns(const QMap<QString, QPair<QString, quint16>> &map,
                              const QString &column_name);
 };
-
-#endif

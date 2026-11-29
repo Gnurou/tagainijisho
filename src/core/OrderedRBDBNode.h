@@ -14,8 +14,7 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-#ifndef __CORE_ORDEREDRBDBNODE_H
-#define __CORE_ORDEREDRBDBNODE_H
+#pragma once
 
 #include "core/OrderedRBNode.h"
 
@@ -286,5 +285,3 @@ template <class T> void OrderedRBDBTree<T>::clearMemCache() {
     if (_listInfo.rootId != 0)
         _root = new Node(const_cast<OrderedRBDBTree<T> *>(this), _listInfo.rootId);
 }
-
-#endif

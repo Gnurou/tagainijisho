@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_TOOLBARDETAILEDVIEW_H_
-#define __GUI_TOOLBARDETAILEDVIEW_H_
+#pragma once
 
 #include <QToolBar>
 #include <QToolButton>
@@ -55,5 +54,3 @@ class ToolBarDetailedView : public QWidget {
     DetailedView *detailedView() { return _detailedView; }
     QToolBar *toolBar() { return _toolBar; }
 };
-
-#endif

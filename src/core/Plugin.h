@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __CORE_PLUGIN_H
-#define __CORE_PLUGIN_H
+#pragma once
 
 #include "core/ASyncQuery.h"
 
@@ -58,5 +57,3 @@ class Plugin {
      */
     virtual bool onUnregister();
 };
-
-#endif

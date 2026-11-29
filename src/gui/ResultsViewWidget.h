@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_RESULTSVIEWWIDGET_H
-#define __GUI_RESULTSVIEWWIDGET_H
+#pragma once
 
 #include "gui/ResultsList.h"
 #include "gui/ui_ResultsViewWidget.h"
@@ -40,5 +39,3 @@ class ResultsViewWidget : public QWidget, private Ui::ResultsViewWidget {
     ResultsView *resultsView() { return _resultsView; }
     QHBoxLayout *buttonsLayout() { return _buttonsLayout; }
 };
-
-#endif

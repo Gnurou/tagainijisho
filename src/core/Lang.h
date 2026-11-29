@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __CORE_LANG_H
-#define __CORE_LANG_H
+#pragma once
 
 #include "core/Preferences.h"
 #include <QStringList>
@@ -35,5 +34,3 @@ class Lang {
     static const QStringList &supportedGUILanguages();
     static QStringList preferredDictLanguages();
 };
-
-#endif

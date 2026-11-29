@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_KANJI_POPUP_H
-#define __GUI_KANJI_POPUP_H
+#pragma once
 
 #include <QFrame>
 #include <QGraphicsItem>
@@ -93,5 +92,3 @@ class KanjiPopup : public QFrame, public Ui::KanjiPopup {
   signals:
     void requestDisplay(const EntryPointer &);
 };
-
-#endif

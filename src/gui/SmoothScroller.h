@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_SMOOTHSCROLLER_H
-#define __GUI_SMOOTHSCROLLER_H
+#pragma once
 
 #include <QAbstractScrollArea>
 #include <QBasicTimer>
@@ -49,5 +48,3 @@ class SmoothScroller : public QObject {
     void deactivate();
     bool eventFilter(QObject *src, QEvent *event) override;
 };
-
-#endif

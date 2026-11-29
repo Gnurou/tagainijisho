@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __CORE_ASYNCQUERY_H_
-#define __CORE_ASYNCQUERY_H_
+#pragma once
 
 #include "sqlite/Connection.h"
 #include "sqlite/Error.h"
@@ -206,5 +205,3 @@ class DatabaseThread : public QThread {
 
     static const QSet<DatabaseThread *> &instances() { return _instances; }
 };
-
-#endif /* ASYNCQUERY_H_ */

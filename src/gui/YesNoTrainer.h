@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_YESNOTRAINER_H__
-#define __GUI_YESNOTRAINER_H__
+#pragma once
 
 #include "gui/ToolBarDetailedView.h"
 
@@ -106,5 +105,3 @@ class YesNoTrainer : public QWidget {
   signals:
     void currentEntryChanged();
 };
-
-#endif

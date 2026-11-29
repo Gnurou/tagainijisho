@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_MULTISTACKEDWIDGET_H_
-#define __GUI_MULTISTACKEDWIDGET_H_
+#pragma once
 
 #include <QMap>
 #include <QToolButton>
@@ -107,5 +106,3 @@ class MultiStackedWidget : public QWidget {
     void hideAllExtenders();
   signals:
 };
-
-#endif

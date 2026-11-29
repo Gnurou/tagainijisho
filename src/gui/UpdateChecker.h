@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_UPDATECHECKER_H_
-#define __GUI_UPDATECHECKER_H_
+#pragma once
 
 #include <QBuffer>
 #include <QNetworkAccessManager>
@@ -39,5 +38,3 @@ class UpdateChecker : public QObject {
   signals:
     void updateAvailable(const QString &version);
 };
-
-#endif

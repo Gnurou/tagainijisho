@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_JMDICT_ENTRYFORMATTER_H
-#define __GUI_JMDICT_ENTRYFORMATTER_H
+#pragma once
 
 #include "core/EntriesCache.h"
 #include "core/jmdict/JMdictEntry.h"
@@ -137,5 +136,3 @@ class FindHomographsJob : public DetailedViewJob {
     void firstResult() override;
     void result(EntryPointer entry) override;
 };
-
-#endif

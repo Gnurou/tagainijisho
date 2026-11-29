@@ -14,8 +14,7 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-#ifndef __GUI_TJSPINBOX_H
-#define __GUI_TJSPINBOX_H
+#pragma once
 
 #include <QRegularExpressionValidator>
 #include <QSpinBox>
@@ -36,5 +35,3 @@ class TJSpinBox : public QSpinBox {
               unsigned int base = 10);
     unsigned int base() const { return _base; }
 };
-
-#endif

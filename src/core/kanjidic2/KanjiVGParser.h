@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __CORE_KANJIVGPARSER_H
-#define __CORE_KANJIVGPARSER_H
+#pragma once
 
 #include "core/XmlParserHelper.h"
 
@@ -74,5 +73,3 @@ class KanjiVGParser {
     // Returns true if the processing completed successfully, false otherwise
     virtual bool onItemParsed(KanjiVGItem &kanji) { return true; }
 };
-
-#endif

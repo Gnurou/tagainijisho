@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_ENTRYLISTVIEW_H
-#define __GUI_ENTRYLISTVIEW_H
+#pragma once
 
 #include "core/EntriesCache.h"
 #include "gui/EntriesViewHelper.h"
@@ -85,5 +84,3 @@ class EntryListView : public QTreeView {
     /// Propagates the same signal from the model
     void rootHasChanged(const QModelIndex &newRoot);
 };
-
-#endif

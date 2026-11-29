@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_JMDICTFILTERWIDGET_H
-#define __GUI_JMDICTFILTERWIDGET_H
+#pragma once
 
 #include "gui/SearchFilterWidget.h"
 
@@ -101,5 +100,3 @@ class JMdictFilterWidget : public SearchFilterWidget {
     void onFieldTriggered(QAction *action);
     void onMiscTriggered(QAction *action);
 };
-
-#endif

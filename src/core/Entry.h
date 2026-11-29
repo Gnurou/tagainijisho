@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __CORE_ENTRY_H
-#define __CORE_ENTRY_H
+#pragma once
 
 #include <QDate>
 #include <QMetaType>
@@ -202,5 +201,3 @@ typedef QSharedPointer<Entry> EntryPointer;
 Q_DECLARE_METATYPE(EntryPointer)
 typedef QSharedPointer<const Entry> ConstEntryPointer;
 Q_DECLARE_METATYPE(ConstEntryPointer)
-
-#endif

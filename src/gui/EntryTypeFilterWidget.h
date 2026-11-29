@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_ENTRYTYPEFILTERWIDGET_H
-#define __GUI_ENTRYTYPEFILTERWIDGET_H
+#pragma once
 
 #include "gui/SearchFilterWidget.h"
 
@@ -49,5 +48,3 @@ class EntryTypeFilterWidget : public SearchFilterWidget {
   private slots:
     void onComboBoxChanged(int index);
 };
-
-#endif

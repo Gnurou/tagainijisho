@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef CORE_ENTRYLISTDB_H
-#define CORE_ENTRYLISTDB_H
+#pragma once
 
 /**
  * @file src/core/EntryListDB.h
@@ -85,5 +84,3 @@ class EntryList : public OrderedRBTree<OrderedRBDBTree<EntryListData>> {
     // Needed because EntryListModel uses a QMap - but never called, actually.
     friend class QMap<quint64, EntryList>;
 };
-
-#endif

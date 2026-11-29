@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __CORE_KANJIDIC2_PLUGIN_H
-#define __CORE_KANJIDIC2_PLUGIN_H
+#pragma once
 
 #include "core/Plugin.h"
 #include "core/kanjidic2/Kanjidic2EntryLoader.h"
@@ -51,5 +50,3 @@ class Kanjidic2Plugin : public Plugin {
     bool onRegister() override;
     bool onUnregister() override;
 };
-
-#endif

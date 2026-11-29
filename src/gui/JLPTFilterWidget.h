@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_JLPTHFILTERWIDGET_H
-#define __GUI_JLPTHFILTERWIDGET_H
+#pragma once
 
 #include "gui/SearchFilterWidget.h"
 
@@ -48,5 +47,3 @@ class JLPTFilterWidget : public SearchFilterWidget {
     void setLevels(const QList<QVariant> &filter);
     Q_PROPERTY(QList<QVariant> levels READ levels WRITE setLevels)
 };
-
-#endif

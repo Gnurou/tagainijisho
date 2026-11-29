@@ -20,8 +20,7 @@
  * http://en.wikipedia.org/wiki/Red-black_tree
  */
 
-#ifndef __CORE_ORDEREDRBNODE_H
-#define __CORE_ORDEREDRBNODE_H
+#pragma once
 
 #include <QtDebug>
 #include <QtGlobal>
@@ -812,5 +811,3 @@ unsigned int OrderedRBTree<TreeBase>::treeValid(const Node *node, int depth, int
     Q_ASSERT(leftSize == node->leftSize());
     return leftSize + rightSize + 1;
 }
-
-#endif

@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_ENTRIES_VIEW_HELPER_H
-#define __GUI_ENTRIES_VIEW_HELPER_H
+#pragma once
 
 #include "gui/BatchHandler.h"
 #include "gui/EntryDelegate.h"
@@ -151,5 +150,3 @@ class EntriesViewHelper : public EntryMenu {
     void jsExport();
     void tabExport();
 };
-
-#endif

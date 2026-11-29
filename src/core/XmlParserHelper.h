@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __CORE_XMLPARSERHELPER
-#define __CORE_XMLPARSERHELPER
+#pragma once
 
 #include <QXmlStreamReader>
 
@@ -92,5 +91,3 @@ bool skipTag(QXmlStreamReader &reader, QStringView tag);
         if (process##_##part(__VA_ARGS__))                                                         \
             return false;                                                                          \
     }
-
-#endif

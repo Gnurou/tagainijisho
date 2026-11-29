@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_KANJIDIC2FILTERWIDGET_H
-#define __GUI_KANJIDIC2FILTERWIDGET_H
+#pragma once
 
 #include "gui/SearchWidget.h"
 #include "gui/kanjidic2/KanjiSelector.h"
@@ -102,5 +101,3 @@ class Kanjidic2FilterWidget : public SearchFilterWidget {
     void allKyoukuKanjis(bool checked);
     void allJouyouKanjis(bool checked);
 };
-
-#endif

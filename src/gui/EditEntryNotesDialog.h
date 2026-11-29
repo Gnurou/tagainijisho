@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_EDITENTRYNOTESDIALOG_H__
-#define __GUI_EDITENTRYNOTESDIALOG_H__
+#pragma once
 
 #include "core/Entry.h"
 #include "core/Preferences.h"
@@ -82,5 +81,3 @@ class EditEntryNotesDialog : public QDialog {
 
     void closeEvent(QCloseEvent *event) override;
 };
-
-#endif

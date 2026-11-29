@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __CORE_ENTRY_SEARCHER_MANAGER_H_
-#define __CORE_ENTRY_SEARCHER_MANAGER_H_
+#pragma once
 
 #include "core/EntrySearcher.h"
 #include "core/Preferences.h"
@@ -61,5 +60,3 @@ class EntrySearcherManager {
 
     static PreferenceItem<bool> studiedEntriesFirst;
 };
-
-#endif

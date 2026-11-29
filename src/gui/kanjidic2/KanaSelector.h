@@ -14,8 +14,7 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-#ifndef __GUI_KANJIDIC2_KANASELECTOR_H
-#define __GUI_KANJIDIC2_KANASELECTOR_H
+#pragma once
 
 #include "gui/kanjidic2/ui_KanaSelector.h"
 #include <QWidget>
@@ -35,5 +34,3 @@ class KanaSelector : public QWidget, private Ui::KanaSelector {
 
     KanaView *kanaView() { return _kanaView; }
 };
-
-#endif // KANASELECTOR_H

@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_KANJI_RADICALS_H
-#define __GUI_KANJI_RADICALS_H
+#pragma once
 
 #include <QHash>
 #include <QList>
@@ -38,5 +37,3 @@ class KanjiRadicals {
     quint8 kanji2Rad(uint kanji) const { return kanji2rad[kanji]; }
     const QList<uint> rad2Kanji(quint8 rad) const { return rad2kanji[rad]; }
 };
-
-#endif

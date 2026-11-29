@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_BOOKLETPRINTENGINE_H_
-#define __GUI_BOOKLETPRINTENGINE_H_
+#pragma once
 
 #include <QPrintEngine>
 
@@ -53,5 +52,3 @@ class BookletPrintEngine : public QPrintEngine, public ProxyPaintEngine {
     bool begin(QPaintDevice *pdev) override;
     bool end() override;
 };
-
-#endif

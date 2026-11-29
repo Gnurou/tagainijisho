@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_TAGSFILTERWIDGET_H
-#define __GUI_TAGSFILTERWIDGET_H
+#pragma once
 
 #include "gui/SearchFilterWidget.h"
 #include "gui/TagsDialogs.h"
@@ -54,5 +53,3 @@ class TagsFilterWidget : public SearchFilterWidget {
   public slots:
     void tagMenuClicked(QAction *action);
 };
-
-#endif

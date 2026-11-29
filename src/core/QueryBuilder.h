@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __CORE_QUERYBUILDER_H_
-#define __CORE_QUERYBUILDER_H_
+#pragma once
 
 #include <QHash>
 #include <QList>
@@ -294,5 +293,3 @@ class QueryBuilder {
 
     const Statement *getStatementForEntryType(int entryType) const;
 };
-
-#endif /* QUERYBUILDER_H_ */

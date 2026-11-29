@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_RESULTS_LIST_H__
-#define __GUI_RESULTS_LIST_H__
+#pragma once
 
 #include "core/ASyncEntryFinder.h"
 #include "core/EntriesCache.h"
@@ -74,5 +73,3 @@ class ResultsList : public QAbstractListModel {
     void queryStarted();
     void queryEnded();
 };
-
-#endif

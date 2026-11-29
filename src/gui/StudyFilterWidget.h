@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_STUDYFILTERWIDGET_H
-#define __GUI_STUDYFILTERWIDGET_H
+#pragma once
 
 #include "gui/RelativeDateEdit.h"
 #include "gui/SearchFilterWidget.h"
@@ -99,5 +98,3 @@ class StudyFilterWidget : public SearchFilterWidget {
     void checkMinSpinBoxValue(int newMaxValue);
     void checkMaxSpinBoxValue(int newMinValue);
 };
-
-#endif

@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __CORE_JMDICT_ENTRY_SEARCHER_H_
-#define __CORE_JMDICT_ENTRY_SEARCHER_H_
+#pragma once
 
 #include <QMap>
 #include <QSet>
@@ -59,5 +58,3 @@ class JMdictEntrySearcher : public QObject, public EntrySearcher {
 
     static PreferenceItem<QString> miscPropertiesFilter;
 };
-
-#endif

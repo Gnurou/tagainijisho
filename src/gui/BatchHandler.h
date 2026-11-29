@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_BATCHHANDLER_H
-#define __GUI_BATCHHANDLER_H
+#pragma once
 
 #include "core/Entry.h"
 
@@ -32,5 +31,3 @@ class BatchHandler {
     static void applyOnEntries(const BatchHandler &handler, const QList<EntryPointer> &entries,
                                QWidget *parent = nullptr);
 };
-
-#endif

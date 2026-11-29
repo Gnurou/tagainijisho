@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_ENTRY_MENU_H
-#define __GUI_ENTRY_MENU_H
+#pragma once
 
 #include "core/EntriesCache.h"
 
@@ -91,5 +90,3 @@ class EntryMenu : public QObject {
      */
     void tagsHistorySelected(const QStringList &tags);
 };
-
-#endif

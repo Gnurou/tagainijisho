@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_KANJI_VALIDATOR_H
-#define __GUI_KANJI_VALIDATOR_H
+#pragma once
 
 #include <QValidator>
 
@@ -30,5 +29,3 @@ class KanjiValidator : public QValidator {
 
     State validate(QString &input, int &pos) const override;
 };
-
-#endif

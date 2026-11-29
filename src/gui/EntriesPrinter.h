@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_ENTRIES_PRINTER_H
-#define __GUI_ENTRIES_PRINTER_H
+#pragma once
 
 #include "core/Entry.h"
 
@@ -59,5 +58,3 @@ class EntriesPrinter : public QObject {
     void printBooklet(const QModelIndexList &entries, QPrinter *printer);
     void printBookletPreview(const QModelIndexList &entries, QPrinter *printer);
 };
-
-#endif

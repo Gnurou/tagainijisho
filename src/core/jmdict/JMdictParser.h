@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __CORE_JMDICT_PARSER
-#define __CORE_JMDICT_PARSER
+#pragma once
 
 #include "core/XmlParserHelper.h"
 
@@ -109,5 +108,3 @@ class JMdictParser {
     // Returns true if the processing completed successfully, false otherwise
     virtual bool onItemParsed(const JMdictItem &entry) { return true; }
 };
-
-#endif

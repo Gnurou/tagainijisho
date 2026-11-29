@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __CORE_DATABASE_H_
-#define __CORE_DATABASE_H_
+#pragma once
 
 #include "sqlite/Connection.h"
 
@@ -67,5 +66,3 @@ class Database {
 
     static const SQLite::Error &lastError() { return _instance->_connection.lastError(); }
 };
-
-#endif

@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef GUI_TEMPLATEFILLER_H
-#define GUI_TEMPLATEFILLER_H
+#pragma once
 
 #include "gui/EntryFormatter.h"
 
@@ -37,5 +36,3 @@ class TemplateFiller {
      */
     QString extract(const QString &tmpl, const QStringList &parts, bool includeRootText = false);
 };
-
-#endif // GUI_TEMPLATEFILLER_H

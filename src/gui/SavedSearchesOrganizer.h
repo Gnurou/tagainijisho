@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_SETSORGANIZER_H
-#define __GUI_SETSORGANIZER_H
+#pragma once
 
 #include <QDragEnterEvent>
 #include <QDragMoveEvent>
@@ -87,5 +86,3 @@ class SavedSearchesOrganizer : public QDialog, private Ui::SavedSearchesOrganize
   public:
     SavedSearchesOrganizer(QWidget *parent = nullptr);
 };
-
-#endif

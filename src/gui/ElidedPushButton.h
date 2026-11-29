@@ -14,8 +14,7 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-#ifndef __GUI_ELIDEDPUSHBUTTON_H
-#define __GUI_ELIDEDPUSHBUTTON_H
+#pragma once
 
 #include <QDebug>
 
@@ -51,5 +50,3 @@ template <class T> class ElidedPushButton : public T {
             T::setToolTip("");
     }
 };
-
-#endif

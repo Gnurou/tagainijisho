@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __CORE_RELATIVEDATE_H
-#define __CORE_RELATIVEDATE_H
+#pragma once
 
 #include "Preferences.h"
 
@@ -90,5 +89,3 @@ class RelativeDate {
      */
     QDate date() const;
 };
-
-#endif // RELATIVEDATE_H

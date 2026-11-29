@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __SQLITE_ERROR_H
-#define __SQLITE_ERROR_H
+#pragma once
 
 #include <QString>
 
@@ -45,5 +44,3 @@ class Error {
 };
 
 } // namespace SQLite
-
-#endif

@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __CORE_ENTRYLISTCACHE_H
-#define __CORE_ENTRYLISTCACHE_H
+#pragma once
 
 #include "core/EntriesCache.h"
 #include "core/EntryListDB.h"
@@ -77,5 +76,3 @@ class EntryListCache {
     /// Returns the database connection used by the entry list system
     static SQLite::Connection *connection() { return &instance()._connection; }
 };
-
-#endif

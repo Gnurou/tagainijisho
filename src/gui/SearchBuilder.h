@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_SEARCHBUILDER_H
-#define __GUI_SEARCHBUILDER_H
+#pragma once
 
 #include "gui/SearchFilterWidget.h"
 
@@ -68,5 +67,3 @@ class SearchBuilder : public QObject {
   signals:
     void queryRequested(const QString &query);
 };
-
-#endif

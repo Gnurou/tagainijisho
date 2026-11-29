@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __CORE__ENTRY_LOADER_H_
-#define __CORE__ENTRY_LOADER_H_
+#pragma once
 
 #include "core/Entry.h"
 #include "sqlite/Connection.h"
@@ -55,5 +54,3 @@ class EntryLoader {
      */
     virtual Entry *loadEntry(EntryId id) = 0;
 };
-
-#endif

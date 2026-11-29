@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __SQLITE_QUERY_H
-#define __SQLITE_QUERY_H
+#pragma once
 
 #include "sqlite/Error.h"
 
@@ -102,5 +101,3 @@ class Query {
 };
 
 } // namespace SQLite
-
-#endif

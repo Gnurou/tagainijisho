@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __CORE_ENTRIES_CACHE_H
-#define __CORE_ENTRIES_CACHE_H
+#pragma once
 
 #include "core/Entry.h"
 #include "core/EntryLoader.h"
@@ -141,5 +140,3 @@ inline uint qHash(const EntryRef &key) {
     uint h2 = qHash(key.id());
     return ((h1 << 16) | (h1 >> 16)) ^ h2;
 }
-
-#endif

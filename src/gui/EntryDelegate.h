@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_ENTRYDELEGATE_H
-#define __GUI_ENTRYDELEGATE_H
+#pragma once
 
 #include "core/EntriesCache.h"
 #include <QStyledItemDelegate>
@@ -107,5 +106,3 @@ class EntryDelegate : public QStyledItemDelegate {
         _hiddenIcons = (hide ? _hiddenIcons | icon : _hiddenIcons & ~icon);
     }
 };
-
-#endif

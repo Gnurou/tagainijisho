@@ -14,8 +14,7 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-#ifndef __GUI_KANJIDIC2_ENTRYFORMATTER_H
-#define __GUI_KANJIDIC2_ENTRYFORMATTER_H
+#pragma once
 
 #include "core/EntriesCache.h"
 #include "core/kanjidic2/Kanjidic2Entry.h"
@@ -172,5 +171,3 @@ class ShowUsedInWordsJob : public DetailedViewJob {
     void result(EntryPointer entry) override;
     void completed() override;
 };
-
-#endif

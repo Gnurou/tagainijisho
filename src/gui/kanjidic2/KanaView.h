@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_KANAVIEW_H
-#define __GUI_KANAVIEW_H
+#pragma once
 
 #include "core/Preferences.h"
 #include "core/TextTools.h"
@@ -85,5 +84,3 @@ class KanaView : public QTableView {
   signals:
     void entrySelected(const EntryPointer &entry);
 };
-
-#endif // __GUI_KANATABLE_H

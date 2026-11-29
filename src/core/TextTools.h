@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __TEXTANALYSIS_H_
-#define __TEXTANALYSIS_H_
+#pragma once
 
 #include <QChar>
 #include <QString>
@@ -95,5 +94,3 @@ typedef const QChar KanaTable[KANASTABLE_NBROWS][KANASTABLE_NBCOLS];
 extern KanaTable hiraganaTable;
 extern KanaTable katakanaTable;
 } // namespace TextTools
-
-#endif

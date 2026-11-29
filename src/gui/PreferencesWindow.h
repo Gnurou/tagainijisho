@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_PREFERENCESWINDOW_H_
-#define __GUI_PREFERENCESWINDOW_H_
+#pragma once
 
 #include "core/Preferences.h"
 #include "gui/DetailedView.h"
@@ -245,5 +244,3 @@ class PreferencesFontChooser : public QWidget {
   signals:
     void fontChanged(const QFont &font);
 };
-
-#endif

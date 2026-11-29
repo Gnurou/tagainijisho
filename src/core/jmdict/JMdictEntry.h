@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __CORE_JMDICT_ENTRY_H_
-#define __CORE_JMDICT_ENTRY_H_
+#pragma once
 
 #include <QList>
 #include <QMap>
@@ -170,5 +169,3 @@ class JMdictEntryRef : public EntryRef {
     JMdictEntryRef(quint32 id) : EntryRef(JMDICTENTRY_GLOBALID, id) {}
     JMdictEntryPointer get() const { return EntryRef::get().staticCast<JMdictEntry>(); }
 };
-
-#endif

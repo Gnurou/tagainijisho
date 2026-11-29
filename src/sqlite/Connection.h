@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __SQLITE_CONNECTION_H
-#define __SQLITE_CONNECTION_H
+#pragma once
 
 #include "sqlite/Error.h"
 #include "sqlite/Query.h"
@@ -96,5 +95,3 @@ class Connection {
 };
 
 } // namespace SQLite
-
-#endif

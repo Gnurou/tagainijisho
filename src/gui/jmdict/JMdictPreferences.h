@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_JMDICT_PREFERENCES_H
-#define __GUI_JMDICT_PREFERENCES_H
+#pragma once
 
 #include "core/jmdict/JMdictEntry.h"
 #include "gui/PreferencesWindow.h"
@@ -45,5 +44,3 @@ class JMdictPreferences : public PreferencesWindowCategory, private Ui::JMdictPr
   public:
     Q_INVOKABLE JMdictPreferences(QWidget *parent = nullptr);
 };
-
-#endif

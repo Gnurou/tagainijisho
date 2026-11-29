@@ -1,7 +1,6 @@
 
 
-#ifndef __SCROLLBAR_SMOOTH_SCROLLER_H
-#define __SCROLLBAR_SMOOTH_SCROLLER_H
+#pragma once
 
 #include <QEvent>
 #include <QObject>
@@ -30,5 +29,3 @@ class ScrollBarSmoothScroller : public QObject {
     void setScrollBar(QScrollBar *bar);
     QScrollBar *scrollBar() const { return _scrollee; }
 };
-
-#endif

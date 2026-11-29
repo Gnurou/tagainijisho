@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __CORE_ASYNCENTRYLOADER_H_
-#define __CORE_ASYNCENTRYLOADER_H_
+#pragma once
 
 #include <QtDebug>
 
@@ -48,5 +47,3 @@ class ASyncEntryLoader : public ASyncEntryFinder {
   signals:
     void result(EntryPointer result);
 };
-
-#endif /* ASYNCENTRYLOADER_H_ */

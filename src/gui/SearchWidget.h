@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_SEARCH_WIDGET_H
-#define __GUI_SEARCH_WIDGET_H
+#pragma once
 
 #include "core/QueryBuilder.h"
 #include "gui/AbstractHistory.h"
@@ -83,5 +82,3 @@ class SearchWidget : public QWidget, private Ui::SearchWidget {
 
   signals:
 };
-
-#endif

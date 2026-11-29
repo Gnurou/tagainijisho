@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __CORE_PREFERENCES_H
-#define __CORE_PREFERENCES_H
+#pragma once
 
 #include <QtDebug>
 
@@ -134,5 +133,3 @@ template <class T> class PreferenceItem : public PreferenceRoot {
         return *this;
     }
 };
-
-#endif

@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __CORE__ENTRY_SEARCHER_H_
-#define __CORE__ENTRY_SEARCHER_H_
+#pragma once
 
 #include "core/Entry.h"
 #include "core/Preferences.h"
@@ -105,5 +104,3 @@ class EntrySearcher {
 
     static PreferenceItem<bool> allowRomajiSearch;
 };
-
-#endif

@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_SINGLE_ENTRY_VIEW_H
-#define __GUI_SINGLE_ENTRY_VIEW_H
+#pragma once
 
 #include "EntryMenu.h"
 #include "core/EntriesCache.h"
@@ -71,5 +70,3 @@ class SingleEntryView : public EntryMenu {
      */
     void entrySet(Entry *);
 };
-
-#endif

@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef CORE_DBLIST_H
-#define CORE_DBLIST_H
+#pragma once
 
 #include "sqlite/Connection.h"
 #include "sqlite/Query.h"
@@ -279,5 +278,3 @@ template <class T> bool DBList<T>::removeList(quint32 listId) {
     } else
         return true;
 }
-
-#endif

@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_ENTRYLISTWIDGET_H
-#define __GUI_ENTRYLISTWIDGET_H
+#pragma once
 
 #include "gui/SearchFilterWidget.h"
 #include "gui/ui_EntryListWidget.h"
@@ -36,5 +35,3 @@ class EntryListWidget : public SearchFilterWidget, private Ui::EntryListWidget {
   public slots:
     void onModelRootChanged(const QModelIndex &idx);
 };
-
-#endif

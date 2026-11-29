@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __CORE_ENTRYLISTMODEL_H
-#define __CORE_ENTRYLISTMODEL_H
+#pragma once
 
 #include "sqlite/Query.h"
 
@@ -50,5 +49,3 @@ class EntryListModel : public QAbstractItemModel {
     bool dropMimeData(const QMimeData *data, Qt::DropAction action, int row, int column,
                       const QModelIndex &parent) override;
 };
-
-#endif

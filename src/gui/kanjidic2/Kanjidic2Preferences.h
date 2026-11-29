@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_KANJIDIC2_PREFERENCES_H
-#define __GUI_KANJIDIC2_PREFERENCES_H
+#pragma once
 
 #include "core/EntriesCache.h"
 #include "core/kanjidic2/Kanjidic2Entry.h"
@@ -53,5 +52,3 @@ class Kanjidic2Preferences : public PreferencesWindowCategory, private Ui::Kanji
   public:
     Q_INVOKABLE Kanjidic2Preferences(QWidget *parent = nullptr);
 };
-
-#endif

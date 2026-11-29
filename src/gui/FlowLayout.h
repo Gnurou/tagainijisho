@@ -21,8 +21,7 @@
  **
  ****************************************************************************/
 
-#ifndef FLOWLAYOUT_H
-#define FLOWLAYOUT_H
+#pragma once
 
 #include <QLayout>
 #include <QRect>
@@ -50,5 +49,3 @@ class FlowLayout : public QLayout {
 
     QList<QLayoutItem *> itemList;
 };
-
-#endif

@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_KANJI_PLAYER_H
-#define __GUI_KANJI_PLAYER_H
+#pragma once
 
 #include <QAction>
 #include <QLabel>
@@ -140,5 +139,3 @@ class KanjiPlayer : public QWidget {
     void strokeStarted(int number);
     void strokeCompleted(int number);
 };
-
-#endif

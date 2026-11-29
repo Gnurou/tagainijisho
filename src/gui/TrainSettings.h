@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRAINSETTINGS_H
-#define TRAINSETTINGS_H
+#pragma once
 
 #include "gui/ui_TrainSettings.h"
 
@@ -50,5 +49,3 @@ class TrainSettings : public QDialog, private Ui::TrainSettings {
     void restoreDefaults();
     void applySettings();
 };
-
-#endif // TRAINSETTINGS_H

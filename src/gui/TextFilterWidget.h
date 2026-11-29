@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_TEXTFILTERWIDGET_H
-#define __GUI_TEXTFILTERWIDGET_H
+#pragma once
 
 #include "core/Preferences.h"
 #include "gui/SearchFilterWidget.h"
@@ -61,5 +60,3 @@ class TextFilterWidget : public SearchFilterWidget {
 
     static PreferenceItem<int> textSearchHistorySize;
 };
-
-#endif

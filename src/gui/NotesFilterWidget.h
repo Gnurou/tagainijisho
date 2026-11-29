@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_NOTESFILTERWIDGET_H
-#define __GUI_NOTESFILTERWIDGET_H
+#pragma once
 
 #include "gui/SearchFilterWidget.h"
 
@@ -43,5 +42,3 @@ class NotesFilterWidget : public SearchFilterWidget {
     void setNotes(const QString &notes);
     Q_PROPERTY(QString notes READ notes WRITE setNotes)
 };
-
-#endif

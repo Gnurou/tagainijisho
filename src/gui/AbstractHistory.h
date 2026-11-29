@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_ABSTRACT_HISTORY_H
-#define __GUI_ABSTRACT_HISTORY_H
+#pragma once
 
 #include <QList>
 
@@ -130,5 +129,3 @@ template <class T, class S> void AbstractHistory<T, S>::clear() {
     _pos = 0;
     _storage.clear();
 }
-
-#endif

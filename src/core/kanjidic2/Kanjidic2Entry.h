@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __CORE_KANJIDIC2_ENTRY
-#define __CORE_KANJIDIC2_ENTRY
+#pragma once
 
 #include "core/EntriesCache.h"
 #include "core/TextTools.h"
@@ -214,5 +213,3 @@ class KanjiEntryRef : public EntryRef {
     QString kanji() const { return TextTools::unicodeToSingleChar(id()); }
     Kanjidic2EntryPointer get() const { return EntryRef::get().staticCast<Kanjidic2Entry>(); }
 };
-
-#endif

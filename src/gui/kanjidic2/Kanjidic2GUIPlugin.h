@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __GUI_KANJIDIC2GUIPLUGIN_H
-#define __GUI_KANJIDIC2GUIPLUGIN_H
+#pragma once
 
 #include "core/Plugin.h"
 #include "core/kanjidic2/Kanjidic2Entry.h"
@@ -107,5 +106,3 @@ class KanjiAllComponentsOfHandler : public DetailedViewLinkHandler {
     KanjiAllComponentsOfHandler();
     void handleUrl(const QUrl &url, DetailedView *view) override;
 };
-
-#endif // KANJIDIC2GUIPLUGIN_H

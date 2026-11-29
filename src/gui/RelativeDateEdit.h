@@ -15,8 +15,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __RELATIVE_DATE_EDIT_H_
-#define __RELATIVE_DATE_EDIT_H_
+#pragma once
 
 #include "core/RelativeDate.h"
 #include "gui/ElidedPushButton.h"
@@ -100,5 +99,3 @@ class RelativeDateEdit : public ElidedPushButton<QPushButton> {
      */
     void dateChanged(const RelativeDate &date);
 };
-
-#endif
