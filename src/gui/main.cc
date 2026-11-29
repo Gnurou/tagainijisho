@@ -30,9 +30,6 @@
 #include "core/kanjidic2/Kanjidic2Plugin.h"
 #include "gui/MainWindow.h"
 #include "gui/PreferencesWindow.h"
-
-#include "core/jmdict/JMdictPlugin.h"
-#include "core/kanjidic2/Kanjidic2Plugin.h"
 #include "gui/jmdict/JMdictGUIPlugin.h"
 #include "gui/kanjidic2/Kanjidic2GUIPlugin.h"
 
