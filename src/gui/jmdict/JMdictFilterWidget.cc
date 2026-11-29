@@ -293,9 +293,9 @@ JMdictFilterWidget::addCheckableProperties(const QMap<QString, QPair<QString, qu
                                            QMenu *menu) {
     QMap<QString, QString> strMap;
     QStringList strList;
-    for (const auto &tag : map.keys()) {
+    for (const auto &[tag, desc] : map.asKeyValueRange()) {
         QString translated =
-            QCoreApplication::translate("JMdictLongDescs", map[tag].first.toLatin1());
+            QCoreApplication::translate("JMdictLongDescs", desc.first.toLatin1());
         translated = translated.replace(0, 1, translated[0].toUpper());
         strList << translated;
         strMap[translated] = tag;

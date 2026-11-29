@@ -25,9 +25,9 @@ Kanjidic2EntryLoader::Kanjidic2EntryLoader()
       readingsQuery(&connection), nanoriQuery(&connection), componentsQuery(&connection),
       radicalsQuery(&connection), skipQuery(&connection), fourCornerQuery(&connection) {
     const QMap<QString, QString> &allDBs = Kanjidic2Plugin::instance()->attachedDBs();
-    for (const QString &lang : allDBs.keys()) {
+    for (const auto &[lang, dbFile] : allDBs.asKeyValueRange()) {
         QString dbAlias(lang.isEmpty() ? "kanjidic2" : "kanjidic2_" + lang);
-        if (!connection.attach(allDBs[lang], dbAlias)) {
+        if (!connection.attach(dbFile, dbAlias)) {
             qFatal("Kanjidic2EntrySearcher cannot attach Kanjidic2 databases!");
         }
     }

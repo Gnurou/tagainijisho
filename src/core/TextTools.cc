@@ -582,9 +582,9 @@ QString romajiToKana(const QString &_src) {
         }
         if (p != i)
             continue;
-        for (const QString &roma : kanaTranscribe.keys()) {
+        for (const auto &[roma, kana] : kanaTranscribe.asKeyValueRange()) {
             if (part.startsWith(roma)) {
-                ret += kanaTranscribe[roma];
+                ret += kana;
                 i += roma.size();
                 break;
             }

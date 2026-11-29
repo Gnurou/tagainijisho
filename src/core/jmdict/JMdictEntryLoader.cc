@@ -23,9 +23,9 @@ JMdictEntryLoader::JMdictEntryLoader()
     : EntryLoader(), validEntryQuery(&connection), kanjiQuery(&connection), kanaQuery(&connection),
       sensesQuery(&connection), jlptQuery(&connection) {
     const QMap<QString, QString> &allDBs = JMdictPlugin::instance()->attachedDBs();
-    for (const QString &lang : allDBs.keys()) {
+    for (const auto &[lang, dbFile] : allDBs.asKeyValueRange()) {
         QString dbAlias(lang.isEmpty() ? "jmdict" : "jmdict_" + lang);
-        if (!connection.attach(allDBs[lang], dbAlias)) {
+        if (!connection.attach(dbFile, dbAlias)) {
             qFatal("JMdictEntryLoader cannot attach JMdict databases!");
         }
     }

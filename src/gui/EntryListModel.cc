@@ -375,8 +375,7 @@ bool EntryListModel::dropMimeData(const QMimeData *data, Qt::DropAction action, 
             });
         }
         // Update the persistent indexes that need to be
-        for (const QModelIndex &idx : updatedPIndexes.keys()) {
-            const ListItemPos &pos = updatedPIndexes[idx];
+        for (const auto &[idx, pos] : std::as_const(updatedPIndexes).asKeyValueRange()) {
             if (pos.listId != idx.internalId() || pos.row != idx.row()) {
                 changePersistentIndex(idx, indexFromList(pos.listId, pos.row));
             }

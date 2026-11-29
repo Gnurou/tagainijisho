@@ -264,8 +264,8 @@ void DatabaseThread::run() {
 
     // Attach all databases
     const QMap<QString, QString> &dbsToAttach(Database::attachedDBs());
-    for (const QString &alias : dbsToAttach.keys()) {
-        connection()->attach(dbsToAttach[alias], alias);
+    for (const auto &[alias, dbFile] : dbsToAttach.asKeyValueRange()) {
+        connection()->attach(dbFile, alias);
     }
 
     // Add to instances list

@@ -66,8 +66,8 @@ QMap<QString, QVariant> SearchFilterWidget::getState() const {
 
 void SearchFilterWidget::restoreState(const QMap<QString, QVariant> &state) {
     setAutoUpdateQuery(false);
-    for (const QString &prop : state.keys()) {
-        setProperty(prop.toLatin1().data(), state.value(prop));
+    for (const auto &[prop, value] : state.asKeyValueRange()) {
+        setProperty(prop.toLatin1().data(), value);
     }
     updateTitle(currentTitle());
     setAutoUpdateQuery(true);

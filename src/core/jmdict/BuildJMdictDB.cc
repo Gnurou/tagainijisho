@@ -533,29 +533,29 @@ bool JMdictDBParser::fillLanguagesInfoTable() {
 bool JMdictDBParser::populateEntitiesTable() {
     SQLite::Query entitiesQuery(&connections["main"]);
     entitiesQuery.prepare("insert into posEntities values(?, ?, ?)");
-    for (const QString &name : posBitFields.keys()) {
-        entitiesQuery.bindValue(posBitFields[name]);
+    for (const auto &[name, bit] : std::as_const(posBitFields).asKeyValueRange()) {
+        entitiesQuery.bindValue(bit);
         entitiesQuery.bindValue(name);
         entitiesQuery.bindValue(entities[name]);
         ASSERT(entitiesQuery.exec());
     }
     entitiesQuery.prepare("insert into miscEntities values(?, ?, ?)");
-    for (const QString &name : miscBitFields.keys()) {
-        entitiesQuery.bindValue(miscBitFields[name]);
+    for (const auto &[name, bit] : std::as_const(miscBitFields).asKeyValueRange()) {
+        entitiesQuery.bindValue(bit);
         entitiesQuery.bindValue(name);
         entitiesQuery.bindValue(entities[name]);
         ASSERT(entitiesQuery.exec());
     }
     entitiesQuery.prepare("insert into fieldEntities values(?, ?, ?)");
-    for (const QString &name : fieldBitFields.keys()) {
-        entitiesQuery.bindValue(fieldBitFields[name]);
+    for (const auto &[name, bit] : std::as_const(fieldBitFields).asKeyValueRange()) {
+        entitiesQuery.bindValue(bit);
         entitiesQuery.bindValue(name);
         entitiesQuery.bindValue(entities[name]);
         ASSERT(entitiesQuery.exec());
     }
     entitiesQuery.prepare("insert into dialectEntities values(?, ?, ?)");
-    for (const QString &name : dialBitFields.keys()) {
-        entitiesQuery.bindValue(dialBitFields[name]);
+    for (const auto &[name, bit] : std::as_const(dialBitFields).asKeyValueRange()) {
+        entitiesQuery.bindValue(bit);
         entitiesQuery.bindValue(name);
         entitiesQuery.bindValue(entities[name]);
         ASSERT(entitiesQuery.exec());

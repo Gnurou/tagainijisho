@@ -168,9 +168,9 @@ void MultiStackedWidget::showWidget(QWidget *widget) {
     if (!_buttonMap.contains(widget))
         return;
     if (!widget->isVisible()) {
-        for (QWidget *otherWidget : _buttonMap.keys())
+        for (const auto &[otherWidget, info] : std::as_const(_buttonMap).asKeyValueRange())
             if (otherWidget->isVisible())
-                _buttonMap[otherWidget].actions.first->toggle();
+                info.actions.first->toggle();
         _buttonMap[widget].actions.first->setChecked(true);
         widget->setVisible(true);
         widget->setFocus();
@@ -190,8 +190,8 @@ void MultiStackedWidget::hideWidget(QWidget *widget) {
 
 QWidget *MultiStackedWidget::getWidgetByLabel(const QString &label) {
     QWidget *widget = nullptr;
-    for (QWidget *key : _buttonMap.keys()) {
-        if (_buttonMap[key].label == label) {
+    for (const auto &[key, info] : std::as_const(_buttonMap).asKeyValueRange()) {
+        if (info.label == label) {
             widget = key;
             break;
         }
@@ -202,8 +202,8 @@ QWidget *MultiStackedWidget::getWidgetByLabel(const QString &label) {
 void MultiStackedWidget::onButtonToggled() {
     QObject *signalSender = sender();
     QWidget *widget = nullptr;
-    for (QWidget *key : _buttonMap.keys()) {
-        if (_buttonMap[key].actions.first == signalSender) {
+    for (const auto &[key, info] : std::as_const(_buttonMap).asKeyValueRange()) {
+        if (info.actions.first == signalSender) {
             widget = key;
             break;
         }
@@ -251,8 +251,8 @@ void MultiStackedWidget::onShortcutTriggered() {
 }
 
 void MultiStackedWidget::hideAllExtenders() {
-    for (QWidget *key : _buttonMap.keys()) {
-        if (_buttonMap[key].actions.first->isChecked())
-            _buttonMap[key].actions.first->trigger();
+    for (const auto &info : std::as_const(_buttonMap)) {
+        if (info.actions.first->isChecked())
+            info.actions.first->trigger();
     }
 }

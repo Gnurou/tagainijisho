@@ -123,11 +123,11 @@ typedef QPair<QString, QString> qps;
 /* Localized sorted version of langMapping */
 static const QList<qps> _prefLangs() {
     QList<qps> ret;
-    for (const QString &lang : langMapping.keys()) {
+    for (const auto &[lang, name] : langMapping.asKeyValueRange()) {
         // FIXME log(n2)
         int i;
-        QString trans = QCoreApplication::translate("GeneralPreferences",
-                                                    langMapping[lang].toUtf8().constData());
+        QString trans =
+            QCoreApplication::translate("GeneralPreferences", name.toUtf8().constData());
         for (i = 0; i < ret.size(); i++)
             if (trans <= ret[i].second)
                 break;
