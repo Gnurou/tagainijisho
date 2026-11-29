@@ -26,6 +26,27 @@ jobs:
           path: ${{github.workspace}}/tagainijisho-*.tar.gz
           retention-days: 7
 
+  test:
+    name: Run unit tests (ASan/UBSan)
+    needs: package-source
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: Source package
+      - name: Update packages database
+        run: sudo apt-get update
+      - name: Install Qt6 and build dependencies
+        run: sudo apt-get install -y qt6-base-dev qt6-base-dev-tools qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools libgl1-mesa-dev ninja-build
+      - name: Extract source package
+        run: tar xvf tagainijisho-*.tar.gz --strip 1
+      - name: Configure
+        run: cmake --preset debug -DCMAKE_C_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer" -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer" -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=address,undefined"
+      - name: Build tests
+        run: cmake --build --preset debug --target build_tests
+      - name: Run tests
+        run: ctest --test-dir build/debug --output-on-failure
+
   build:
     name: Build binaries and installers
     needs: package-source
@@ -155,7 +176,7 @@ jobs:
   release:
     name: Upload release assets
     if: startsWith(github.ref, 'refs/tags/')
-    needs: [package-source, build]
+    needs: [package-source, test, build]
     runs-on: ubuntu-24.04
 
     steps:
