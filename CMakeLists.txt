@@ -37,16 +37,7 @@ if(UNIX
    AND NOT APPLE
    AND NOT DATA_DIR)
   set(DATA_DIR "${CMAKE_INSTALL_PREFIX}/share/tagainijisho")
-endif(
-  UNIX
-  AND NOT APPLE
-  AND NOT DATA_DIR)
-
-if(WIN32)
-  if(!MSVC)
-    set(extra_link_flags "-static-libgcc -static-libstdc++ -mwindows")
-  endif()
-endif(WIN32)
+endif()
 
 # By default, enable all languages
 if(NOT DICT_LANG)

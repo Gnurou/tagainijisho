@@ -27,12 +27,6 @@ target_link_libraries(tagaini_core PUBLIC tagaini_sqlite Qt::Core)
 # Add local headers for this module
 target_include_directories(tagaini_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
-if(APPLE)
-  set(DEST_DIR "${tagaini_binary}.app/Contents/MacOS")
-else(APPLE)
-  set(DEST_DIR "lib")
-endif(APPLE)
-
 # Add rules for sub-components
 add_subdirectory(jmdict)
 add_subdirectory(kanjidic2)

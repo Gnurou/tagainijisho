@@ -69,7 +69,7 @@ elseif(NOT EMBED_SQLITE)
     STATUS
       "System sqlite3 not found, embedding version ${SQLITE_DOWNLOAD_VERSION}..."
   )
-  set(SQLITE_VERSION ${SQLITE_DOWNLOAD_VERSION}})
+  set(SQLITE_VERSION ${SQLITE_DOWNLOAD_VERSION})
   set(EMBED_SQLITE TRUE)
 endif()
 
@@ -123,15 +123,13 @@ if(EMBED_SQLITE)
 endif()
 
 if(SHARED_SQLITE_LIBRARY)
-  add_library(tagaini_sqlite SHARED ${tagainijisho_sqlite_SRCS}
-                                    ${tagainijisho_sqlite_MOC_SRCS})
+  add_library(tagaini_sqlite SHARED ${tagainijisho_sqlite_SRCS})
   install(
     TARGETS tagaini_sqlite
     BUNDLE DESTINATION . COMPONENT Runtime
     LIBRARY DESTINATION lib COMPONENT Runtime)
 else()
-  add_library(tagaini_sqlite STATIC ${tagainijisho_sqlite_SRCS}
-                                    ${tagainijisho_sqlite_MOC_SRCS})
+  add_library(tagaini_sqlite STATIC ${tagainijisho_sqlite_SRCS})
 endif()
 
 # SQLite compile definitions
@@ -159,13 +157,4 @@ endif()
 if(UNIX)
   list(APPEND SQLITE_LINK_LIBS pthread dl)
 endif()
-if(SHARED_SQLITE_LIBRARY)
-  list(APPEND SQLITE_LINK_LIBS ${extra_link_flags})
-endif()
 target_link_libraries(tagaini_sqlite PUBLIC ${SQLITE_LINK_LIBS})
-
-if(APPLE)
-  set(DEST_DIR "${tagaini_binary}.app/Contents/MacOS")
-else(APPLE)
-  set(DEST_DIR "lib")
-endif(APPLE)

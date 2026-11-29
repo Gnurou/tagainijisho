@@ -1,5 +1,3 @@
-set(QT_USE_QTNETWORK TRUE)
-
 set(tagainijisho_gui_SRCS
     TJSpinBox.cc
     TJLineEdit.cc
@@ -78,7 +76,7 @@ add_library(tagaini_gui STATIC ${tagainijisho_gui_UI_SRCS}
 target_link_libraries(
   tagaini_gui
   PUBLIC tagaini_core Qt::Widgets Qt::PrintSupport Qt::Network
-  PRIVATE tagaini_sqlite Qt::Core ${extra_link_flags})
+  PRIVATE tagaini_sqlite Qt::Core)
 # Add local headers and generated UI headers for this module
 target_include_directories(
   tagaini_gui
@@ -129,8 +127,7 @@ target_link_libraries(
   tagaini_core_jmdict
   tagaini_core_kanjidic2
   tagaini_core
-  tagaini_sqlite
-  ${extra_link_flags})
+  tagaini_sqlite)
 
 # TODO not clean!
 if(NOT WIN32)
@@ -146,8 +143,3 @@ else(NOT WIN32)
 endif(NOT WIN32)
 
 # Note: on macOS, use macdeployqt after install to bundle Qt dependencies
-
-# If needed, add standard dependency to have identical build on all platforms
-if(NOT ${tagaini_binary} MATCHES "tagainijisho")
-  add_custom_target(tagainijisho DEPENDS ${tagaini_binary})
-endif()
